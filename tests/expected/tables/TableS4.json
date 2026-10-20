@@ -1,0 +1,54 @@
+{
+ "slot": "TableS4",
+ "caption": "Supplementary Table 4. Exploratory mutually adjusted within-person age slopes of the five gait facets. Each facet's within-person age slope was re-estimated after adjustment for the within- and between-person components of the other four facet scores. Attenuation indicates the percentage reduction in the unadjusted slope, and a value above 100% indicates that the adjusted slope changed sign; adjusted slopes are expressed in baseline SD units per year. DLGI weights are PC1 loadings of the five facet scores. Because the facets are correlated time-varying measures that may change jointly with aging, these estimates describe shared versus residual longitudinal variation and are not interpreted as independent effects of aging. 95% confidence intervals and P values are from the same mutually adjusted models.",
+ "rows": [
+  [
+   "Facet",
+   "Attenuation under mutual adjustment (%)",
+   "Adjusted slope (SD per year)",
+   "95% CI",
+   "P",
+   "Weight in the DLGI (PC1 loading)"
+  ],
+  [
+   "F1 performance",
+   "53.3",
+   "-0.063",
+   "-0.077 to -0.049",
+   "<0.001",
+   "0.19"
+  ],
+  [
+   "F2 gait quantity",
+   "66.4",
+   "-0.042",
+   "-0.056 to -0.028",
+   "<0.001",
+   "0.19"
+  ],
+  [
+   "F3 within-bout variability",
+   "112.1",
+   "+0.014",
+   "-0.005 to +0.032",
+   "0.14",
+   "0.21"
+  ],
+  [
+   "F4 bout-to-bout variability",
+   "83.6",
+   "-0.019",
+   "-0.032 to -0.006",
+   "0.005",
+   "0.19"
+  ],
+  [
+   "F5 distributional structure and stability",
+   "87.3",
+   "-0.018",
+   "-0.029 to -0.006",
+   "0.003",
+   "0.22"
+  ]
+ ]
+}

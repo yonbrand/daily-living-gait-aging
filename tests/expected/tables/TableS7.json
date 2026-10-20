@@ -1,0 +1,48 @@
+{
+ "slot": "TableS7",
+ "caption": "Supplementary Table 7. Correlation of the gait facets and the DLGI with clinic gait speed. Baseline (first recording) values in the MAP participants with both measures; Pearson r, and partial r adjusted for age, sex and education. Clinic gait speed is the usual-pace walk over 8 feet.",
+ "rows": [
+  [
+   "Measure",
+   "n",
+   "Pearson r",
+   "Partial r (age, sex, education)"
+  ],
+  [
+   "Typical performance",
+   "948",
+   "0.59",
+   "0.47"
+  ],
+  [
+   "Gait quantity",
+   "948",
+   "0.44",
+   "0.34"
+  ],
+  [
+   "Within-bout variability",
+   "948",
+   "0.43",
+   "0.36"
+  ],
+  [
+   "Bout-to-bout variability",
+   "948",
+   "0.39",
+   "0.33"
+  ],
+  [
+   "Distributional structure and stability",
+   "945",
+   "0.57",
+   "0.48"
+  ],
+  [
+   "DLGI",
+   "945",
+   "0.60",
+   "0.50"
+  ]
+ ]
+}

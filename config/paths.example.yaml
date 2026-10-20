@@ -1,0 +1,21 @@
+# Copy to config/paths.yaml and edit. Relative paths resolve against the repo root.
+# Nothing in these locations is ever committed.
+
+results_dir: results      # analysis outputs (CSV)
+output_dir: output        # display items (figures/, tables/)
+weights_dir: weights      # ElderNet model weights (GitHub release asset)
+
+map:
+  raw_dir: data/map/raw                       # wrist recordings (.cwa/.bin/.mat), from RADC
+  features_dir: data/map/features             # per-recording bout/window/daily files (extraction output)
+  visits: data/map/map_visits.csv             # one row per recording: features + RADC variables
+  recording_season: data/map/recording_season.csv
+  radc_long: data/map/dataset_1707_long_06-10-2026.xlsx            # RADC visit-level file
+  radc_cross: data/map/dataset_1707_cross-sectional_06-10-2026.xlsx  # RADC participant-level file
+  radc_long_followup: data/map/dataset_1707_long_08-04-2026.xlsx   # vital status / censoring
+
+nhanes:
+  dir: data/nhanes                            # downloads + extraction output
+  summary: data/nhanes/subject_summary_full.csv
+  labels: data/nhanes/nhanes_labels.csv
+  mortality: data/nhanes/nhanes_mortality.csv

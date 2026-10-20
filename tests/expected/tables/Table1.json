@@ -1,0 +1,111 @@
+{
+ "slot": "Table1",
+ "caption": "Table 1. Baseline characteristics of the two cohorts.",
+ "rows": [
+  [
+   "Characteristic",
+   "MAP (n = 1,023)",
+   "NHANES (n = 7,451)"
+  ],
+  [
+   "Age at baseline, years",
+   "83.1 (7.3)",
+   "48.5 (16.2)"
+  ],
+  [
+   "Age range, years",
+   "62 to 103",
+   "20 to 79"
+  ],
+  [
+   "Sex",
+   "",
+   ""
+  ],
+  [
+   "Female",
+   "767 (75%)",
+   "3,876 (52%)"
+  ],
+  [
+   "Male",
+   "256 (25%)",
+   "3,575 (48%)"
+  ],
+  [
+   "Race and ethnicity",
+   "",
+   ""
+  ],
+  [
+   "Non-Latino White",
+   "977 (95.5%)",
+   "2,888 (38.8%)"
+  ],
+  [
+   "Non-Latino Black",
+   "30 (2.9%)",
+   "1,810 (24.3%)"
+  ],
+  [
+   "Hispanic",
+   "not recorded",
+   "1,657 (22.2%)"
+  ],
+  [
+   "Asian",
+   "4 (0.4%)",
+   "873 (11.7%)"
+  ],
+  [
+   "Other",
+   "7 (0.7%)",
+   "223 (3.0%)"
+  ],
+  [
+   "Years of education",
+   "16.2 (3.1)",
+   "12.8 (2.8)"
+  ],
+  [
+   "Clinical characteristics",
+   "",
+   ""
+  ],
+  [
+   "Body-mass index, kg/m2",
+   "27.5 (5.5)",
+   "29.3 (7.1)"
+  ],
+  [
+   "In-clinic gait speed over 8 feet, m/s",
+   "0.45 (0.11)",
+   "not measured"
+  ],
+  [
+   "MMSE, 0-30",
+   "27.7 (3.1)",
+   "not measured"
+  ],
+  [
+   "Global cognition, z score",
+   "0.14 (0.64)",
+   "not measured"
+  ],
+  [
+   "Parkinsonism",
+   "244 (29%)",
+   "not measured"
+  ],
+  [
+   "Dementia",
+   "69 (7%)",
+   "not measured"
+  ],
+  [
+   "Recordings per participant",
+   "2.5",
+   "1"
+  ]
+ ]
+}

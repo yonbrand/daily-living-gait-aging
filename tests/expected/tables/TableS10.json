@@ -1,0 +1,96 @@
+{
+ "slot": "TableS10",
+ "caption": "Supplementary Table 10. Prognostic information retained by the DLGI. Each model includes age, sex, education and clinic gait speed, and summarizes daily-living gait as the DLGI, the five facet scores, or all daily-living gait features extracted from the recordings, the last in an elastic-net Cox model (covariates unpenalized) or a gradient-boosted survival model (XGBoost, Cox objective, Breslow baseline hazard). All preprocessing and tuning were done within training folds, tuning by inner three-fold cross-validation. Harrell's c, IPA and calibration slope are out-of-fold values for mortality at 5 years and mobility disability at 3 years, averaged over five repeats of five-fold cross-validation; differences are from the DLGI model, with 95% CIs from 200 participant bootstrap replicates rerunning the whole nested pipeline. P values for the two full-feature models are Holm-corrected across the four primary comparisons, those for the five facet scores unadjusted. IPA, index of prediction accuracy.",
+ "rows": [
+  [
+   "Outcome (n/events)",
+   "Model",
+   "Cross-validated c",
+   "Δc (95% CI)",
+   "P",
+   "IPA",
+   "ΔIPA (95% CI)",
+   "Calibration slope"
+  ],
+  [
+   "All-cause mortality (861/253)",
+   "DLGI",
+   "0.766",
+   "reference",
+   "",
+   "0.242",
+   "reference",
+   "0.96"
+  ],
+  [
+   "All-cause mortality (861/253)",
+   "Five facet scores",
+   "0.764",
+   "-0.002 (-0.017 to 0.005)",
+   "0.26",
+   "0.230",
+   "-0.012 (-0.047 to 0.008)",
+   "0.93"
+  ],
+  [
+   "All-cause mortality (861/253)",
+   "Elastic-net Cox, all gait features",
+   "0.767",
+   "0.002 (-0.030 to 0.010)",
+   ">0.99",
+   "0.233",
+   "-0.009 (-0.091 to 0.021)",
+   "0.93"
+  ],
+  [
+   "All-cause mortality (861/253)",
+   "XGBoost, all gait features",
+   "0.750",
+   "-0.016 (-0.048 to 0.002)",
+   "0.32",
+   "0.195",
+   "-0.047 (-0.142 to 0.011)",
+   "0.80"
+  ],
+  [
+   "Incident mobility disability (490/227)",
+   "DLGI",
+   "0.747",
+   "reference",
+   "",
+   "0.247",
+   "reference",
+   "0.88"
+  ],
+  [
+   "Incident mobility disability (490/227)",
+   "Five facet scores",
+   "0.748",
+   "0.001 (-0.017 to 0.016)",
+   "0.90",
+   "0.238",
+   "-0.010 (-0.047 to 0.027)",
+   "0.82"
+  ],
+  [
+   "Incident mobility disability (490/227)",
+   "Elastic-net Cox, all gait features",
+   "0.754",
+   "0.007 (-0.025 to 0.022)",
+   ">0.99",
+   "0.248",
+   "0.000 (-0.056 to 0.041)",
+   "0.97"
+  ],
+  [
+   "Incident mobility disability (490/227)",
+   "XGBoost, all gait features",
+   "0.737",
+   "-0.010 (-0.053 to 0.023)",
+   ">0.99",
+   "0.225",
+   "-0.023 (-0.153 to 0.067)",
+   "0.60"
+  ]
+ ]
+}

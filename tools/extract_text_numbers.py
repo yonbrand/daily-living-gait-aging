@@ -1,0 +1,85 @@
+"""List every number quoted in the manuscript text, sentence by sentence.
+
+Writes tests/expected/text_numbers.json: one entry per number with its section, sentence
+and an empty "source" field. "source" is filled with the table cell or results-CSV
+column that produces the number; verify.py reports entries still unmapped.
+Re-running keeps existing "source" values for unchanged (section, sentence, number) keys.
+
+Superscript runs (citations) are dropped, as are display-item references ("Table 2",
+"Supplementary Fig. 6"). Figure/table captions and table notes go to section "Captions".
+
+    python tools/extract_text_numbers.py path/to/manuscript.docx
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+from pathlib import Path
+
+import docx
+
+OUT = Path(__file__).resolve().parents[1] / "tests" / "expected" / "text_numbers.json"
+HEADINGS = {"Results", "Discussion", "Methods", "Data availability", "Code availability",
+            "References", "Supplementary figures", "Supplementary tables"}
+NUMBER = re.compile(r"(?<![\w.,])[−-]?\d{1,3}(?:,\d{3})+(?:\.\d+)?(?![\w])"
+                    r"|(?<![\w.,])[−-]?\d+(?:\.\d+)?(?![\w])")
+ITEM_REF = re.compile(r"(?:Tables?|Figs?\.|Figures?)\s+(?:S?\d+[a-z]?(?:\s*(?:,|and|–|-|to)\s*)?)+")
+CAPTION = re.compile(r"^(?:Supplementary )?(?:Figure|Table) S?\d+\.")
+
+
+def body_text(p) -> str:
+    return "".join(r.text for r in p.runs if not r.font.superscript).strip()
+
+
+def sentences(text: str):
+    return [s.strip() for s in re.split(r"(?<=[.;])\s+(?=[A-Z(])", text) if s.strip()]
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("docx")
+    args = ap.parse_args()
+    old = {}
+    if OUT.exists():
+        for e in json.loads(OUT.read_text(encoding="utf-8")):
+            old[(e["section"], e["sentence"], e["number"], e["occurrence"])] = e["source"]
+    paras = docx.Document(args.docx).paragraphs
+    section, entries, after_caption = "Title", [], False
+    for i, p in enumerate(paras):
+        t = body_text(p)
+        if i == 1:
+            section = "Abstract"
+        elif i == 3:
+            section = "Introduction"
+        if t in HEADINGS or p.style.name.startswith("Heading"):
+            after_caption = False
+        if t in HEADINGS:
+            section = t
+            continue
+        if not t:
+            after_caption = False
+            continue
+        if section in ("Title", "Data availability", "Code availability", "References"):
+            continue
+        is_caption = bool(CAPTION.match(t)) or after_caption
+        after_caption = bool(CAPTION.match(t))   # only the one note paragraph under a caption
+        sec = "Captions" if is_caption or section.startswith("Supplementary") else section
+        for sent in sentences(t):
+            masked = ITEM_REF.sub(lambda m: " " * len(m.group(0)), sent)
+            seen = {}
+            for m in NUMBER.finditer(masked):
+                num = m.group(0)
+                k = seen[num] = seen.get(num, -1) + 1
+                entries.append({"section": sec, "sentence": sent, "number": num,
+                                "occurrence": k,
+                                "source": old.get((sec, sent, num, k), "")})
+    OUT.write_text(json.dumps(entries, ensure_ascii=False, indent=1), encoding="utf-8")
+    by = {}
+    for e in entries:
+        by[e["section"]] = by.get(e["section"], 0) + 1
+    print(f"{len(entries)} numbers; " + ", ".join(f"{k} {v}" for k, v in by.items()))
+
+
+if __name__ == "__main__":
+    main()

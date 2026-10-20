@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.ipynb_checkpoints/
+
+# IDE / OS
+.idea/
+.vscode/
+Thumbs.db
+.DS_Store
+~$*
+
+# Local configuration (copy config/paths.example.yaml)
+config/paths.yaml
+
+# Data and outputs: nothing participant-level is ever committed
+data/
+results/
+output/
+weights/
+*.csv
+*.xlsx
+*.xls
+*.xpt
+*.dat
+*.mat
+*.cwa
+*.cwa.gz
+*.bin
+*.bin.gz
+*.tar.bz2
+*.xz
+*.pt
+*.mdl
+*.png
+*.pdf
+*.docx
+
+# Local-only parity material (old pipeline outputs, per-participant figure data)
+tests/parity/
+
+# Aggregate, non-participant reference values that ARE shipped
+!tests/expected/**/*.csv
+!frozen/*.csv

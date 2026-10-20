@@ -1,0 +1,34 @@
+{
+ "slot": "Table3",
+ "caption": "Table 3. Baseline daily-living gait and all-cause mortality in NHANES participants aged 50 and over.",
+ "rows": [
+  [
+   "Measure",
+   "NHANES (n = 4,157, 722 deaths)"
+  ],
+  [
+   "F1  typical performance",
+   "0.45 (0.41–0.49)*"
+  ],
+  [
+   "F2  gait quantity",
+   "0.54 (0.45–0.65)*"
+  ],
+  [
+   "F3  within-bout variability",
+   "0.70 (0.61–0.80)*"
+  ],
+  [
+   "F4  bout-to-bout variability",
+   "0.66 (0.56–0.76)*"
+  ],
+  [
+   "F5  distributional structure and stability",
+   "0.62 (0.55–0.71)*"
+  ],
+  [
+   "DLGI",
+   "0.47 (0.41–0.53)*"
+  ]
+ ]
+}

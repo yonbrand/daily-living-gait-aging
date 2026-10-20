@@ -6,7 +6,8 @@ column that produces the number; verify.py reports entries still unmapped.
 Re-running keeps existing "source" values for unchanged (section, sentence, number) keys.
 
 Superscript runs (citations) are dropped, as are display-item references ("Table 2",
-"Supplementary Fig. 6"). Figure/table captions and table notes go to section "Captions".
+"Supplementary Fig. 6"). Figure and table captions, and the note paragraph that follows
+each table, go to section "Captions".
 
     python tools/extract_text_numbers.py path/to/manuscript.docx
 """
@@ -18,6 +19,8 @@ import re
 from pathlib import Path
 
 import docx
+from docx.table import Table
+from docx.text.paragraph import Paragraph
 
 OUT = Path(__file__).resolve().parents[1] / "tests" / "expected" / "text_numbers.json"
 HEADINGS = {"Results", "Discussion", "Methods", "Data availability", "Code availability",
@@ -44,26 +47,34 @@ def main() -> None:
     if OUT.exists():
         for e in json.loads(OUT.read_text(encoding="utf-8")):
             old[(e["section"], e["sentence"], e["number"], e["occurrence"])] = e["source"]
-    paras = docx.Document(args.docx).paragraphs
-    section, entries, after_caption = "Title", [], False
-    for i, p in enumerate(paras):
+    doc = docx.Document(args.docx)
+    section, entries, after_table = "Title", [], False
+    i = -1
+    for child in doc.element.body.iterchildren():
+        tag = child.tag.rsplit("}", 1)[-1]
+        if tag == "tbl":
+            after_table = True          # the next paragraph is the table's note
+            continue
+        if tag != "p":
+            continue
+        p = Paragraph(child, doc)
+        i += 1
         t = body_text(p)
         if i == 1:
             section = "Abstract"
         elif i == 3:
             section = "Introduction"
         if t in HEADINGS or p.style.name.startswith("Heading"):
-            after_caption = False
+            after_table = False
         if t in HEADINGS:
             section = t
             continue
         if not t:
-            after_caption = False
             continue
         if section in ("Title", "Data availability", "Code availability", "References"):
             continue
-        is_caption = bool(CAPTION.match(t)) or after_caption
-        after_caption = bool(CAPTION.match(t))   # only the one note paragraph under a caption
+        is_caption = bool(CAPTION.match(t)) or after_table
+        after_table = False
         sec = "Captions" if is_caption or section.startswith("Supplementary") else section
         for sent in sentences(t):
             masked = ITEM_REF.sub(lambda m: " " * len(m.group(0)), sent)

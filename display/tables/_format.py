@@ -1,0 +1,32 @@
+"""Cell formatting shared by the group A table writers."""
+from __future__ import annotations
+
+import csv
+
+
+def num(x, dp=3, plus=False, pre=None):
+    """Fixed-point string; `pre` rounds first (the printed tables were formatted from
+    values already stored at 4 dp). A rounded zero prints unsigned unless plus."""
+    if pre is not None:
+        x = round(float(x), pre)
+    s = f"{x:+.{dp}f}" if plus else f"{x:.{dp}f}"
+    if not plus and s.startswith("-") and float(s) == 0:
+        s = s[1:]
+    return s
+
+
+def pval(p):
+    """<0.001; 3 dp below 0.01; else 2 dp, or 3 dp where 2 dp would read 0.05."""
+    if p < 0.001:
+        return "<0.001"
+    if p < 0.01:
+        return f"{p:.3f}"
+    s = f"{p:.2f}"
+    return f"{p:.3f}" if s == "0.05" else s
+
+
+def write(rows, path):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline="") as f:
+        csv.writer(f).writerows(rows)
+    print(f"[table] {path}")

@@ -1,0 +1,45 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the article below."
+title: "Multifaceted daily-living gait: replication code"
+license: MIT
+authors:
+  - family-names: Brand
+    given-names: Yonatan E.
+    affiliation: "School of Biomedical Engineering, Tel Aviv University; Center for the Study of Movement, Cognition and Mobility, Neurological Institute, Tel Aviv Sourasky Medical Center, Tel Aviv, Israel"
+  - family-names: Buchman
+    given-names: Aron S.
+    affiliation: "Rush Alzheimer's Disease Center and Department of Neurological Sciences, Rush University Medical Center, Chicago, IL, USA"
+  - family-names: Oveisgharan
+    given-names: Shahram
+    affiliation: "Rush Alzheimer's Disease Center and Department of Neurological Sciences, Rush University Medical Center, Chicago, IL, USA"
+  - family-names: Perlman
+    given-names: Or
+    affiliation: "School of Biomedical Engineering and Sagol School of Neuroscience, Tel Aviv University, Tel Aviv, Israel"
+  - family-names: Hausdorff
+    given-names: Jeffrey M.
+    affiliation: "Center for the Study of Movement, Cognition and Mobility, Neurological Institute, Tel Aviv Sourasky Medical Center; Department of Physical Therapy and Sagol School of Neuroscience, Tel Aviv University, Tel Aviv, Israel; Rush Alzheimer's Disease Center and Department of Orthopaedic Surgery, Rush University Medical Center, Chicago, IL, USA"
+preferred-citation:
+  type: article
+  title: "Multifaceted Daily-Living Gait Reveals Age-Related Differences by Midlife and Predicts Adverse Health Outcomes"
+  authors:
+    - family-names: Brand
+      given-names: Yonatan E.
+    - family-names: Buchman
+      given-names: Aron S.
+    - family-names: Oveisgharan
+      given-names: Shahram
+    - family-names: Perlman
+      given-names: Or
+    - family-names: Hausdorff
+      given-names: Jeffrey M.
+references:
+  - type: article
+    title: "Continuous assessment of daily-living gait using self-supervised learning of wrist-worn accelerometer data"
+    journal: "npj Digital Medicine"
+    year: 2026
+    volume: 9
+    doi: 10.1038/s41746-026-02528-2
+    authors:
+      - family-names: Brand
+        given-names: Yonatan E.
+      - name: "et al."

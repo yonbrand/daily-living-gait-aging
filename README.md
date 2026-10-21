@@ -43,6 +43,10 @@ conda activate dlgait
 cp config/paths.example.yaml config/paths.yaml   # then edit the paths
 ```
 
+One analysis (`clinic_bivariate`) also needs R >= 4 with the `nlme` and `MASS` packages
+(see the optional block in `environment.yml`). It calls the `Rscript` named by the
+`RSCRIPT` environment variable, else the one on `PATH`.
+
 Feature extraction needs a CUDA GPU (about 6.5 min per recording on an RTX A4000) and the
 ElderNet model weights. The six weight files are attached to the
 [GitHub release](../../releases) of this repository; put them in the folder named by
@@ -110,6 +114,8 @@ are listed in [KNOWN_DIFFERENCES.md](KNOWN_DIFFERENCES.md).
 | Supp. Tables 7, 8 | `clinic_comparison` | `TableS7.py`, `TableS8.py` | MAP | minutes |
 | Supp. Table 9 | `clinical_utility` | `TableS9.py` | MAP | ~25 min |
 | Supp. Table 10 | `full_feature_benchmark` | `TableS10.py` | MAP | ~4 h |
+| Results: DLGI vs clinic decline, r | `clinic_bivariate` (R) | (text only) | MAP | ~10-30 min |
+| Methods: breakpoints without adults under 40 | `nhanes_onset_age40` | (text only) | NHANES | ~30 min |
 | Supp. Table 11 | `incremental_ladder` | `TableS11.py` | MAP | ~15 min |
 | Supp. Tables 12, 13 | `nhanes_decline_onset`, `nhanes_breakpoint_sex`, `nhanes_breakpoint_diff` | `TableS12.py`, `TableS13.py` | NHANES | 1-3 h each |
 | Supp. Table 14 | `nhanes_mortality` | `TableS14.py` | NHANES | shared |

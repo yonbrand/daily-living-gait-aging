@@ -339,6 +339,9 @@ def age_sex_block(frame, score_cols, cohort):
             if len(d) >= MIN_N:
                 r, p = spearmanr(d.iloc[:, 0], d.iloc[:, 1])
                 rec[f"r_{tag}"], rec[f"p_{tag}"] = float(r), float(p)
+        male = frame["msex"] == 1
+        rec["sex_diff_sd"] = float((frame.loc[male, col].mean()
+                                    - frame.loc[~male, col].mean()) / frame[col].std())
         r, p, extra = delta_rho(frame[col], frame[AGE_COL], frame["msex"])
         rec.update(extra)
         if np.isfinite(r):

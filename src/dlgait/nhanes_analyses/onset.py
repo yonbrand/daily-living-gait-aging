@@ -155,15 +155,20 @@ def _zmat(sub):
 
 # --- Fig. 4, Supplementary Fig. 11 and Supplementary Table 12 -------------------------
 def decline_onsets(scores, paths=None, n_boot=1000, seed=0, max_age=MAX_AGE,
-                   keys=ANALYSIS_KEYS):
+                   keys=ANALYSIS_KEYS, min_age=None):
     """Broken-stick fit and cluster-bootstrap CI per block on one common complete-case
     sample of ages 20-max_age. Survey weights are re-weighted to the full 20+ analytic
     cohort. One Generator is consumed across `keys` in order, so each block's CI
     depends on the blocks before it. Returns (table, fits) where fits[key] =
-    (age, covariate-adjusted y, fit) for the figure."""
+    (age, covariate-adjusted y, fit) for the figure.
+
+    min_age (sensitivity) drops younger participants from the fits only: the scores and
+    the survey weights stay those of the full 20+ cohort."""
     rng = np.random.default_rng(seed)
     design = reweight_accel(load_design(paths), scores[ID_COL].astype("int64"), paths)
     df_fit = scores[scores[AGE_COL] <= max_age].copy()
+    if min_age is not None:
+        df_fit = df_fit[df_fit[AGE_COL] >= min_age].copy()
     present = [k for k in keys if k in df_fit.columns]
     df_fit = df_fit[df_fit[present].notna().all(axis=1)].copy()
     rows, fits = [], {}

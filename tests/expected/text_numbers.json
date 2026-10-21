@@ -414,35 +414,35 @@
  },
  {
   "section": "Results",
-  "sentence": "The mean correlation among gait facets was comparable between cohorts (0.52 in NHANES versus 0.58 in MAP), and in both cohorts the gait facets were more closely correlated with one another than with non-gait measures (Supplementary Fig. 3).",
-  "number": "0.52",
+  "sentence": "The mean correlation among gait facets was comparable between cohorts (0.51 in NHANES versus 0.58 in MAP), and in both cohorts the gait facets were more closely correlated with one another than with non-gait measures (Supplementary Fig. 3).",
+  "number": "0.51",
   "occurrence": 0,
-  "source": "results/within_person/correlation_summary.csv 'NHANES 65+' facet_mean (0.514; text 0.52, MISMATCH)"
+  "source": ""
  },
  {
   "section": "Results",
-  "sentence": "The mean correlation among gait facets was comparable between cohorts (0.52 in NHANES versus 0.58 in MAP), and in both cohorts the gait facets were more closely correlated with one another than with non-gait measures (Supplementary Fig. 3).",
+  "sentence": "The mean correlation among gait facets was comparable between cohorts (0.51 in NHANES versus 0.58 in MAP), and in both cohorts the gait facets were more closely correlated with one another than with non-gait measures (Supplementary Fig. 3).",
   "number": "0.58",
   "occurrence": 0,
-  "source": "results/within_person/correlation_summary.csv MAP facet_mean (0.584)"
+  "source": ""
  },
  {
   "section": "Captions",
-  "sentence": "Cross-sectional trajectories of the five gait facets and DLGI in 7,451 NHANES adults aged 20–79 years, adjusted for sex, education, wear days and recording season.",
+  "sentence": "Cross-sectional trajectories of the five gait facets and DLGI in 7,451 NHANES adults aged 20–79 years, adjusted for sex, education and wear days.",
   "number": "7,451",
   "occurrence": 0,
   "source": ""
  },
  {
   "section": "Captions",
-  "sentence": "Cross-sectional trajectories of the five gait facets and DLGI in 7,451 NHANES adults aged 20–79 years, adjusted for sex, education, wear days and recording season.",
+  "sentence": "Cross-sectional trajectories of the five gait facets and DLGI in 7,451 NHANES adults aged 20–79 years, adjusted for sex, education and wear days.",
   "number": "20",
   "occurrence": 0,
   "source": ""
  },
  {
   "section": "Captions",
-  "sentence": "Cross-sectional trajectories of the five gait facets and DLGI in 7,451 NHANES adults aged 20–79 years, adjusted for sex, education, wear days and recording season.",
+  "sentence": "Cross-sectional trajectories of the five gait facets and DLGI in 7,451 NHANES adults aged 20–79 years, adjusted for sex, education and wear days.",
   "number": "79",
   "occurrence": 0,
   "source": ""
@@ -582,17 +582,17 @@
  },
  {
   "section": "Results",
-  "sentence": "To test whether summarizing each facet by its first principal component alone understated associations, we retained enough components to explain 80% of the variance within each facet; cross-validated Harrell’s c changed by no more than 0.02 across adverse health outcomes, the largest change being for incident mobility disability (Supplementary Table 16).",
+  "sentence": "To test whether summarizing each facet by its first principal component alone understated associations, we retained enough components to explain 80% of the variance within each facet; cross-validated Harrell’s c changed by at most 0.022 across adverse health outcomes, the largest change being for incident mobility disability (Supplementary Table 16).",
   "number": "80",
   "occurrence": 0,
-  "source": "fixed text (analyses/multipc_sensitivity.py K80 variance target)"
+  "source": ""
  },
  {
   "section": "Results",
-  "sentence": "To test whether summarizing each facet by its first principal component alone understated associations, we retained enough components to explain 80% of the variance within each facet; cross-validated Harrell’s c changed by no more than 0.02 across adverse health outcomes, the largest change being for incident mobility disability (Supplementary Table 16).",
-  "number": "0.02",
+  "sentence": "To test whether summarizing each facet by its first principal component alone understated associations, we retained enough components to explain 80% of the variance within each facet; cross-validated Harrell’s c changed by at most 0.022 across adverse health outcomes, the largest change being for incident mobility disability (Supplementary Table 16).",
+  "number": "0.022",
   "occurrence": 0,
-  "source": "results/multipc_sensitivity/multipc_sensitivity.csv: max |delta_c_multipc_vs_pc1| 0.0218 (mobility disability, F4); rounds to 0.02 but strictly exceeds it"
+  "source": ""
  },
  {
   "section": "Results",
@@ -624,38 +624,38 @@
  },
  {
   "section": "Results",
-  "sentence": "To test the requirement that incident outcomes be confirmed at the following annual evaluation, we instead dated them at the first qualifying evaluation; this increased case counts by 14% to 21% and changed no hazard ratio by more than 0.07, against hazard ratios of 0.61 to 1.03 (Supplementary Table 18).",
+  "sentence": "To test the requirement that incident outcomes be confirmed at the following annual evaluation, we instead dated them at the first qualifying evaluation; this increased case counts by 14% to 21% and changed no hazard ratio by more than 0.07, against hazard ratios of 0.59 to 1.03 (Supplementary Table 18).",
   "number": "14",
   "occurrence": 0,
-  "source": "results/map_incident/incident_cox_{first,confirmed}.csv: parkinsonism events 224/196 - 1 = 14.3%"
+  "source": ""
  },
  {
   "section": "Results",
-  "sentence": "To test the requirement that incident outcomes be confirmed at the following annual evaluation, we instead dated them at the first qualifying evaluation; this increased case counts by 14% to 21% and changed no hazard ratio by more than 0.07, against hazard ratios of 0.61 to 1.03 (Supplementary Table 18).",
+  "sentence": "To test the requirement that incident outcomes be confirmed at the following annual evaluation, we instead dated them at the first qualifying evaluation; this increased case counts by 14% to 21% and changed no hazard ratio by more than 0.07, against hazard ratios of 0.59 to 1.03 (Supplementary Table 18).",
   "number": "21",
   "occurrence": 0,
-  "source": "results/map_incident/incident_cox_{first,confirmed}.csv: cognitive impairment events 190/157 - 1 = 21.0%"
+  "source": ""
  },
  {
   "section": "Results",
-  "sentence": "To test the requirement that incident outcomes be confirmed at the following annual evaluation, we instead dated them at the first qualifying evaluation; this increased case counts by 14% to 21% and changed no hazard ratio by more than 0.07, against hazard ratios of 0.61 to 1.03 (Supplementary Table 18).",
+  "sentence": "To test the requirement that incident outcomes be confirmed at the following annual evaluation, we instead dated them at the first qualifying evaluation; this increased case counts by 14% to 21% and changed no hazard ratio by more than 0.07, against hazard ratios of 0.59 to 1.03 (Supplementary Table 18).",
   "number": "0.07",
   "occurrence": 0,
-  "source": "output/tables/TableS18.csv: max |HR first - HR confirmed| 0.068 (CIRC, parkinsonism; all ten rows)"
+  "source": ""
  },
  {
   "section": "Results",
-  "sentence": "To test the requirement that incident outcomes be confirmed at the following annual evaluation, we instead dated them at the first qualifying evaluation; this increased case counts by 14% to 21% and changed no hazard ratio by more than 0.07, against hazard ratios of 0.61 to 1.03 (Supplementary Table 18).",
-  "number": "0.61",
+  "sentence": "To test the requirement that incident outcomes be confirmed at the following annual evaluation, we instead dated them at the first qualifying evaluation; this increased case counts by 14% to 21% and changed no hazard ratio by more than 0.07, against hazard ratios of 0.59 to 1.03 (Supplementary Table 18).",
+  "number": "0.59",
   "occurrence": 0,
-  "source": "results/map_incident/incident_cox_confirmed.csv: min HR over facets + DLGI = L5 mobility disability 0.61 (over all ten rows it is GSI 0.59)"
+  "source": ""
  },
  {
   "section": "Results",
-  "sentence": "To test the requirement that incident outcomes be confirmed at the following annual evaluation, we instead dated them at the first qualifying evaluation; this increased case counts by 14% to 21% and changed no hazard ratio by more than 0.07, against hazard ratios of 0.61 to 1.03 (Supplementary Table 18).",
+  "sentence": "To test the requirement that incident outcomes be confirmed at the following annual evaluation, we instead dated them at the first qualifying evaluation; this increased case counts by 14% to 21% and changed no hazard ratio by more than 0.07, against hazard ratios of 0.59 to 1.03 (Supplementary Table 18).",
   "number": "1.03",
   "occurrence": 0,
-  "source": "results/map_incident/incident_cox_confirmed.csv: max HR = L2 parkinsonism 1.034"
+  "source": ""
  },
  {
   "section": "Discussion",
@@ -1331,31 +1331,31 @@
  },
  {
   "section": "Captions",
-  "sentence": "Restricting NHANES to ages 65 and over, matching the MAP age range, raises the mean to 0.52 with every pair positive (range 0.36 to 0.71).",
+  "sentence": "Restricting NHANES to ages 65 and over, matching the MAP age range, raises the mean to 0.51 with every pair positive (range 0.36 to 0.70).",
   "number": "65",
   "occurrence": 0,
   "source": ""
  },
  {
   "section": "Captions",
-  "sentence": "Restricting NHANES to ages 65 and over, matching the MAP age range, raises the mean to 0.52 with every pair positive (range 0.36 to 0.71).",
-  "number": "0.52",
+  "sentence": "Restricting NHANES to ages 65 and over, matching the MAP age range, raises the mean to 0.51 with every pair positive (range 0.36 to 0.70).",
+  "number": "0.51",
   "occurrence": 0,
-  "source": "results/within_person/correlation_summary.csv 'NHANES 65+' facet_mean (0.514; caption 0.52, MISMATCH)"
+  "source": ""
  },
  {
   "section": "Captions",
-  "sentence": "Restricting NHANES to ages 65 and over, matching the MAP age range, raises the mean to 0.52 with every pair positive (range 0.36 to 0.71).",
+  "sentence": "Restricting NHANES to ages 65 and over, matching the MAP age range, raises the mean to 0.51 with every pair positive (range 0.36 to 0.70).",
   "number": "0.36",
   "occurrence": 0,
-  "source": "results/within_person/correlation_summary.csv 'NHANES 65+' facet_min (0.360)"
+  "source": ""
  },
  {
   "section": "Captions",
-  "sentence": "Restricting NHANES to ages 65 and over, matching the MAP age range, raises the mean to 0.52 with every pair positive (range 0.36 to 0.71).",
-  "number": "0.71",
+  "sentence": "Restricting NHANES to ages 65 and over, matching the MAP age range, raises the mean to 0.51 with every pair positive (range 0.36 to 0.70).",
+  "number": "0.70",
   "occurrence": 0,
-  "source": "results/within_person/correlation_summary.csv 'NHANES 65+' facet_max (0.695; caption 0.71, MISMATCH)"
+  "source": ""
  },
  {
   "section": "Captions",
@@ -1527,10 +1527,17 @@
  },
  {
   "section": "Captions",
-  "sentence": "Spearman correlations between each participant's rate of change on a measure and their age at the first recording, sex and years of education, in the 647 Rush participants with two or more recordings.",
+  "sentence": "Spearman correlations between each participant's rate of change on a measure and their age at the first recording, sex and years of education, in the 647 to 657 Rush participants (by measure) with two or more recordings at least six months apart.",
   "number": "647",
   "occurrence": 0,
-  "source": "results/within_person/slope_correlates.csv n (657 with a slope; caption 647, MISMATCH)"
+  "source": ""
+ },
+ {
+  "section": "Captions",
+  "sentence": "Spearman correlations between each participant's rate of change on a measure and their age at the first recording, sex and years of education, in the 647 to 657 Rush participants (by measure) with two or more recordings at least six months apart.",
+  "number": "657",
+  "occurrence": 0,
+  "source": ""
  },
  {
   "section": "Captions",
@@ -1562,38 +1569,38 @@
  },
  {
   "section": "Captions",
-  "sentence": "(a) NHANES 2011-2014, ages 20 to 79, N = 7,540, ActiGraph.",
+  "sentence": "(a) NHANES 2011-2014, ages 20 to 79, N = 7,451, ActiGraph.",
   "number": "2011",
   "occurrence": 0,
   "source": ""
  },
  {
   "section": "Captions",
-  "sentence": "(a) NHANES 2011-2014, ages 20 to 79, N = 7,540, ActiGraph.",
+  "sentence": "(a) NHANES 2011-2014, ages 20 to 79, N = 7,451, ActiGraph.",
   "number": "2014",
   "occurrence": 0,
   "source": ""
  },
  {
   "section": "Captions",
-  "sentence": "(a) NHANES 2011-2014, ages 20 to 79, N = 7,540, ActiGraph.",
+  "sentence": "(a) NHANES 2011-2014, ages 20 to 79, N = 7,451, ActiGraph.",
   "number": "20",
   "occurrence": 0,
   "source": ""
  },
  {
   "section": "Captions",
-  "sentence": "(a) NHANES 2011-2014, ages 20 to 79, N = 7,540, ActiGraph.",
+  "sentence": "(a) NHANES 2011-2014, ages 20 to 79, N = 7,451, ActiGraph.",
   "number": "79",
   "occurrence": 0,
   "source": ""
  },
  {
   "section": "Captions",
-  "sentence": "(a) NHANES 2011-2014, ages 20 to 79, N = 7,540, ActiGraph.",
-  "number": "7,540",
+  "sentence": "(a) NHANES 2011-2014, ages 20 to 79, N = 7,451, ActiGraph.",
+  "number": "7,451",
   "occurrence": 0,
-  "source": "results/within_person/xsec_curves NHANES sample = 7,451 (caption 7,540, MISMATCH)"
+  "source": ""
  },
  {
   "section": "Captions",
@@ -1604,21 +1611,21 @@
  },
  {
   "section": "Captions",
-  "sentence": "Cross-sectional trajectories are shown for 7,451 adults aged 20 to 79 years, adjusted for sex, education, wear days and recording season, as in Fig. 4.",
+  "sentence": "Cross-sectional trajectories are shown for 7,451 adults aged 20 to 79 years, adjusted for sex, education and wear days, as in Fig. 4.",
   "number": "7,451",
   "occurrence": 0,
   "source": ""
  },
  {
   "section": "Captions",
-  "sentence": "Cross-sectional trajectories are shown for 7,451 adults aged 20 to 79 years, adjusted for sex, education, wear days and recording season, as in Fig. 4.",
+  "sentence": "Cross-sectional trajectories are shown for 7,451 adults aged 20 to 79 years, adjusted for sex, education and wear days, as in Fig. 4.",
   "number": "20",
   "occurrence": 0,
   "source": ""
  },
  {
   "section": "Captions",
-  "sentence": "Cross-sectional trajectories are shown for 7,451 adults aged 20 to 79 years, adjusted for sex, education, wear days and recording season, as in Fig. 4.",
+  "sentence": "Cross-sectional trajectories are shown for 7,451 adults aged 20 to 79 years, adjusted for sex, education and wear days, as in Fig. 4.",
   "number": "79",
   "occurrence": 0,
   "source": ""
@@ -1842,24 +1849,24 @@
  },
  {
   "section": "Captions",
-  "sentence": "For typical performance it corresponds to the annual decline steepening from about 0.08 to 0.16 SD per year between the 10th and 90th percentile of follow-up.",
-  "number": "0.08",
+  "sentence": "For typical performance it corresponds to the annual decline steepening from about 0.09 to 0.16 SD per year between the 10th and 90th percentile of follow-up.",
+  "number": "0.09",
   "occurrence": 0,
-  "source": "results/within_person/change_in_rate.csv L1 slope_younger (-0.077)"
+  "source": ""
  },
  {
   "section": "Captions",
-  "sentence": "For typical performance it corresponds to the annual decline steepening from about 0.08 to 0.16 SD per year between the 10th and 90th percentile of follow-up.",
+  "sentence": "For typical performance it corresponds to the annual decline steepening from about 0.09 to 0.16 SD per year between the 10th and 90th percentile of follow-up.",
   "number": "0.16",
   "occurrence": 0,
-  "source": "results/within_person/change_in_rate.csv L1 slope_older (-0.161)"
+  "source": ""
  },
  {
   "section": "Captions",
-  "sentence": "Curvature is informed only by the 390 participants with three or more recordings, since a curve cannot be fitted to two points.",
-  "number": "390",
+  "sentence": "Curvature is informed only by the 379 participants with three or more recordings, since a curve cannot be fitted to two points.",
+  "number": "379",
   "occurrence": 0,
-  "source": "results/within_person/change_in_rate.csv n_subj_ge3 (390)"
+  "source": ""
  },
  {
   "section": "Captions",
@@ -2073,14 +2080,14 @@
  },
  {
   "section": "Captions",
-  "sentence": "Values below 1 indicate lower mortality risk with better function. * denotes BH-FDR q < 0.05 across the four tests in this table; the source file carries no corrected P value, so the correction was computed here.",
+  "sentence": "Values below 1 indicate lower mortality risk with better function. * denotes BH-FDR q < 0.05 across the four tests in this table.",
   "number": "1",
   "occurrence": 0,
   "source": ""
  },
  {
   "section": "Captions",
-  "sentence": "Values below 1 indicate lower mortality risk with better function. * denotes BH-FDR q < 0.05 across the four tests in this table; the source file carries no corrected P value, so the correction was computed here.",
+  "sentence": "Values below 1 indicate lower mortality risk with better function. * denotes BH-FDR q < 0.05 across the four tests in this table.",
   "number": "0.05",
   "occurrence": 0,
   "source": ""

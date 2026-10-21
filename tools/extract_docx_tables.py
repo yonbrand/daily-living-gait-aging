@@ -26,6 +26,12 @@ def slot_of(caption: str) -> str:
     return ("TableS" if m.group(1) else "Table") + m.group(2).lstrip("S")
 
 
+def cell_text(cell) -> str:
+    """Cell text without superscript runs (citation numbers)."""
+    return "\n".join("".join(r.text for r in p.runs if not r.font.superscript)
+                     for p in cell.paragraphs).strip()
+
+
 def iter_body(doc):
     for child in doc.element.body.iterchildren():
         tag = child.tag.rsplit("}", 1)[-1]
@@ -52,7 +58,7 @@ def main() -> None:
         slot = slot_of(last_caption)
         if slot in written:
             raise SystemExit(f"two tables under one caption: {slot}")
-        rows = [[c.text.strip() for c in r.cells] for r in block.rows]
+        rows = [[cell_text(c) for c in r.cells] for r in block.rows]
         (OUT / f"{slot}.json").write_text(
             json.dumps({"slot": slot, "caption": last_caption, "rows": rows},
                        ensure_ascii=False, indent=1), encoding="utf-8")

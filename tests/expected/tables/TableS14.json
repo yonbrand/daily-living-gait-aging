@@ -1,6 +1,6 @@
 {
  "slot": "TableS14",
- "caption": "Supplementary Table 14. Baseline non-gait measures, the Global Sensor Index and all-cause mortality in NHANES. Hazard ratios are per 1-SD higher score, with 95% confidence intervals, adjusted as in Table 3. Values below 1 indicate lower mortality risk with better function. * denotes BH-FDR q < 0.05 across the four tests in this table; the source file carries no corrected P value, so the correction was computed here. The Global Sensor Index, which summarizes all eight measures, was the single strongest predictor of death in both cohorts, ahead of the DLGI; it is reported here rather than in the main text because it is not a measure of gait.",
+ "caption": "Supplementary Table 14. Baseline non-gait measures, the Global Sensor Index and all-cause mortality in NHANES. Hazard ratios are per 1-SD higher score, with 95% confidence intervals, adjusted as in Table 3. Values below 1 indicate lower mortality risk with better function. * denotes BH-FDR q < 0.05 across the four tests in this table. The Global Sensor Index, which summarizes all eight measures, was the single strongest predictor of death in both cohorts, ahead of the DLGI; it is reported here rather than in the main text because it is not a measure of gait.",
  "rows": [
   [
    "Measure",

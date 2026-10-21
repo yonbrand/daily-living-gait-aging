@@ -35,7 +35,7 @@ import pandas as pd
 import torch
 from tqdm import tqdm
 
-from dlgait.extraction.config import load_config
+from dlgait.extraction.config import Config, load_config
 from dlgait.extraction.io_utils import (
     list_input_files, extract_raw_data, parse_subject_id, canonical_id, setup_model,
 )
@@ -466,7 +466,7 @@ def main():
     cfg = load_config(args.config, weights_dir=args.weights)
     check_weights(cfg)
     cfg["sensor_device"] = args.device
-    cfg["data"] = {"data_path": args.input, "output_path": args.output}
+    cfg["data"] = Config(data_path=args.input, output_path=args.output)
     run_full_pipeline(cfg, stages=set(args.stages))
 
 

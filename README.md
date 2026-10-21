@@ -26,7 +26,7 @@ metrics are grouped a priori into five facets:
 | F2 gait quantity | L2 | daily walking time, steps and bout counts |
 | F3 within-bout variability | L3 | within-bout SD relative to the bout median |
 | F4 bout-to-bout variability | L4 | across-bout coefficient of variation |
-| F5 higher-order organization | L5 | distribution shape and day-to-day stability |
+| F5 distributional structure and stability | L5 | distribution shape and day-to-day stability |
 
 Each facet is scored as the first principal component of its metrics (loadings fit on
 each participant's first recording). The Daily-Living Gait Index (DLGI) is the

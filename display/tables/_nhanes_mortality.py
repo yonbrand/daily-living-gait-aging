@@ -1,5 +1,5 @@
 """Shared writer for Table 3 and Supplementary Table S14 (NHANES mortality hazard
-ratios, BH-FDR across all ten blocks carrying a hazard ratio)."""
+ratios, BH-FDR across the tests of each table)."""
 from __future__ import annotations
 
 import pandas as pd
@@ -20,12 +20,10 @@ def cell(hr, lo, hi, q):
 
 def table_rows(paths, keys):
     m = pd.read_csv(paths.results / "nhanes_mortality" / "aging_survival_levels.csv")
-    hr = m[m["hr_per_sd"].notna()].copy()
+    hr = m[m["hr_per_sd"].notna()].set_index("metric").loc[keys].copy()
     hr["q_bh"] = bh(hr["hr_p"].values)
-    hr = hr.set_index("metric")
     first = m.iloc[0]
     rows = [["Measure", f"NHANES (n = {int(first['n']):,}, {int(first['deaths'])} deaths)"]]
-    for k in keys:
-        r = hr.loc[k]
+    for k, r in hr.iterrows():
         rows.append([NAME[k], cell(r["hr_per_sd"], r["hr_lo"], r["hr_hi"], r["q_bh"])])
     return rows

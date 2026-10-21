@@ -27,11 +27,7 @@ from dlgait import within_person as W
 from dlgait.cohorts import nhanes as NH
 from dlgait.columns import AGE_COL, ID_COL, WEAR_COL
 from dlgait.config import load_paths
-from dlgait.facets import FACETS, GSI_WEIGHTS
-
-# The change-in-rate fits and the per-person slopes the paper prints scored the DLGI
-# with the GSI weights restricted to the five facets, not with DLGI_WEIGHTS.
-MI_WEIGHTS_GSI_FACETS = {k: GSI_WEIGHTS[k] for k in FACETS}
+from dlgait.facets import FACETS
 
 
 def _out(paths):
@@ -52,15 +48,16 @@ def run_slopes(paths):
 
 
 def run_change_in_rate(paths):
-    df = W.score_map(W.load_map(paths), mi_weights=MI_WEIGHTS_GSI_FACETS)
+    full = W.score_map(W.load_map(paths))
+    common = W.common_sample(full)
     rows = []
     for k in W.MEASURES:
-        r = W.change_in_rate(df, f"pc_{k}")
+        r = W.change_in_rate(common, f"pc_{k}")
         if r is None:
             raise RuntimeError(f"{k}: change-in-rate model did not fit")
         rows.append({"measure": k, **r})
     pd.DataFrame(rows).to_csv(_out(paths) / "change_in_rate.csv", index=False)
-    corr, n = W.slope_correlates(df)
+    corr, n = W.slope_correlates(full)
     corr.to_csv(_out(paths) / "slope_correlates.csv", index=False)
     print(f"[correlates] participants with a slope: {n}")
 

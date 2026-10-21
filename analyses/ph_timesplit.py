@@ -1,7 +1,8 @@
 """Hazard ratios by follow-up period (Supplementary Table 19).
 
-Each Table 2 gait model (the five facets and the DLGI, on the common samples of
-prepare_base) is refit with the measure's coefficient free to differ between three
+Each Table 2 gait model (the five facets and the DLGI) is refit on the Table 2 sample
+and scores: for mortality the first-recording scores of analyses.map_mortality, for the
+incident outcomes the common samples of prepare_base. It is refit with the measure's coefficient free to differ between three
 follow-up periods cut at the tertiles of the outcome's event times; covariates keep
 one coefficient. Fit as (start, stop] episodes with lifelines' CoxTimeVaryingFitter.
 Equality of the three period HRs: likelihood-ratio test against the single-HR model
@@ -21,10 +22,11 @@ from lifelines import CoxPHFitter, CoxTimeVaryingFitter
 from scipy.stats import chi2
 from statsmodels.stats.multitest import multipletests
 
+from analyses import map_mortality
 from analyses.incremental_ladder import samples
 from analyses.map_incident import load_cohort
 from dlgait.config import load_paths
-from dlgait.outcomes.scores import COV, PREDICTORS, prepare_base, raw_col
+from dlgait.outcomes.scores import COV, MORT_Z, PREDICTORS, prepare_base, raw_col
 
 KEYS = ["MI", "L1", "L2", "L3", "L4", "L5"]
 N_PERIODS = 3
@@ -58,11 +60,16 @@ def episodes(sub, cut):
     return ep.reset_index(drop=True)
 
 
-def fit_key(fixed, raw, cut, wrist_extra):
-    cov = list(COV) + list(wrist_extra)
-    sub = fixed[["_time", "_event", raw] + cov].copy()
-    sd = sub[raw].std()
-    sub["x"] = (sub[raw] - sub[raw].mean()) / (sd if sd and np.isfinite(sd) else 1.0)
+def fit_key(fixed, raw, cut, wrist_extra, demog=COV, standardize=True):
+    """standardize=False keeps `raw` on its own scale (already a z-score, as the
+    Table 2 mortality scores are)."""
+    cov = list(demog) + list(wrist_extra)
+    sub = fixed[["_time", "_event", raw] + cov].dropna().copy()
+    if standardize:
+        sd = sub[raw].std()
+        sub["x"] = (sub[raw] - sub[raw].mean()) / (sd if sd and np.isfinite(sd) else 1.0)
+    else:
+        sub["x"] = sub[raw]
     sub = sub.drop(columns=[raw])
     ep = episodes(sub, cut)
     per = [f"x_p{p}" for p in range(N_PERIODS)]
@@ -100,7 +107,18 @@ def run(paths):
     df = load_cohort(paths)
     pb = prepare_base(df, paths)
     rows = []
+    frame, extra = map_mortality.build(paths)
+    mort = frame.rename(columns={"followup": "_time", "died": "_event"})
+    need = ["_time", "_event", *[MORT_Z[k] for k in KEYS], *map_mortality.DEMOG, *extra]
+    mort = mort[need].dropna()
+    cut = cuts(mort)
+    for key in KEYS:
+        rows.append({"outcome": LABEL["mortality"], "key": key,
+                     **fit_key(mort, MORT_Z[key], cut, extra, map_mortality.DEMOG,
+                               standardize=False)})
     for oc, fixed in samples(pb, df, paths):
+        if oc == "mortality":
+            continue
         cut = cuts(fixed)
         for key, _, _ in PREDICTORS:
             if key in KEYS:

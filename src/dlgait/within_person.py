@@ -28,7 +28,7 @@ from dlgait.facets import (DLGI_WEIGHTS, DOMAIN_DEFS, DOMAINS, FACETS, GSI_WEIGH
                            WINSOR_PREFIX, attach_domain_scores, baseline_pc1,
                            resolve_facets, weighted_index, winsorize_baseline)
 from dlgait.stats.lmm import (add_within_between, baseline_z, fit_aging,
-                              fit_within_between)
+                              fit_within_between, sensor_covars)
 
 # --- measures and labels -----------------------------------------------------------
 MEASURES = [*FACETS, *DOMAINS, "MI", "GSI"]
@@ -91,9 +91,7 @@ def score_map(df, mi_weights=DLGI_WEIGHTS, verbose=False):
     """Facet, non-gait and index scores on every recording. Returns a copy carrying
     pc_<block>, pc_MI, pc_GSI and the winsorized non-gait features.
 
-    mi_weights: weights of pc_MI. The paper's DLGI uses DLGI_WEIGHTS; the change-in-rate
-    column of Supplementary Table S3 and Supplementary Fig. S8 were computed with the GSI
-    weights restricted to the five facets (see analyses.within_person)."""
+    mi_weights: weights of pc_MI (the DLGI)."""
     add_facet_scores(df, verbose=verbose)
     pcs = {k: f"pc_{k}" for k in FACETS if f"pc_{k}" in df.columns}
     df["pc_MI"] = weighted_index(df, pcs, mi_weights)
@@ -130,9 +128,11 @@ def slope_rows(df, keys=MEASURES, cols=None, require_rs=True):
 
 def change_in_rate(df, col):
     """Quadratic within-person age term (Mundlak-split age_dev^2) with between-person
-    linear and quadratic age, sex, education and device; random slope on age_dev.
-    Slopes are evaluated at the 10th and 90th percentile of age_dev."""
-    need = [col, AGE_COL, DEVICE_COL, ID_COL, *COVARS]
+    linear and quadratic age, sex, education, device, wear days and recording season;
+    random slope on age_dev. Slopes are evaluated at the 10th and 90th percentile of
+    age_dev."""
+    sensor = sensor_covars(df, col)
+    need = [col, AGE_COL, DEVICE_COL, ID_COL, *COVARS, *sensor]
     sub = df[need].dropna().copy()
     if sub.empty or sub[ID_COL].nunique() < 100:
         return None
@@ -148,7 +148,7 @@ def change_in_rate(df, col):
         return None
     sub["_z"] = z
     terms = ["age_dev", "age_dev_sq_dev", "age_dev_sq_bar", "age_bar_c", "age_bar_sq",
-             *COVARS]
+             *COVARS, *sensor]
     if sub[DEVICE_COL].nunique() > 1:
         terms.append("C(device)")
     res, mtype, _ = fit_within_between("_z ~ " + " + ".join(terms), sub)

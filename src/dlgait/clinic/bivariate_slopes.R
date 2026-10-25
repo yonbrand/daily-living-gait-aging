@@ -21,10 +21,10 @@
 # is seeded with set.seed(i), so the CI does not depend on the number of workers.
 # Fits try optim first and fall back to nlminb.
 
-suppressPackageStartupMessages({library(nlme); library(MASS); library(parallel)})
+suppressPackageStartupMessages({library(nlme); library(parallel)})
 args <- commandArgs(trailingOnly = TRUE)
 if (length(args) < 2) stop("usage: Rscript bivariate_slopes.R <input.csv> <output.csv>")
-B <- 200L   # parametric-bootstrap replicates
+B <- 2000L  # parametric-bootstrap replicates
 WORKERS <- min(as.integer(Sys.getenv("BOOT_WORKERS", "20")), detectCores())
 d_all <- read.csv(args[1], stringsAsFactors = FALSE)
 keys <- setdiff(unique(d_all$key), "")
@@ -71,7 +71,9 @@ sim_refit <- function(seed, d, fit) {
   set.seed(seed)
   cc <- cors(f)
   ids <- levels(d$projid)
-  b <- mvrnorm(length(ids), mu = rep(0, 4), Sigma = cc$vc)
+  # Cholesky draw: continuous in Sigma, so near-identical inputs give near-identical
+  # draws (mvrnorm's eigendecomposition can flip signs and reshuffle them)
+  b <- matrix(rnorm(length(ids) * 4), ncol = 4) %*% chol(as.matrix(cc$vc))
   colnames(b) <- colnames(cc$vc)
   bi <- b[match(as.character(d$projid), ids), , drop = FALSE]
   isw <- d$m == "wrist"
@@ -92,7 +94,7 @@ sim_refit <- function(seed, d, fit) {
 }
 
 cl <- makeCluster(WORKERS)
-invisible(clusterEvalQ(cl, suppressPackageStartupMessages({library(nlme); library(MASS)})))
+invisible(clusterEvalQ(cl, suppressPackageStartupMessages(library(nlme))))
 clusterExport(cl, c("fit_one", "cors", "sim_refit"))
 out <- list()
 for (k in keys) {

@@ -8,7 +8,7 @@ statsmodels cannot fit a measure-specific residual variance; see that file for t
 model. Wrist-only covariates (season harmonics, wear days, device) enter as w_* columns
 that are zero on clinic rows, so the clinic walk is never adjusted for them.
 
-Needs R >= 4 with nlme and MASS. Rscript is taken from the RSCRIPT environment variable,
+Needs R >= 4 with nlme. Rscript is taken from the RSCRIPT environment variable,
 else from PATH.
 """
 from __future__ import annotations
@@ -59,13 +59,13 @@ def long_pair(long8, key="MI"):
 def rscript():
     exe = os.environ.get("RSCRIPT") or shutil.which("Rscript")
     if not exe:
-        raise RuntimeError("Rscript not found: set RSCRIPT or put R (>= 4, with nlme "
-                           "and MASS) on PATH")
+        raise RuntimeError("Rscript not found: set RSCRIPT or put R (>= 4, with nlme) "
+                           "on PATH")
     return exe
 
 
 def run_r(in_csv, out_csv):
-    """Fit the model and bootstrap the CI (about 6 min); writes `out_csv`."""
+    """Fit the model and bootstrap the CI (about 2 h with 11 workers); writes `out_csv`."""
     exe = rscript()
     env = dict(os.environ)
     # a conda R needs its DLL folders on PATH when called directly

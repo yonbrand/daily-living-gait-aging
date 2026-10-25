@@ -15,7 +15,7 @@
  },
  {
   "section": "Abstract",
-  "sentence": "In 7,451 adults from NHANES, recorded with a different device, the facet structure and mortality associations replicated, the DLGI improved prediction of death, and, and age-related differences in most facets became pronounced by the early fifties.",
+  "sentence": "In 7,451 adults from NHANES, recorded with a different device, the facet structure and mortality associations replicated, the DLGI improved prediction of death, and age-related differences in most facets became pronounced by the early fifties.",
   "number": "7,451",
   "occurrence": 0,
   "source": "results/nhanes_decline_onset/level_age_trajectory.csv: n (common sample ages 20-79, all ten blocks); also Table1 NHANES n"
@@ -274,45 +274,45 @@
  },
  {
   "section": "Results",
-  "sentence": "In this subsample, the DLGI and clinic gait speed declined at similar average rates (−0.17 and −0.16 SD per year), and participants who declined faster on one also declined faster on the other (correlation of person-specific rates of decline in a bivariate mixed-effects model, r = 0.76, 95% CI 0.65–0.90).",
+  "sentence": "In this subsample, the DLGI and clinic gait speed declined at similar average rates (−0.17 and −0.16 SD per year), and participants who declined faster on one also declined faster on the other (correlation of person-specific rates of decline in a bivariate mixed-effects model, r = 0.76, 95% CI 0.62–0.90).",
   "number": "−0.17",
   "occurrence": 0,
   "source": "results/clinic_comparison/clinic_slopes.csv: MI slope_sd_per_year -0.166"
  },
  {
   "section": "Results",
-  "sentence": "In this subsample, the DLGI and clinic gait speed declined at similar average rates (−0.17 and −0.16 SD per year), and participants who declined faster on one also declined faster on the other (correlation of person-specific rates of decline in a bivariate mixed-effects model, r = 0.76, 95% CI 0.65–0.90).",
+  "sentence": "In this subsample, the DLGI and clinic gait speed declined at similar average rates (−0.17 and −0.16 SD per year), and participants who declined faster on one also declined faster on the other (correlation of person-specific rates of decline in a bivariate mixed-effects model, r = 0.76, 95% CI 0.62–0.90).",
   "number": "−0.16",
   "occurrence": 0,
   "source": "results/clinic_comparison/clinic_slopes.csv: G8 slope_sd_per_year -0.164"
  },
  {
   "section": "Results",
-  "sentence": "In this subsample, the DLGI and clinic gait speed declined at similar average rates (−0.17 and −0.16 SD per year), and participants who declined faster on one also declined faster on the other (correlation of person-specific rates of decline in a bivariate mixed-effects model, r = 0.76, 95% CI 0.65–0.90).",
+  "sentence": "In this subsample, the DLGI and clinic gait speed declined at similar average rates (−0.17 and −0.16 SD per year), and participants who declined faster on one also declined faster on the other (correlation of person-specific rates of decline in a bivariate mixed-effects model, r = 0.76, 95% CI 0.62–0.90).",
   "number": "0.76",
   "occurrence": 0,
   "source": "results/clinic_bivariate/bivariate_slopes.csv: MI slope_cor 0.7599"
  },
  {
   "section": "Results",
-  "sentence": "In this subsample, the DLGI and clinic gait speed declined at similar average rates (−0.17 and −0.16 SD per year), and participants who declined faster on one also declined faster on the other (correlation of person-specific rates of decline in a bivariate mixed-effects model, r = 0.76, 95% CI 0.65–0.90).",
+  "sentence": "In this subsample, the DLGI and clinic gait speed declined at similar average rates (−0.17 and −0.16 SD per year), and participants who declined faster on one also declined faster on the other (correlation of person-specific rates of decline in a bivariate mixed-effects model, r = 0.76, 95% CI 0.62–0.90).",
   "number": "95",
   "occurrence": 0,
   "source": "results/clinic_bivariate/bivariate_slopes.csv: MI slope_cor_lo/slope_cor_hi = 2.5/97.5 percentiles (95% CI)"
  },
  {
   "section": "Results",
-  "sentence": "In this subsample, the DLGI and clinic gait speed declined at similar average rates (−0.17 and −0.16 SD per year), and participants who declined faster on one also declined faster on the other (correlation of person-specific rates of decline in a bivariate mixed-effects model, r = 0.76, 95% CI 0.65–0.90).",
-  "number": "0.65",
+  "sentence": "In this subsample, the DLGI and clinic gait speed declined at similar average rates (−0.17 and −0.16 SD per year), and participants who declined faster on one also declined faster on the other (correlation of person-specific rates of decline in a bivariate mixed-effects model, r = 0.76, 95% CI 0.62–0.90).",
+  "number": "0.62",
   "occurrence": 0,
-  "source": "results/clinic_bivariate/bivariate_slopes.csv: MI slope_cor_lo 0.6520"
+  "source": "results/clinic_bivariate/bivariate_slopes.csv: MI slope_cor_lo 0.6242"
  },
  {
   "section": "Results",
-  "sentence": "In this subsample, the DLGI and clinic gait speed declined at similar average rates (−0.17 and −0.16 SD per year), and participants who declined faster on one also declined faster on the other (correlation of person-specific rates of decline in a bivariate mixed-effects model, r = 0.76, 95% CI 0.65–0.90).",
+  "sentence": "In this subsample, the DLGI and clinic gait speed declined at similar average rates (−0.17 and −0.16 SD per year), and participants who declined faster on one also declined faster on the other (correlation of person-specific rates of decline in a bivariate mixed-effects model, r = 0.76, 95% CI 0.62–0.90).",
   "number": "0.90",
   "occurrence": 0,
-  "source": "results/clinic_bivariate/bivariate_slopes.csv: MI slope_cor_hi 0.8988"
+  "source": "results/clinic_bivariate/bivariate_slopes.csv: MI slope_cor_hi 0.9039"
  },
  {
   "section": "Results",
@@ -1100,17 +1100,17 @@
  },
  {
   "section": "Methods",
-  "sentence": "Person-specific rates of decline were compared with a bivariate linear mixed-effects model with correlated random intercepts and age slopes for the two standardized measures, adjusted for age, sex and education and, for the wrist measure, recording season, wear time and device; visits were paired by annual assessment cycle, and the 95% CI of the slope correlation came from a 200-replicate parametric bootstrap.",
+  "sentence": "Person-specific rates of decline were compared with a bivariate linear mixed-effects model with correlated random intercepts and age slopes for the two standardized measures, adjusted for age, sex and education and, for the wrist measure, recording season, wear time and device; visits were paired by annual assessment cycle, and the 95% CI of the slope correlation came from a 2,000-replicate parametric bootstrap.",
   "number": "95",
   "occurrence": 0,
   "source": "results/clinic_bivariate/bivariate_slopes.csv: MI slope_cor_lo/slope_cor_hi = 2.5/97.5 percentiles (95% CI)"
  },
  {
   "section": "Methods",
-  "sentence": "Person-specific rates of decline were compared with a bivariate linear mixed-effects model with correlated random intercepts and age slopes for the two standardized measures, adjusted for age, sex and education and, for the wrist measure, recording season, wear time and device; visits were paired by annual assessment cycle, and the 95% CI of the slope correlation came from a 200-replicate parametric bootstrap.",
-  "number": "200",
+  "sentence": "Person-specific rates of decline were compared with a bivariate linear mixed-effects model with correlated random intercepts and age slopes for the two standardized measures, adjusted for age, sex and education and, for the wrist measure, recording season, wear time and device; visits were paired by annual assessment cycle, and the 95% CI of the slope correlation came from a 2,000-replicate parametric bootstrap.",
+  "number": "2,000",
   "occurrence": 0,
-  "source": "results/clinic_bivariate/bivariate_slopes.csv: MI boot_B 200 (B fixed in src/dlgait/clinic/bivariate_slopes.R)"
+  "source": "results/clinic_bivariate/bivariate_slopes.csv: MI boot_B 2000 (B fixed in src/dlgait/clinic/bivariate_slopes.R)"
  },
  {
   "section": "Methods",
@@ -1604,7 +1604,7 @@
  },
  {
   "section": "Captions",
-  "sentence": "(b) Rush Memory and Aging Project, first recording per participant, N = 1,023, Axivity or GENEActive.",
+  "sentence": "(b) Rush Memory and Aging Project, first recording per participant, N = 1,023, Axivity or GENEActiv.",
   "number": "1,023",
   "occurrence": 0,
   "source": "MAP first recordings in xsec_scores (1,023)"

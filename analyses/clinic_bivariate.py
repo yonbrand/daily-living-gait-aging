@@ -1,8 +1,8 @@
 """Correlation of person-specific rates of decline, DLGI vs clinic gait speed, from a
-bivariate mixed model with a 200-replicate parametric bootstrap CI (matched cohort).
+bivariate mixed model with a 2,000-replicate parametric bootstrap CI (matched cohort).
 
     python -m analyses.clinic_bivariate
-Writes results/clinic_bivariate/bivariate_slopes.csv. Needs R >= 4 with nlme and MASS
+Writes results/clinic_bivariate/bivariate_slopes.csv. Needs R >= 4 with nlme
 (Rscript from the RSCRIPT environment variable, else PATH).
 """
 from __future__ import annotations

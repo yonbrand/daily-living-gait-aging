@@ -7,10 +7,9 @@ channels:
 dependencies:
   - python=3.10.13
   - pip
-  # analyses/clinic_bivariate only (or any R >= 4 with nlme and MASS):
+  # analyses/clinic_bivariate only (or any R >= 4 with nlme):
   # - r-base>=4
   # - r-nlme
-  # - r-mass
   - pip:
       - numpy==1.26.4
       - scipy==1.13.1

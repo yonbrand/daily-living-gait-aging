@@ -43,7 +43,7 @@ conda activate dlgait
 cp config/paths.example.yaml config/paths.yaml   # then edit the paths
 ```
 
-One analysis (`clinic_bivariate`) also needs R >= 4 with the `nlme` and `MASS` packages
+One analysis (`clinic_bivariate`) also needs R >= 4 with the `nlme` package
 (see the optional block in `environment.yml`). It calls the `Rscript` named by the
 `RSCRIPT` environment variable, else the one on `PATH`.
 
@@ -114,7 +114,7 @@ are listed in [KNOWN_DIFFERENCES.md](KNOWN_DIFFERENCES.md).
 | Supp. Tables 7, 8 | `clinic_comparison` | `TableS7.py`, `TableS8.py` | MAP | minutes |
 | Supp. Table 9 | `clinical_utility` | `TableS9.py` | MAP | ~25 min |
 | Supp. Table 10 | `full_feature_benchmark` | `TableS10.py` | MAP | ~4 h |
-| Results: DLGI vs clinic decline, r | `clinic_bivariate` (R) | (text only) | MAP | ~10-30 min |
+| Results: DLGI vs clinic decline, r | `clinic_bivariate` (R) | (text only) | MAP | ~2 h (11 workers) |
 | Methods: breakpoints without adults under 40 | `nhanes_onset_age40` | (text only) | NHANES | ~30 min |
 | Supp. Table 11 | `incremental_ladder` | `TableS11.py` | MAP | ~15 min |
 | Supp. Tables 12, 13 | `nhanes_decline_onset`, `nhanes_breakpoint_sex`, `nhanes_breakpoint_diff` | `TableS12.py`, `TableS13.py` | NHANES | 1-3 h each |

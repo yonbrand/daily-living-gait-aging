@@ -25,15 +25,17 @@ visit-level and participant-level clinical files.
 
 ### Building the MAP analysis table
 
-**1. Gait, activity and sleep features** (GPU; about 6.5 min per recording). Run once per
-device, each into its own folder under `features_dir`:
+**1. Gait, activity and sleep features** (GPU; about 6.5 min per recording). One run
+over all recordings; the device is detected from each file (`.cwa` Axivity, `.bin`
+GENEActive) and its outputs go to `<features_dir>/axivity/` or `<features_dir>/geneactive/`:
 
 ```bash
-python -m dlgait.extraction.run_pipeline --input <Axivity recordings> \
-    --output <features_dir>/axivity --device Axivity --weights <weights_dir>
-python -m dlgait.extraction.run_pipeline --input <GENEActive recordings> \
-    --output <features_dir>/geneactive --device GENEActive --weights <weights_dir>
+python -m dlgait.extraction.run_pipeline --input <raw_dir> --output <features_dir> \
+    --weights <weights_dir>
 ```
+
+`.mat` exports carry no device marker; run them separately with `--device Axivity` or
+`--device GENEActive`.
 
 Each recording is resampled to 30 Hz, walking bouts are detected and characterized with
 ElderNet, and the run writes per-recording `bouts/`, `windows/`, `daily_pa/`,
@@ -62,9 +64,7 @@ The output is `map_visits.csv`, with one row per recording that has an RADC visi
 recordings of 1,023 participants in the manuscript), and `recording_season.csv`. Point
 `visits` and `recording_season` in the config at them.
 
-Recordings of the 2024 recruitment batch were extracted into a separate folder
-(`axivity_2024new`) and are folded into the Axivity device by step 3. See
-[KNOWN_DIFFERENCES.md](KNOWN_DIFFERENCES.md) for the recordings that were originally
+See [KNOWN_DIFFERENCES.md](KNOWN_DIFFERENCES.md) for the recordings that were originally
 extracted from `.mat` exports.
 
 ## NHANES 2011-2014

@@ -10,18 +10,18 @@ Architecture (3 stages):
   Stage 2: Gait Detection   — signal → walking bouts (ElderNet classification)
   Stage 3: Feature Extract  — bouts → window-level & bout-level gait features
 
-Output structure:
-  {output_path}/
-    bouts/          — one CSV per subject (bout-level features)
-    windows/        — one CSV per subject (window-level features)
-    daily_pa/       — one CSV per subject (daily physical activity)
-
-For summary statistics, run aggregate_subjects.py separately:
-    python aggregate_subjects.py --output-dir {output_path}
+Output structure (the device is detected per file: .cwa(.gz) Axivity, .bin(.gz)
+GENEActive; .mat files take --device):
+  {output}/axivity/ and {output}/geneactive/, each with
+    bouts/          — one CSV per recording (bout-level features)
+    windows/        — one CSV per recording (window-level features)
+    daily_pa/       — one CSV per recording (daily physical activity)
+    daily_sleep/    — one CSV per recording (nightly sleep)
+    rar/            — one CSV per recording (rest-activity rhythm)
 
 Usage:
-    python run_pipeline.py                           # use default config.yaml
-    python run_pipeline.py --config path/to/cfg.yaml
+    python -m dlgait.extraction.run_pipeline --input <raw_dir> --output <features_dir>
+        --weights <weights_dir> [--device Axivity|GENEActive  (only for .mat files)]
 """
 
 import argparse
@@ -110,6 +110,7 @@ def process_subject(
     output_dir: Path,
     stages: set,
     skip_canonical_ids: Optional[set] = None,
+    sensor_device: Optional[str] = None,
 ) -> bool:
     """
     Full pipeline for a single subject: Stages 1-3 + save CSVs.
@@ -119,6 +120,8 @@ def process_subject(
             families to compute. Preprocessing always runs.
         skip_canonical_ids: optional set of canonical IDs to skip outright
             (used for "already-in-summary" dedup).
+        sensor_device: 'Axivity' or 'GENEActive' (see file_device); defaults to
+            cfg.sensor_device.
 
     Returns:
         True if processed successfully, False otherwise.
@@ -147,7 +150,7 @@ def process_subject(
     logger.info(f"Processing {subject_id}: {Path(file_path).name}")
 
     # STAGE 1 (load): device-specific raw read -> uniform {acc, fs, start_time_str}
-    raw_data = extract_raw_data(file_path, cfg.sensor_device)
+    raw_data = extract_raw_data(file_path, sensor_device or cfg.get("sensor_device"))
     if raw_data is None:
         return False
 
@@ -370,8 +373,27 @@ def _save_empty_bouts(subject_id, output_dir):
 # Main entry points
 # ============================================================================
 
+RAW_DEVICE = {".cwa": "Axivity", ".bin": "GENEActive"}
+
+
+def file_device(file_path, mat_device: Optional[str] = None) -> str:
+    """Axivity for .cwa(.gz), GENEActive for .bin(.gz). A .mat export carries no
+    device marker in its name, so it takes `mat_device` (the --device option)."""
+    name = Path(file_path).name.lower()
+    if name.endswith(".gz"):
+        name = name[:-3]
+    dev = RAW_DEVICE.get(Path(name).suffix)
+    if dev is None:
+        dev = mat_device
+    if dev is None:
+        raise ValueError(f"{Path(file_path).name}: the device of a .mat file must be "
+                         f"given with --device")
+    return dev
+
+
 def run_full_pipeline(cfg, stages=None, skip_canonical_ids: Optional[set] = None):
-    """Run the feature extraction pipeline on all subjects.
+    """Run the feature extraction pipeline on all subjects. Each recording is written
+    under <output_path>/<device>/ (axivity or geneactive).
 
     Args:
         stages: iterable subset of {'gait', 'pa', 'sleep'}. Defaults to all.
@@ -399,16 +421,20 @@ def run_full_pipeline(cfg, stages=None, skip_canonical_ids: Optional[set] = None
     # Discover files (.mat, Axivity .cwa(.gz), GENEActive .bin(.gz))
     files = list_input_files(cfg.data.data_path)
     logger.info(f"Found {len(files)} input files to process under {cfg.data.data_path}")
+    # resolve every file's device first, so a .mat without --device fails before any work
+    sensors = [file_device(f, cfg.get("sensor_device")) for f in files]
     if skip_canonical_ids:
         logger.info(f"Dedup gate: {len(skip_canonical_ids)} canonical IDs from prior summary will be skipped")
 
     # Process subjects
     n_success = 0
-    for file_path in tqdm(files, desc="Processing subjects"):
+    for file_path, sensor in tqdm(list(zip(files, sensors)), desc="Processing subjects"):
+        out_dir = output_dir / sensor.lower()
+        out_dir.mkdir(exist_ok=True)
         try:
             success = process_subject(
-                file_path, models, cfg, device, output_dir, stages,
-                skip_canonical_ids=skip_canonical_ids,
+                file_path, models, cfg, device, out_dir, stages,
+                skip_canonical_ids=skip_canonical_ids, sensor_device=sensor,
             )
             if success:
                 n_success += 1
@@ -416,7 +442,7 @@ def run_full_pipeline(cfg, stages=None, skip_canonical_ids: Optional[set] = None
             sid = parse_subject_id(file_path) or Path(file_path).name
             logger.error(f"Failed on {file_path}: {e}", exc_info=True)
             try:
-                _write_failed_sentinel(sid, output_dir, f"{type(e).__name__}: {e}")
+                _write_failed_sentinel(sid, out_dir, f"{type(e).__name__}: {e}")
             except Exception as sentinel_err:
                 logger.error(f"  (also failed to write sentinel for {sid}: {sentinel_err})")
         finally:
@@ -455,8 +481,9 @@ def main():
     parser.add_argument("--input", required=True,
                         help="folder searched recursively for .cwa(.gz), .bin(.gz), .mat")
     parser.add_argument("--output", required=True,
-                        help="output folder for this device (bouts/, windows/, ...)")
-    parser.add_argument("--device", required=True, choices=["Axivity", "GENEActive"])
+                        help="features folder; recordings go to axivity/ and geneactive/")
+    parser.add_argument("--device", default=None, choices=["Axivity", "GENEActive"],
+                        help="device of .mat files (.cwa and .bin are detected)")
     parser.add_argument("--weights", required=True, help="folder with the ElderNet .pt files")
     parser.add_argument("--stages", nargs="+", choices=list(ALL_STAGES),
                         default=list(ALL_STAGES))

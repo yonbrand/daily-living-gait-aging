@@ -58,13 +58,12 @@ ElderNet model weights. The six weight files are attached to the
 ### 1. Feature extraction (raw recordings to per-recording files)
 
 ```bash
-python -m dlgait.extraction.run_pipeline --input <raw folder> --output <out>/axivity \
-    --device Axivity --weights <weights folder>
-python -m dlgait.extraction.run_pipeline --input <raw folder> --output <out>/geneactive \
-    --device GENEActive --weights <weights folder>
+python -m dlgait.extraction.run_pipeline --input <raw folder> --output <features folder> \
+    --weights <weights folder>
 ```
 
-Each recording yields bout, window, daily activity, sleep and rest-activity files. The
+The device is detected from each file (`.cwa` Axivity, `.bin` GENEActive) and its outputs
+go to `axivity/` or `geneactive/` under the features folder. Each recording yields bout, window, daily activity, sleep and rest-activity files. The
 aggregation, MAP merge with the RADC files, MIMS circadian metrics and the NHANES
 download and extraction steps are described in [DATA.md](DATA.md).
 

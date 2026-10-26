@@ -3,10 +3,9 @@
     python -m dlgait.cohorts.build_map --features <dir> --circadian <circadian_rar.csv>
         --radc-long <long.xlsx> --radc-cross <cross.xlsx> --out <dir>
 
-<features> holds one folder per extraction run (axivity/, axivity_2024new/,
-geneactive/), each with bouts/, windows/, daily_pa/, daily_sleep/ and rar/.
-axivity_2024new is the 2024 recruitment batch recorded with the same Axivity device;
-it is folded into `axivity`. Writes:
+<features> is the run_pipeline output: one folder per device (axivity/, geneactive/;
+the folder name is the device label), each with bouts/, windows/, daily_pa/,
+daily_sleep/ and rar/. Writes:
 
   map_visits.csv        one row per recording with an RADC visit: features, RADC
                         variables, derived outcomes, MIMS rest-activity metrics
@@ -25,7 +24,6 @@ from dlgait.extraction.aggregate_subjects import (_preprocess_bout_df,
 from dlgait.extraction.io_utils import canonical_id
 
 KEYS = ["projid", "fu_year"]
-NEW_BATCH, DEVICE = "axivity_2024new", "axivity"
 # Rest-activity metrics taken from the MIMS circadian run (dlgait.circadian); the
 # ENMO-based values the extraction writes for these are replaced. rar_sri is kept.
 RAR_COLS = ["rar_is", "rar_iv", "rar_l5", "rar_m10", "rar_ra", "rar_l5_onset_hour"]
@@ -39,17 +37,14 @@ def _int_keys(df):
 
 
 def recording_features(features: Path) -> pd.DataFrame:
-    """Per-recording summary over every extraction folder (folder order: sorted), the
-    2024 batch relabelled, one row per (projid, fu_year) keeping the first."""
+    """Per-recording summary over every device folder (folder order: sorted), one row
+    per (projid, fu_year) keeping the first."""
     ss = _int_keys(aggregate_from_directory(str(features), include_hist_bins=True))
-    ss = ss.drop_duplicates(KEYS, keep="first")
-    ss.loc[ss["device"] == NEW_BATCH, "device"] = DEVICE
-    return ss
+    return ss.drop_duplicates(KEYS, keep="first")
 
 
 def all_bouts(features: Path) -> pd.DataFrame:
-    """Every bout with its start time. A recording extracted in both Axivity folders
-    keeps the 2024 batch."""
+    """Every bout with its start time."""
     parts = []
     for d in sorted(p for p in features.iterdir() if (p / "bouts").is_dir()):
         for f in sorted((d / "bouts").glob("*.csv")):
@@ -64,9 +59,7 @@ def all_bouts(features: Path) -> pd.DataFrame:
             parts.append(b[["subject_id", "start_time", "device"]])
     df = pd.concat(parts, ignore_index=True)
     df["subject_id"] = df["subject_id"].astype(str)
-    both = (set(df.loc[df["device"] == DEVICE, "subject_id"])
-            & set(df.loc[df["device"] == NEW_BATCH, "subject_id"]))
-    return df[~((df["device"] == DEVICE) & df["subject_id"].isin(both))]
+    return df
 
 
 def circadian(path: Path) -> pd.DataFrame:

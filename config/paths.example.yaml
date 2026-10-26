@@ -1,21 +1,62 @@
-# Copy to config/paths.yaml and edit. Relative paths resolve against the repo root.
-# Nothing in these locations is ever committed.
+# Copy to config/paths.yaml and edit the values only (keep every key and its nesting).
+# Relative paths resolve against the repo root. Nothing in these locations is ever
+# committed. Sizes in brackets are those of the paper's data, for orientation.
+# "Build step" = read only by the build commands in DATA.md, not by run.py analyses.
 
-results_dir: results      # analysis outputs (CSV)
-output_dir: output        # display items (figures/, tables/)
-weights_dir: weights      # ElderNet model weights (GitHub release asset)
+results_dir: results      # analysis outputs (CSV), created by run.py
+output_dir: output        # display items (figures/, tables/), created by run.py
+weights_dir: weights      # folder with the six ElderNet .pt files of GitHub release v1.0
 
 map:
-  raw_dir: data/map/raw                       # wrist recordings (.cwa/.bin/.mat), from RADC
-  features_dir: data/map/features             # per-recording bout/window/daily files (extraction output)
-  visits: data/map/map_visits.csv             # one row per recording: features + RADC variables
+  # Build step. Raw wrist recordings as delivered by RADC, one file per recording
+  # (.cwa/.cwa.gz Axivity, .bin/.bin.gz GENEActive, or .mat); the projid and visit are
+  # parsed from the file name. Input of dlgait.extraction.run_pipeline.
+  raw_dir: data/map/raw
+
+  # Build step. Extraction output: one sub-folder per device run (axivity/,
+  # axivity_2024new/, geneactive/), each with one CSV per recording,
+  # <projid>_<visit>.csv, in each of:
+  #   bouts/        one row per walking bout      [~1,000 rows x 21 columns]
+  #   windows/      one row per 10 s gait window  [~20,000 x 11: speed, cadence, ...]
+  #   daily_pa/     one row per recorded day      [~9 x 4: TDPA]
+  #   daily_sleep/  one row per night             [~10 x 10]
+  #   rar/          one row (rest-activity rhythm) [1 x 7]
+  # Input of dlgait.cohorts.build_map.
+  features_dir: data/map/features
+
+  # Output of build_map. One row per recording (participant x visit), keys projid +
+  # fu_year: recording-level wrist features + RADC variables
+  # [2,523 recordings x 838 columns; 1,023 participants].
+  visits: data/map/map_visits.csv
+
+  # Output of build_map. One row per recording, key sub_id (<projid>_<visit>):
+  # season_doy, season_sin1/cos1/sin2/cos2 of the median bout date [2,550 x 6].
   recording_season: data/map/recording_season.csv
-  radc_long: data/map/dataset_1707_long_06-10-2026.xlsx            # RADC visit-level file
-  radc_cross: data/map/dataset_1707_cross-sectional_06-10-2026.xlsx  # RADC participant-level file
-  radc_long_followup: data/map/dataset_1707_long_08-04-2026.xlsx   # vital status / censoring
+
+  # RADC files (request from radc.rush.edu); radc_long and radc_cross: build step.
+  # Visit level: one row per participant x annual visit, keys projid + fu_year
+  # [18,260 x 43; 2,565 participants].
+  radc_long: data/map/dataset_1707_long_06-10-2026.xlsx
+  # Participant level: one row per participant, key projid [2,565 x 29].
+  radc_cross: data/map/dataset_1707_cross-sectional_06-10-2026.xlsx
+  # Later visit-level release for follow-up, vital status and censoring; same layout
+  # as radc_long [18,368 x 56].
+  radc_long_followup: data/map/dataset_1707_long_08-04-2026.xlsx
 
 nhanes:
-  dir: data/nhanes                            # downloads + extraction output
+  # Working folder of the NHANES build (DATA.md). Must contain _cache/ with the public
+  # CDC files (DEMO_G.xpt, DEMO_H.xpt, ... and the linked-mortality .dat files), which
+  # dlgait.cohorts.nhanes_build.download fills.
+  dir: data/nhanes
+
+  # Output of the NHANES build. One row per participant with valid wrist data,
+  # projid = SEQN, fu_year = 0; same feature columns as map_visits [8,696 x 767].
   summary: data/nhanes/subject_summary_full.csv
+
+  # One row per NHANES 2011-2014 participant, key seqn: cycle, age_at_visit, msex,
+  # educ and the outcome variables [19,931 x 23].
   labels: data/nhanes/nhanes_labels.csv
+
+  # One row per adult with linked mortality, key seqn: event (1 = died), time_years,
+  # cycle [11,516 x 4].
   mortality: data/nhanes/nhanes_mortality.csv

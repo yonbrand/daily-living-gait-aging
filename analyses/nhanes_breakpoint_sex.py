@@ -1,4 +1,4 @@
-"""NHANES onset ages in men and women (Supplementary Table 12, last three columns):
+"""NHANES onset ages in men and women (Extended Data Table 3, last three columns):
 cluster bootstrap on the full frame split by sex, 2,000 resamples, Holm over ten blocks.
 
     python -m analyses.nhanes_breakpoint_sex

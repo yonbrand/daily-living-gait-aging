@@ -1,125 +1,132 @@
 {
  "slot": "TableS9",
- "caption": "Supplementary Table 9. Clinical utility of the DLGI relative to clinic gait speed, total daily physical activity, gait quantity and, as a sensitivity comparator, daily step count, at 5 years for mortality and 3 years for mobility disability. Twenty repeats of five-fold cross-validation with the facet scores, DLGI weights and standardization re-estimated within each training fold; 95% CIs from 500 participant bootstrap replicates rerunning the whole pipeline. IPA, index of prediction accuracy. Across all models, the observed-to-expected ratio ranged from 1.00 to 1.07 and the calibration slope from 0.88 to 0.97.",
+ "caption": "Supplementary Table 9. Incremental prognostic value of successive mobility measures. Four nested Cox models were fitted for each outcome: demographics; plus physical activity; plus gait quantity; and plus typical performance (F1), within-bout variability (F3), bout-to-bout variability (F4) and distributional structure and stability (F5). Models included device, valid wear days and recording season. Hazard ratios, likelihood-ratio tests and changes in cross-validated Harrell’s c are reported; q values for the final step were Benjamini–Hochberg corrected across the four outcomes. A further row per outcome re-enters the same final model with distributional structure and stability last, after activity, gait quantity and the other three facets, to separate what it adds from what the facets add together; being a single pre-specified test it carries no q value.",
  "rows": [
   [
-   "Outcome",
-   "Comparison",
-   "Δc (95% CI)",
-   "ΔIPA (95% CI)",
-   "Δ net benefit at 30% (95% CI)"
+   "Outcome and model step",
+   "Hazard ratio per SD (95% CI)",
+   "Likelihood-ratio chi-square (df), P",
+   "Cross-validated c, change (95% CI), P, q"
   ],
   [
-   "All-cause mortality",
-   "DLGI added to clinic gait speed",
-   "0.022 (0.006 to 0.041)",
-   "0.046 (0.009 to 0.092)",
-   "0.013 (-0.007 to 0.036)"
+   "All-cause mortality (n = 922, 299 events)",
+   "",
+   "",
+   ""
   ],
   [
-   "All-cause mortality",
-   "Clinic gait speed added to DLGI",
-   "-0.001 (-0.007 to 0.004)",
-   "-0.003 (-0.018 to 0.012)",
-   "0.000 (-0.010 to 0.007)"
+   "+ physical activity",
+   "0.67 (0.58 to 0.77)",
+   "32.3 (1), P < 0.001",
+   "0.735 to 0.745; +0.010 (-0.001 to +0.021); P = 0.06"
   ],
   [
-   "All-cause mortality",
-   "DLGI added to physical activity",
-   "0.029 (0.013 to 0.047)",
-   "0.079 (0.035 to 0.126)",
-   "0.022 (0.001 to 0.041)"
+   "+ gait quantity",
+   "0.63 (0.54 to 0.73)",
+   "36.3 (1), P < 0.001",
+   "0.745 to 0.764; +0.019 (+0.007 to +0.030); P = 0.003"
   ],
   [
-   "All-cause mortality",
-   "Physical activity added to DLGI",
-   "0.000 (-0.006 to 0.006)",
-   "-0.004 (-0.019 to 0.009)",
-   "-0.004 (-0.017 to 0.006)"
+   "+ Facets 1, 3, 4 and 5",
+   "",
+   "29.8 (4), P < 0.001",
+   "0.764 to 0.772; +0.009 (0.000 to +0.018); P = 0.07, q = 0.14"
   ],
   [
-   "All-cause mortality",
-   "DLGI added to gait quantity",
-   "0.012 (0.001 to 0.021)",
-   "0.023 (-0.001 to 0.047)",
-   "0.005 (-0.012 to 0.018)"
+   "Distributional structure and stability entered last (1 df)",
+   "0.69 (0.53 to 0.91)",
+   "7.0 (1), P = 0.008",
+   "0.773 to 0.772; -0.001 (-0.006 to +0.004); P = 0.73"
   ],
   [
-   "All-cause mortality",
-   "Gait quantity added to DLGI",
-   "0.000 (-0.006 to 0.003)",
-   "0.002 (-0.010 to 0.016)",
-   "0.005 (-0.007 to 0.015)"
+   "Incident parkinsonism (n = 428, 196 events)",
+   "",
+   "",
+   ""
   ],
   [
-   "All-cause mortality",
-   "DLGI added to daily step count",
-   "0.010 (0.000 to 0.019)",
-   "0.024 (0.001 to 0.049)",
-   "0.009 (-0.007 to 0.019)"
+   "+ physical activity",
+   "0.78 (0.65 to 0.93)",
+   "7.7 (1), P = 0.006",
+   "0.764 to 0.774; +0.011 (0.000 to +0.022); P = 0.06"
   ],
   [
-   "All-cause mortality",
-   "Daily step count added to DLGI",
-   "0.000 (-0.006 to 0.005)",
-   "0.003 (-0.010 to 0.014)",
-   "0.005 (-0.007 to 0.015)"
+   "+ gait quantity",
+   "1.15 (0.96 to 1.37)",
+   "2.4 (1), P = 0.12",
+   "0.774 to 0.771; -0.003 (-0.009 to +0.003); P = 0.36"
   ],
   [
-   "Incident mobility disability",
-   "DLGI added to clinic gait speed",
-   "0.028 (0.009 to 0.053)",
-   "0.038 (0.003 to 0.085)",
-   "0.008 (-0.024 to 0.040)"
+   "+ Facets 1, 3, 4 and 5",
+   "",
+   "21.1 (4), P < 0.001",
+   "0.771 to 0.780; +0.009 (-0.006 to +0.024); P = 0.26, q = 0.34"
   ],
   [
-   "Incident mobility disability",
-   "Clinic gait speed added to DLGI",
-   "0.011 (-0.002 to 0.027)",
-   "0.023 (-0.007 to 0.067)",
-   "0.001 (-0.025 to 0.029)"
+   "Distributional structure and stability entered last (1 df)",
+   "0.64 (0.43 to 0.96)",
+   "4.6 (1), P = 0.03",
+   "0.782 to 0.780; -0.001 (-0.009 to +0.006); P = 0.77"
   ],
   [
-   "Incident mobility disability",
-   "DLGI added to physical activity",
-   "0.034 (0.012 to 0.056)",
-   "0.042 (-0.001 to 0.094)",
-   "0.013 (-0.018 to 0.045)"
+   "Incident mobility disability (n = 500, 232 events)",
+   "",
+   "",
+   ""
   ],
   [
-   "Incident mobility disability",
-   "Physical activity added to DLGI",
-   "0.008 (-0.005 to 0.023)",
-   "0.019 (-0.006 to 0.053)",
-   "0.013 (-0.015 to 0.034)"
+   "+ physical activity",
+   "0.72 (0.62 to 0.84)",
+   "17.9 (1), P < 0.001",
+   "0.683 to 0.709; +0.026 (+0.009 to +0.043); P = 0.007"
   ],
   [
-   "Incident mobility disability",
-   "DLGI added to gait quantity",
-   "0.036 (0.010 to 0.061)",
-   "0.046 (0.003 to 0.097)",
-   "0.008 (-0.017 to 0.053)"
+   "+ gait quantity",
+   "0.84 (0.72 to 0.99)",
+   "4.2 (1), P = 0.04",
+   "0.709 to 0.715; +0.006 (-0.003 to +0.014); P = 0.17"
   ],
   [
-   "Incident mobility disability",
-   "Gait quantity added to DLGI",
-   "-0.002 (-0.009 to 0.004)",
-   "-0.003 (-0.018 to 0.006)",
-   "-0.001 (-0.019 to 0.012)"
+   "+ Facets 1, 3, 4 and 5",
+   "",
+   "34.1 (4), P < 0.001",
+   "0.715 to 0.750; +0.036 (+0.016 to +0.056); P = 0.001, q = 0.004"
   ],
   [
-   "Incident mobility disability",
-   "DLGI added to daily step count",
-   "0.027 (0.005 to 0.050)",
-   "0.037 (0.000 to 0.081)",
-   "0.009 (-0.020 to 0.047)"
+   "Distributional structure and stability entered last (1 df)",
+   "0.76 (0.56 to 1.03)",
+   "3.2 (1), P = 0.07",
+   "0.751 to 0.750; 0.000 (-0.006 to +0.005); P = 0.91"
   ],
   [
-   "Incident mobility disability",
-   "Daily step count added to DLGI",
-   "-0.001 (-0.010 to 0.006)",
-   "-0.002 (-0.014 to 0.012)",
-   "0.000 (-0.020 to 0.015)"
+   "Incident cognitive impairment (n = 627, 157 events)",
+   "",
+   "",
+   ""
+  ],
+  [
+   "+ physical activity",
+   "0.79 (0.65 to 0.97)",
+   "5.5 (1), P = 0.02",
+   "0.693 to 0.695; +0.002 (-0.012 to +0.015); P = 0.79"
+  ],
+  [
+   "+ gait quantity",
+   "1.04 (0.85 to 1.27)",
+   "0.1 (1), P = 0.72",
+   "0.695 to 0.694; -0.001 (-0.004 to +0.003); P = 0.71"
+  ],
+  [
+   "+ Facets 1, 3, 4 and 5",
+   "",
+   "13.5 (4), P = 0.009",
+   "0.694 to 0.703; +0.009 (-0.009 to +0.025); P = 0.35, q = 0.35"
+  ],
+  [
+   "Distributional structure and stability entered last (1 df)",
+   "0.76 (0.52 to 1.10)",
+   "2.1 (1), P = 0.15",
+   "0.700 to 0.703; +0.003 (-0.003 to +0.010); P = 0.32"
   ]
  ]
 }

@@ -54,39 +54,39 @@ ANALYSES = [
 
 # (slot, module, data needed). A module may write a pair of slots (noted).
 DISPLAY = [
-    ("Fig1", "display.figures.Fig1", {MAP, NHANES}),          # + FigS2
-    ("Fig2", "display.figures.Fig2", {MAP}),                  # + FigS7
+    ("Fig1", "display.figures.Fig1", {MAP, NHANES}),          # + FigS1
+    ("Fig2", "display.figures.Fig2", {MAP}),                  # + FigS3
     ("Fig3", "display.figures.Fig3", {MAP}),
-    ("Fig4", "display.figures.Fig4", {NHANES}),               # + FigS11
-    ("FigS1", "display.figures.FigS1", {MAP}),
-    ("FigS3", "display.figures.FigS3", {MAP, NHANES}),
-    ("FigS4", "display.figures.FigS4", {MAP, NHANES}),        # + FigS5
-    ("FigS6", "display.figures.FigS6", {MAP}),
-    ("FigS8", "display.figures.FigS8", {MAP}),
-    ("FigS9", "display.figures.FigS9", {MAP, NHANES}),
-    ("FigS10", "display.figures.FigS10", {MAP, NHANES}),
-    ("FigS12", "display.figures.FigS12", {MAP}),
+    ("Fig4", "display.figures.Fig4", {NHANES}),               # + FigS6
+    ("ExtDataFig1", "display.figures.ExtDataFig1", {MAP}),
+    ("ExtDataFig2", "display.figures.ExtDataFig2", {MAP, NHANES}),
+    ("ExtDataFig3", "display.figures.ExtDataFig3", {MAP, NHANES}),        # + FigS2
+    ("ExtDataFig4", "display.figures.ExtDataFig4", {MAP}),
+    ("FigS4", "display.figures.FigS4", {MAP}),
+    ("FigS5", "display.figures.FigS5", {MAP, NHANES}),
+    ("ExtDataFig5", "display.figures.ExtDataFig5", {MAP, NHANES}),
+    ("ExtDataFig6", "display.figures.ExtDataFig6", {MAP}),
     ("Table1", "display.tables.Table1", {MAP, NHANES}),
-    ("Table2", "display.tables.Table2", {MAP}),               # + TableS6
+    ("Table2", "display.tables.Table2", {MAP}),               # + TableS5
     ("Table3", "display.tables.Table3", {NHANES}),
     ("TableS1", "display.tables.TableS1", {MAP}),
     ("TableS2", "display.tables.TableS2", {MAP, NHANES}),
+    ("ExtDataTable1", "display.tables.ExtDataTable1", {MAP}),
     ("TableS3", "display.tables.TableS3", {MAP}),
-    ("TableS4", "display.tables.TableS4", {MAP}),
-    ("TableS5", "display.tables.TableS5", {MAP, NHANES}),
+    ("TableS4", "display.tables.TableS4", {MAP, NHANES}),
+    ("TableS6", "display.tables.TableS6", {MAP}),
     ("TableS7", "display.tables.TableS7", {MAP}),
+    ("ExtDataTable2", "display.tables.ExtDataTable2", {MAP}),
     ("TableS8", "display.tables.TableS8", {MAP}),
     ("TableS9", "display.tables.TableS9", {MAP}),
-    ("TableS10", "display.tables.TableS10", {MAP}),
-    ("TableS11", "display.tables.TableS11", {MAP}),
-    ("TableS12", "display.tables.TableS12", {NHANES}),
-    ("TableS13", "display.tables.TableS13", {NHANES}),
-    ("TableS14", "display.tables.TableS14", {NHANES}),
+    ("ExtDataTable3", "display.tables.ExtDataTable3", {NHANES}),
+    ("TableS10", "display.tables.TableS10", {NHANES}),
+    ("TableS11", "display.tables.TableS11", {NHANES}),
+    ("TableS12", "display.tables.TableS12", {MAP}),
+    ("TableS13", "display.tables.TableS13", {MAP}),
+    ("TableS14", "display.tables.TableS14", {MAP}),
     ("TableS15", "display.tables.TableS15", {MAP}),
     ("TableS16", "display.tables.TableS16", {MAP}),
-    ("TableS17", "display.tables.TableS17", {MAP}),
-    ("TableS18", "display.tables.TableS18", {MAP}),
-    ("TableS19", "display.tables.TableS19", {MAP}),
 ]
 
 

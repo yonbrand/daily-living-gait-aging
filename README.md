@@ -91,36 +91,36 @@ are listed in [KNOWN_DIFFERENCES.md](KNOWN_DIFFERENCES.md).
 
 | Item | Analysis (`analyses/`) | Display module | Data | Run time |
 |---|---|---|---|---|
-| Figure 1, Supp. Fig. 2 | `within_person` | `display/figures/Fig1.py` | MAP, NHANES | ~30 min (shared) |
-| Figure 2, Supp. Fig. 7 | `within_person` | `display/figures/Fig2.py` | MAP | shared |
+| Figure 1, Supp. Fig. 1 | `within_person` | `display/figures/Fig1.py` | MAP, NHANES | ~30 min (shared) |
+| Figure 2, Supp. Fig. 3 | `within_person` | `display/figures/Fig2.py` | MAP | shared |
 | Figure 3 | `clinic_comparison` | `display/figures/Fig3.py` | MAP | ~6 min |
-| Figure 4, Supp. Fig. 11 | `nhanes_decline_onset` | `display/figures/Fig4.py` | NHANES | 1-3 h |
+| Figure 4, Supp. Fig. 6 | `nhanes_decline_onset` | `display/figures/Fig4.py` | NHANES | 1-3 h |
 | Table 1 | `table1_characteristics` | `display/tables/Table1.py` | MAP, NHANES | <1 min |
-| Table 2, Supp. Table 6 | `map_mortality`, `map_incident` | `display/tables/Table2.py` | MAP | ~50 min |
+| Table 2, Supp. Table 5 | `map_mortality`, `map_incident` | `display/tables/Table2.py` | MAP | ~50 min |
 | Table 3 | `nhanes_mortality` | `display/tables/Table3.py` | NHANES | minutes |
-| Supp. Fig. 1 | `participant_flow` | `display/figures/FigS1.py` | MAP | <1 min |
-| Supp. Fig. 3 | `within_person` | `display/figures/FigS3.py` | MAP, NHANES | shared |
-| Supp. Figs. 4, 5 | `within_person` | `display/figures/FigS4.py` | MAP, NHANES | shared |
-| Supp. Fig. 6 | `within_person` | `display/figures/FigS6.py` | MAP | shared |
-| Supp. Fig. 8 | `within_person` | `display/figures/FigS8.py` | MAP | shared |
-| Supp. Fig. 9 | `within_person` | `display/figures/FigS9.py` | MAP, NHANES | shared |
-| Supp. Fig. 10 | `within_person` | `display/figures/FigS10.py` | MAP, NHANES | shared |
-| Supp. Fig. 12, Supp. Table 15 | `supermovers` | `FigS12.py`, `TableS15.py` | MAP | minutes |
+| Extended Data Fig. 1 | `participant_flow` | `display/figures/ExtDataFig1.py` | MAP | <1 min |
+| Extended Data Fig. 2 | `within_person` | `display/figures/ExtDataFig2.py` | MAP, NHANES | shared |
+| Extended Data Fig. 3 and Supp. Fig. 2 | `within_person` | `display/figures/ExtDataFig3.py` | MAP, NHANES | shared |
+| Extended Data Fig. 4 | `within_person` | `display/figures/ExtDataFig4.py` | MAP | shared |
+| Supp. Fig. 4 | `within_person` | `display/figures/FigS4.py` | MAP | shared |
+| Supp. Fig. 5 | `within_person` | `display/figures/FigS5.py` | MAP, NHANES | shared |
+| Extended Data Fig. 5 | `within_person` | `display/figures/ExtDataFig5.py` | MAP, NHANES | shared |
+| Extended Data Fig. 6, Supp. Table 12 | `supermovers` | `ExtDataFig6.py`, `TableS12.py` | MAP | minutes |
 | Supp. Table 1 | (feature lists) | `display/tables/TableS1.py` | MAP | <1 min |
 | Supp. Table 2 | `nhanes_structure` | `display/tables/TableS2.py` | MAP, NHANES | minutes |
-| Supp. Tables 3, 4, 17 | `within_person` | `TableS3.py`, `TableS4.py`, `TableS17.py` | MAP | shared |
-| Supp. Table 5 | `map_mortality`, `map_incident`, `nhanes_mortality` | `TableS5.py` | MAP, NHANES | shared |
-| Supp. Tables 7, 8 | `clinic_comparison` | `TableS7.py`, `TableS8.py` | MAP | minutes |
-| Supp. Table 9 | `clinical_utility` | `TableS9.py` | MAP | ~25 min |
-| Supp. Table 10 | `full_feature_benchmark` | `TableS10.py` | MAP | ~4 h |
+| Extended Data Table 1 and Supp. Tables 3 and 14 | `within_person` | `ExtDataTable1.py`, `TableS3.py`, `TableS14.py` | MAP | shared |
+| Supp. Table 4 | `map_mortality`, `map_incident`, `nhanes_mortality` | `TableS4.py` | MAP, NHANES | shared |
+| Supp. Tables 6 and 7 | `clinic_comparison` | `TableS6.py`, `TableS7.py` | MAP | minutes |
+| Extended Data Table 2 | `clinical_utility` | `ExtDataTable2.py` | MAP | ~25 min |
+| Supp. Table 8 | `full_feature_benchmark` | `TableS8.py` | MAP | ~4 h |
 | Results: DLGI vs clinic decline, r | `clinic_bivariate` (R) | (text only) | MAP | ~2 h (11 workers) |
 | Methods: breakpoints without adults under 40 | `nhanes_onset_age40` | (text only) | NHANES | ~30 min |
-| Supp. Table 11 | `incremental_ladder` | `TableS11.py` | MAP | ~15 min |
-| Supp. Tables 12, 13 | `nhanes_decline_onset`, `nhanes_breakpoint_sex`, `nhanes_breakpoint_diff` | `TableS12.py`, `TableS13.py` | NHANES | 1-3 h each |
-| Supp. Table 14 | `nhanes_mortality` | `TableS14.py` | NHANES | shared |
-| Supp. Table 16 | `multipc_sensitivity` | `TableS16.py` | MAP | ~25 min |
-| Supp. Table 18 | `map_incident` (both onset rules) | `TableS18.py` | MAP | shared |
-| Supp. Table 19 | `ph_timesplit` | `TableS19.py` | MAP | ~3 min |
+| Supp. Table 9 | `incremental_ladder` | `TableS9.py` | MAP | ~15 min |
+| Extended Data Table 3 and Supp. Table 10 | `nhanes_decline_onset`, `nhanes_breakpoint_sex`, `nhanes_breakpoint_diff` | `ExtDataTable3.py`, `TableS10.py` | NHANES | 1-3 h each |
+| Supp. Table 11 | `nhanes_mortality` | `TableS11.py` | NHANES | shared |
+| Supp. Table 13 | `multipc_sensitivity` | `TableS13.py` | MAP | ~25 min |
+| Supp. Table 15 | `map_incident` (both onset rules) | `TableS15.py` | MAP | shared |
+| Supp. Table 16 | `ph_timesplit` | `TableS16.py` | MAP | ~3 min |
 
 ## Repository layout
 

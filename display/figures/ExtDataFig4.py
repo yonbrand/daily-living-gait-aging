@@ -1,4 +1,4 @@
-"""Supplementary Fig. S6: within-person aging of each measure's fastest-declining
+"""Extended Data Fig. 4: within-person aging of each measure's fastest-declining
 metric in MAP. Reads results/within_person/exemplar_slopes.csv."""
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ def main(paths=None):
         else:
             df[f"__or_{feat}"] = sign * df[feat]
             panels[k] = f"__or_{feat}"
-    S.draw(df, panels, slopes, paths.figures / "FigS6.png",
+    S.draw(df, panels, slopes, paths.figures / "ExtDataFig4.png",
            subtitles={k: W.EXEMPLARS[k][1] for k in panels}, exemplar=True)
 
 

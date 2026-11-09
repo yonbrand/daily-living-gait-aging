@@ -6,7 +6,7 @@ column that produces the number; verify.py reports entries still unmapped.
 Re-running keeps existing "source" values for unchanged (section, sentence, number) keys.
 
 Superscript runs (citations) are dropped, as are display-item references ("Table 2",
-"Supplementary Fig. 6"). Figure and table captions, and the note paragraph that follows
+"Extended Data Fig. 4"). Figure and table captions, and the note paragraph that follows
 each table, go to section "Captions".
 
     python tools/extract_text_numbers.py path/to/manuscript.docx
@@ -24,11 +24,13 @@ from docx.text.paragraph import Paragraph
 
 OUT = Path(__file__).resolve().parents[1] / "tests" / "expected" / "text_numbers.json"
 HEADINGS = {"Results", "Discussion", "Methods", "Data availability", "Code availability",
-            "References", "Supplementary figures", "Supplementary tables"}
+            "References", "Author contributions", "Extended Data figures", "Extended Data tables",
+            "Supplementary figures", "Supplementary tables"}
 NUMBER = re.compile(r"(?<![\w.,])[−-]?\d{1,3}(?:,\d{3})+(?:\.\d+)?(?![\w])"
                     r"|(?<![\w.,])[−-]?\d+(?:\.\d+)?(?![\w])")
 ITEM_REF = re.compile(r"(?:Tables?|Figs?\.|Figures?)\s+(?:S?\d+[a-z]?(?:\s*(?:,|and|–|-|to)\s*)?)+")
-CAPTION = re.compile(r"^(?:Supplementary )?(?:Figure|Table) S?\d+\.")
+CAPTION = re.compile(r"^(?:Supplementary |Extended Data )?(?:Figure|Table) S?\d+\.")
+ABSTRACT_MIN_CHARS = 500   # first long paragraph after the title and author block
 
 
 def body_text(p) -> str:
@@ -49,6 +51,7 @@ def main() -> None:
             old[(e["section"], e["sentence"], e["number"], e["occurrence"])] = e["source"]
     doc = docx.Document(args.docx)
     section, entries, after_table = "Title", [], False
+    abstract_i = -1
     i = -1
     for child in doc.element.body.iterchildren():
         tag = child.tag.rsplit("}", 1)[-1]
@@ -60,9 +63,9 @@ def main() -> None:
         p = Paragraph(child, doc)
         i += 1
         t = body_text(p)
-        if i == 1:
-            section = "Abstract"
-        elif i == 3:
+        if section == "Title" and i > 0 and len(t) >= ABSTRACT_MIN_CHARS:
+            section, abstract_i = "Abstract", i
+        elif section == "Abstract" and t and i > abstract_i:
             section = "Introduction"
         if t in HEADINGS or p.style.name.startswith("Heading"):
             after_table = False
@@ -71,11 +74,12 @@ def main() -> None:
             continue
         if not t:
             continue
-        if section in ("Title", "Data availability", "Code availability", "References"):
+        if section in ("Title", "Data availability", "Code availability", "References",
+                       "Author contributions"):
             continue
         is_caption = bool(CAPTION.match(t)) or after_table
         after_table = False
-        sec = "Captions" if is_caption or section.startswith("Supplementary") else section
+        sec = "Captions" if is_caption or section.startswith(("Supplementary", "Extended Data")) else section
         for sent in sentences(t):
             masked = ITEM_REF.sub(lambda m: " " * len(m.group(0)), sent)
             seen = {}

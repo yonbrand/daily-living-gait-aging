@@ -1,12 +1,12 @@
 """MAP descriptive structure and within-person aging of the facets and non-gait measures.
 
-Covers: facet PC1 variance (Fig. 1, Supplementary Fig. S2), within-person slopes on one
-common sample (Fig. 2, Supplementary Figs. S6, S7, Supplementary Tables S3, S17), the
-quadratic change-in-rate term (Supplementary Table S3), mutually adjusted facet slopes
-(Supplementary Table S4), correlation structure (Supplementary Fig. S3), age and sex
-correlations (Supplementary Figs. S4, S5), correlates of per-person slopes
-(Supplementary Fig. S8) and the cross-sectional age gradients in NHANES and MAP
-(Supplementary Figs. S9, S10).
+Covers: facet PC1 variance (Fig. 1, Supplementary Fig. S1), within-person slopes on one
+common sample (Fig. 2, Extended Data Fig. 4 and Supplementary Fig. S3, Extended Data Table 1 and Supplementary Table S14), the
+quadratic change-in-rate term (Extended Data Table 1), mutually adjusted facet slopes
+(Supplementary Table S3), correlation structure (Extended Data Fig. 2), age and sex
+correlations (Extended Data Fig. 3 and Supplementary Fig. S2), correlates of per-person slopes
+(Supplementary Fig. S4) and the cross-sectional age gradients in NHANES and MAP
+(Supplementary Fig. S5 and Extended Data Fig. 5).
 """
 from __future__ import annotations
 
@@ -33,8 +33,8 @@ from dlgait.stats.lmm import (add_within_between, baseline_z, fit_aging,
 # --- measures and labels -----------------------------------------------------------
 MEASURES = [*FACETS, *DOMAINS, "MI", "GSI"]
 GAIT_PANELS = [*FACETS, "MI"]                 # Fig. 2
-NONGAIT_PANELS = [*DOMAINS, "GSI"]            # Supplementary Fig. S7
-EXEMPLAR_PANELS = [*FACETS, *DOMAINS, "MI"]   # Supplementary Figs. S6 and S9
+NONGAIT_PANELS = [*DOMAINS, "GSI"]            # Supplementary Fig. S3
+EXEMPLAR_PANELS = [*FACETS, *DOMAINS, "MI"]   # Extended Data Fig. 4 and Supplementary Fig. S5
 
 TITLE = {"L1": "F1  performance", "L2": "F2  gait quantity",
          "L3": "F3  within-bout variability", "L4": "F4  bout-to-bout variability",
@@ -43,7 +43,7 @@ TITLE = {"L1": "F1  performance", "L2": "F2  gait quantity",
          "CIRC": "Circadian rest-activity rhythm"}
 TABLE_LABEL = {k: " ".join(v.split()) for k, v in TITLE.items()}
 
-# The metric drawn for each measure in Supplementary Fig. S6: its fastest-declining
+# The metric drawn for each measure in Extended Data Fig. 4: its fastest-declining
 # member on the full frame (largest |within-person slope|); the indices are themselves.
 EXEMPLARS = {
     "L1": ("bout_gait_length_indirect_p90", "90th percentile of stride length"),
@@ -251,7 +251,7 @@ def spaghetti_ids(df, n=70, seed=0):
     return set(rng.choice(multi, size=min(n, len(multi)), replace=False))
 
 
-# --- per-person slopes and their correlates (Supplementary Fig. S8) -----------------
+# --- per-person slopes and their correlates (Supplementary Fig. S4) -----------------
 def per_person_slopes(df, keys=MEASURES):
     """{measure: participant -> OLS slope (baseline SD per year) of the score after
     residualizing on sex, education, wear days and device}. Needs 2+ recordings
@@ -298,7 +298,7 @@ def slope_correlates(df):
     return pd.DataFrame(rows), max(len(s) for s in slopes.values())
 
 
-# --- age and sex correlations (Supplementary Figs. S4, S5) --------------------------
+# --- age and sex correlations (Extended Data Fig. 3 and Supplementary Fig. S2) --------------------------
 AGE_SEX_KEYS = [*FACETS, "MI", *DOMAINS, "GSI"]
 MIN_N = 30
 
@@ -378,7 +378,7 @@ def age_sex_nhanes(paths=None, min_age=NHANES_MIN_AGE, max_age=NHANES_MAX_AGE):
                          "NHANES")
 
 
-# --- correlation structure (Supplementary Fig. S3) ----------------------------------
+# --- correlation structure (Extended Data Fig. 2) ----------------------------------
 DEP_NAMES = {"L1": "Performance (F1)", "L2": "Gait quantity (F2)",
              "L3": "Within-bout var. (F3)", "L4": "Bout-to-bout var. (F4)",
              "L5": "Distribution & stability (F5)", "MI": "DLGI",
@@ -444,7 +444,7 @@ def correlation_matrix(df, ref_load=None, nhanes=False):
     return C, loadings, len(m)
 
 
-# --- PC1 variance (Fig. 1, Supplementary Fig. S2) -----------------------------------
+# --- PC1 variance (Fig. 1, Supplementary Fig. S1) -----------------------------------
 def facet_variance(df):
     """n_features, PC1 and PC1-3 variance share of each facet and of the union of all
     facet features (MAP baseline fit), plus the PC1 loadings."""
@@ -494,7 +494,7 @@ def nhanes_congruence(paths, map_baseline):
     return pd.DataFrame(rows)
 
 
-# --- cross-sectional age gradients (Supplementary Figs. S9, S10) --------------------
+# --- cross-sectional age gradients (Supplementary Fig. S5 and Extended Data Fig. 5) --------------------
 def resid_lowess(frame, key, frac, adj_terms, clip=(2.5, 97.5)):
     """Age trajectory of `key` after partialling out `adj_terms` (sample mean added
     back), LOWESS-smoothed, shown over the clip age percentiles and referenced to 0 at
@@ -567,7 +567,7 @@ def xsec_scores(paths, df_map):
 
 
 def xsec_curves(map_scores, nh_scores):
-    """Supplementary Fig. S10 curves: long table cohort, measure, age, value."""
+    """Extended Data Fig. 5 curves: long table cohort, measure, age, value."""
     rows = []
     for cohort, frame, frac, adj in (("NHANES", nh_scores, FRAC_NHANES, NHANES_XSEC_ADJ),
                                      ("MAP", map_scores, FRAC_MAP, MAP_XSEC_ADJ)):

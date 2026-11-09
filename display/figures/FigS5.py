@@ -1,4 +1,4 @@
-"""Supplementary Fig. S9: NHANES cross-sectional age trajectory of each measure's
+"""Supplementary Fig. S5: NHANES cross-sectional age trajectory of each measure's
 steepest metric (ages 20-79). Reads results/within_person/nhanes_exemplar*.csv."""
 from __future__ import annotations
 
@@ -46,7 +46,7 @@ def main(paths=None):
     for j in range(len(keys), nrow * ncol):
         axes[j // ncol][j % ncol].axis("off")
     fig.tight_layout()
-    out = paths.figures / "FigS9.png"
+    out = paths.figures / "FigS5.png"
     out.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out, dpi=DPI, bbox_inches="tight")
     plt.close(fig)

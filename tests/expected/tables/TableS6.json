@@ -1,41 +1,48 @@
 {
  "slot": "TableS6",
- "caption": "Supplementary Table 6. Baseline non-gait measures, the Global Sensor Index and adverse health outcomes in MAP. Hazard ratios are per 1-SD higher score, with 95% confidence intervals, adjusted as in Table 2. All-cause mortality is modeled in every participant; each incident outcome is modeled among those free of it at baseline. Values below 1 indicate lower risk with better function. * denotes BH-FDR q < 0.05 across the 16 tests in this table, which is a separate correction family from Table 2.",
+ "caption": "Supplementary Table 6. Correlation of the gait facets and the DLGI with clinic gait speed. Baseline (first recording) values in the MAP participants with both measures; Pearson r, and partial r adjusted for age, sex and education. Clinic gait speed is the usual-pace walk over 8 feet.",
  "rows": [
   [
    "Measure",
-   "All-cause mortality (n = 922, 299 deaths)",
-   "Incident parkinsonism (n = 428, 196 cases)",
-   "Incident mobility disability (n = 500, 232 cases)",
-   "Incident cognitive impairment (n = 627, 157 cases)"
+   "n",
+   "Pearson r",
+   "Partial r (age, sex, education)"
   ],
   [
-   "Physical activity",
-   "0.66 (0.57–0.77)*",
-   "0.78 (0.65–0.93)*",
-   "0.72 (0.62–0.84)*",
-   "0.79 (0.65–0.97)*"
+   "Typical performance",
+   "948",
+   "0.59",
+   "0.47"
   ],
   [
-   "Sleep",
-   "0.76 (0.67–0.86)*",
-   "0.89 (0.76–1.04)",
-   "0.80 (0.70–0.93)*",
-   "0.97 (0.82–1.14)"
+   "Gait quantity",
+   "948",
+   "0.44",
+   "0.34"
   ],
   [
-   "Circadian rest-activity rhythm",
-   "0.70 (0.63–0.79)*",
-   "0.94 (0.79–1.12)",
-   "0.75 (0.64–0.87)*",
-   "0.84 (0.71–1.00)"
+   "Within-bout variability",
+   "948",
+   "0.43",
+   "0.36"
   ],
   [
-   "Global Sensor Index",
-   "0.51 (0.44–0.58)*",
-   "0.81 (0.69–0.95)*",
-   "0.59 (0.52–0.68)*",
-   "0.76 (0.64–0.92)*"
+   "Bout-to-bout variability",
+   "948",
+   "0.39",
+   "0.33"
+  ],
+  [
+   "Distributional structure and stability",
+   "945",
+   "0.57",
+   "0.48"
+  ],
+  [
+   "DLGI",
+   "945",
+   "0.60",
+   "0.50"
   ]
  ]
 }

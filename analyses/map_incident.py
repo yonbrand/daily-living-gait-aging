@@ -4,7 +4,7 @@ Per outcome, one common sample: participants observed free of the outcome at the
 evaluation coinciding with their first recording, with later follow-up, and complete
 on every score and covariate. Each block, the DLGI, the GSI and two joint models are
 fit with age, sex, education, season, wear days and device. Onset is dated by the
-'confirmed' rule (primary) or the 'first' rule (sensitivity, Supplementary Table 18);
+'confirmed' rule (primary) or the 'first' rule (sensitivity, Supplementary Table 15);
 the at-risk set is the same under both.
 
 Writes results/map_incident/incident_cox_<rule>.csv for rule in (confirmed, first).

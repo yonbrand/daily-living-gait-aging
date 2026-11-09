@@ -1,5 +1,5 @@
-"""Supplementary Table 8: reciprocal incremental Cox models for the DLGI and clinic gait
-speed (full covariate set: c columns are cv_adj_* / delta_c_meas)."""
+"""Supplementary Table 8: prognostic information retained by the DLGI against the five
+facet scores and full-feature models (results/full_feature_benchmark)."""
 from __future__ import annotations
 
 import sys
@@ -9,29 +9,43 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
 import pandas as pd  # noqa: E402
 
-from dlgait.clinic.fmt import est_ci, fmt_p, write_table  # noqa: E402
+from dlgait.clinic.fmt import fmt_p, write_table  # noqa: E402
 from dlgait.config import load_paths  # noqa: E402
 
 OUTCOMES = [("mortality", "All-cause mortality"),
-            ("mobility_disability_binary", "Incident mobility disability"),
-            ("parkinsonism_yn", "Incident parkinsonism"),
-            ("cognitive_impairment", "Incident cognitive impairment")]
-CONTRASTS = [("MI_beyond_G8", "DLGI added to clinic gait speed"),
-             ("G8_beyond_MI", "Clinic gait speed added to DLGI")]
+            ("mobility_disability_binary", "Incident mobility disability")]
+LABEL = {"A": "DLGI", "B": "Five facet scores",
+         "C": "Elastic-net Cox, all gait features", "D": "XGBoost, all gait features"}
+
+
+def f3(v):
+    return f"{v:.3f}".replace("-0.000", "0.000")
 
 
 def main(paths=None):
     paths = paths or load_paths()
-    d = pd.read_csv(paths.results / "clinic_comparison" / "clinic_incremental.csv")
-    rows = [["Outcome (n/events)", "Comparison", "HR per SD (95% CI)", "LR P",
-             "Cross-validated c", "Δc (95% CI)"]]
-    for key, lab in OUTCOMES:
-        for con, what in CONTRASTS:
-            r = d[(d.outcome == key) & (d.contrast == con)].iloc[0]
-            rows.append([f"{lab} ({int(r.n)}/{int(r.events)})", what,
-                         est_ci(r.HR, r.ci_lo, r.ci_hi, 2), fmt_p(r.lr_p),
-                         f"{r.cv_adj_cov_c_index:.3f} to {r.cv_adj_c_index:.3f}",
-                         est_ci(r.delta_c_meas, r.dcm_lo, r.dcm_hi, 3)])
+    res = paths.results / "full_feature_benchmark"
+    c = pd.read_csv(res / "contrasts.csv")
+    met = pd.read_csv(res / "metrics.csv").set_index("outcome")
+    rows = [["Outcome (n/events)", "Model", "Cross-validated c", "Δc (95% CI)", "P",
+             "IPA", "ΔIPA (95% CI)", "Calibration slope"]]
+    for key, name in OUTCOMES:
+        lab = f"{name} ({int(met.loc[key, 'n'])}/{int(met.loc[key, 'events'])})"
+        o = c[c["outcome"] == key]
+
+        def get(m, metric):
+            return o[(o["model"] == m) & (o["metric"] == metric)].iloc[0]
+        rows.append([lab, LABEL["A"], f3(get("B", "c")["reference"]), "reference", "",
+                     f3(get("B", "ipa")["reference"]), "reference",
+                     f"{get('A', 'cslope')['value']:.2f}"])
+        for m in "BCD":
+            r, i = get(m, "c"), get(m, "ipa")
+            p = r["p_holm"] if m in "CD" else r["p_boot"]
+            rows.append([lab, LABEL[m], f3(r["value"]),
+                         f"{f3(r['delta'])} ({f3(r['lo'])} to {f3(r['hi'])})", fmt_p(p),
+                         f3(i["value"]),
+                         f"{f3(i['delta'])} ({f3(i['lo'])} to {f3(i['hi'])})",
+                         f"{get(m, 'cslope')['value']:.2f}"])
     write_table(rows, paths.tables / "TableS8.csv")
 
 

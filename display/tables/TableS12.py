@@ -1,37 +1,64 @@
-"""Supplementary Table S12: NHANES breakpoint ages per block, with the sex-stratified
-onsets. Reads results/nhanes_decline_onset/level_age_trajectory.csv and
-breakpoint_sex.csv."""
+"""Supplementary Table 12: super movers versus age peers at the qualifying visit and in
+annual change (results/supermovers). Parkinsonian signs and mobility disability are
+printed on their original scales (higher = worse), i.e. with the sign of the analysis
+orientation reversed."""
 from __future__ import annotations
 
-import pandas as pd
+import sys
+from pathlib import Path
 
-from dlgait.config import load_paths
-from display.tables._format import num, write
-from display.tables._onset_format import ROWS, pfmt, signed
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
-HEADER = ["Facet or measure", "Slope before breakpoint (SD per year)",
-          "Breakpoint age (years)", "95% CI", "Slope after breakpoint (SD per year)",
-          "Delta AIC vs linear", "Breakpoint shown in Fig. 4", "N",
-          "Breakpoint in men (years)", "Breakpoint in women (years)",
-          "Men - women (95% CI), P"]
+import pandas as pd  # noqa: E402
+
+from dlgait.clinic.fmt import fmt_p, write_table  # noqa: E402
+from dlgait.config import load_paths  # noqa: E402
+from dlgait.supermovers import FIG_ORDER  # noqa: E402
+
+WRIST = {"L1": ("F1 performance", "Gait facet"),
+         "L2": ("F2 gait quantity", "Gait facet"),
+         "L3": ("F3 within-bout variability", "Gait facet"),
+         "L4": ("F4 bout-to-bout variability", "Gait facet"),
+         "L5": ("F5 distributional structure and stability", "Gait facet"),
+         "PA": ("Physical activity", "Non-gait measure"),
+         "SLEEP": ("Sleep", "Non-gait measure"),
+         "CIRC": ("Circadian rest-activity rhythm", "Non-gait measure"),
+         "MI": ("DLGI (weighted F1-F5)", "Summary index"),
+         "GSI": ("Global Sensor Index (all eight measures)", "Summary index")}
+CLINICAL = {"cogn_global": "Global cognition",
+            "parksc": "Parkinsonian signs (higher = worse)",
+            "rosbsum": "Mobility disability (higher = worse)"}
+
+
+def _ci(lo, hi, dp):
+    return f"{lo:+.{dp}f} to {hi:+.{dp}f}"
 
 
 def main(paths=None):
     paths = paths or load_paths()
-    res = paths.results / "nhanes_decline_onset"
-    d = pd.read_csv(res / "level_age_trajectory.csv").set_index("level")
-    sx = pd.read_csv(res / "breakpoint_sex.csv").set_index("measure")
-    rows = [HEADER]
-    for k, lab in ROWS:
-        r, s = d.loc[k], sx.loc[k]
-        rows.append([
-            lab, num(r["slope_before"], 3, pre=4), f"{r['breakpoint']:.0f}",
-            f"{r['bp_ci_lo']:.0f} to {r['bp_ci_hi']:.0f}", num(r["slope_after"], 3, pre=4),
-            f"{r['delta_aic']:.1f}", "yes" if bool(r["onset_identified"]) else "no",
-            f"{int(r['n']):,}", f"{s['bp_men']:.0f}", f"{s['bp_women']:.0f}",
-            f"{signed(s['diff_point'])} ({signed(s['diff_ci_lo'])} to "
-            f"{signed(s['diff_ci_hi'])}), {pfmt(s['p'])}"])
-    write(rows, paths.tables / "TableS12.csv")
+    res = paths.results / "supermovers"
+    sl = pd.read_csv(res / "slopes.csv").set_index("key")
+    cl = pd.read_csv(res / "clinical_slopes.csv").set_index("outcome")
+    n_super = int(pd.read_csv(res / "cohort.csv")["n_super"].iloc[0])
+    rows = [["Measure", "Category", "N", "Super movers", "Difference at qualifying visit",
+             "95% CI", "P value", "Difference in annual change", "95% CI", "P value"]]
+    for key in FIG_ORDER:
+        r = sl.loc[key]
+        name, cat = WRIST[key]
+        rows.append([name, cat, str(int(r["n_subj"])), str(n_super),
+                     f"{r['entry_diff']:+.2f}", _ci(r["entry_ci_lo"], r["entry_ci_hi"], 2),
+                     fmt_p(r["entry_p"]), f"{r['entry_slope_diff']:+.3f}",
+                     _ci(r["entry_slope_ci_lo"], r["entry_slope_ci_hi"], 3),
+                     fmt_p(r["entry_slope_p"])])
+    for col, name in CLINICAL.items():
+        r = cl.loc[col]
+        s = float(r["sign"])          # back to the original scale
+        lo, hi = sorted([s * r["ci_lo"], s * r["ci_hi"]])
+        slo, shi = sorted([s * r["slope_lo"], s * r["slope_hi"]])
+        rows.append([name, "Clinical", str(int(r["n_subj"])), str(int(r["n_super"])),
+                     f"{s * r['diff']:+.2f}", _ci(lo, hi, 2), fmt_p(r["p"]),
+                     f"{s * r['slope_diff']:+.3f}", _ci(slo, shi, 3), fmt_p(r["slope_p"])])
+    write_table(rows, paths.tables / "TableS12.csv")
 
 
 if __name__ == "__main__":

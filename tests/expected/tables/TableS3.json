@@ -1,127 +1,54 @@
 {
  "slot": "TableS3",
- "caption": "Supplementary Table 3. Within-person aging of wrist-derived mobility measures in MAP. Annual slopes were estimated using linear mixed-effects models adjusted for sex, education, device, wear time and recording season and are expressed in baseline SD units per year. Models included 1,005 participants and 2,474 of the 2,523 recordings, restricted to the visits carrying all eight measures so that every row is estimated on one sample. The change in rate is the quadratic term: a negative value means the decline itself steepens over follow-up. For typical performance it corresponds to the annual decline steepening from about 0.09 to 0.16 SD per year between the 10th and 90th percentile of follow-up. Curvature is informed only by the 379 participants with three or more recordings, since a curve cannot be fitted to two points.",
+ "caption": "Supplementary Table 3. Exploratory mutually adjusted within-person age slopes of the five gait facets. Each facet's within-person age slope was re-estimated after adjustment for the within- and between-person components of the other four facet scores. Attenuation indicates the percentage reduction in the unadjusted slope, and a value above 100% indicates that the adjusted slope changed sign; adjusted slopes are expressed in baseline SD units per year. DLGI weights are PC1 loadings of the five facet scores. Because the facets are correlated time-varying measures that may change jointly with aging, these estimates describe shared versus residual longitudinal variation and are not interpreted as independent effects of aging. 95% confidence intervals and P values are from the same mutually adjusted models.",
  "rows": [
   [
-   "Facet or measure",
-   "Within-person slope (baseline SD per year)",
+   "Facet",
+   "Attenuation under mutual adjustment (%)",
+   "Adjusted slope (SD per year)",
    "95% CI",
    "P",
-   "N participants",
-   "N recordings in model",
-   "N with 2+ recordings",
-   "Change in rate (SD per year squared)",
-   "P for change in rate"
+   "Weight in the DLGI (PC1 loading)"
   ],
   [
    "F1 performance",
-   "-0.137",
-   "-0.155 to -0.120",
+   "53.3",
+   "-0.063",
+   "-0.077 to -0.049",
    "<0.001",
-   "1,005",
-   "2,474",
-   "647",
-   "-0.007 (-0.012 to -0.002)",
-   "0.006"
+   "0.19"
   ],
   [
    "F2 gait quantity",
-   "-0.127",
-   "-0.145 to -0.109",
+   "66.4",
+   "-0.042",
+   "-0.056 to -0.028",
    "<0.001",
-   "1,005",
-   "2,474",
-   "647",
-   "-0.010 (-0.015 to -0.004)",
-   "<0.001"
+   "0.19"
   ],
   [
    "F3 within-bout variability",
-   "-0.117",
-   "-0.142 to -0.093",
-   "<0.001",
-   "1,005",
-   "2,474",
-   "647",
-   "-0.013 (-0.021 to -0.006)",
-   "<0.001"
+   "112.1",
+   "+0.014",
+   "-0.005 to +0.032",
+   "0.14",
+   "0.21"
   ],
   [
    "F4 bout-to-bout variability",
-   "-0.116",
-   "-0.138 to -0.094",
-   "<0.001",
-   "1,005",
-   "2,474",
-   "647",
-   "-0.002 (-0.009 to 0.005)",
-   "0.51"
+   "83.6",
+   "-0.019",
+   "-0.032 to -0.006",
+   "0.005",
+   "0.19"
   ],
   [
    "F5 distributional structure and stability",
-   "-0.138",
-   "-0.157 to -0.118",
-   "<0.001",
-   "1,005",
-   "2,474",
-   "647",
-   "-0.001 (-0.007 to 0.005)",
-   "0.81"
-  ],
-  [
-   "Physical activity",
-   "-0.097",
-   "-0.116 to -0.079",
-   "<0.001",
-   "1,005",
-   "2,474",
-   "647",
-   "-0.006 (-0.012 to 0.001)",
-   "0.07"
-  ],
-  [
-   "Sleep",
-   "-0.113",
-   "-0.137 to -0.088",
-   "<0.001",
-   "1,005",
-   "2,474",
-   "647",
-   "-0.007 (-0.016 to 0.002)",
-   "0.12"
-  ],
-  [
-   "Circadian rest-activity rhythm",
-   "-0.111",
-   "-0.134 to -0.088",
-   "<0.001",
-   "1,005",
-   "2,474",
-   "647",
-   "0.001 (-0.008 to 0.010)",
-   "0.77"
-  ],
-  [
-   "DLGI",
-   "-0.156",
-   "-0.174 to -0.137",
-   "<0.001",
-   "1,005",
-   "2,474",
-   "647",
-   "-0.009 (-0.014 to -0.003)",
-   "0.002"
-  ],
-  [
-   "Global Sensor Index",
-   "-0.168",
-   "-0.187 to -0.150",
-   "<0.001",
-   "1,005",
-   "2,474",
-   "647",
-   "-0.009 (-0.014 to -0.003)",
-   "0.001"
+   "87.3",
+   "-0.018",
+   "-0.029 to -0.006",
+   "0.003",
+   "0.22"
   ]
  ]
 }

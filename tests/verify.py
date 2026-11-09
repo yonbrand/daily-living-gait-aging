@@ -9,7 +9,7 @@ tests/expected/known_differences.json lists it with the decision taken.
 Text numbers: reports how many numbers in tests/expected/text_numbers.json still have no
 "source" mapping.
 
-    python tests/verify.py [--only Table2 TableS5 ...]
+    python tests/verify.py [--only Table2 TableS4 ...]
 """
 from __future__ import annotations
 

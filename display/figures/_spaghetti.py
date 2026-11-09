@@ -1,4 +1,4 @@
-"""Within-person spaghetti panels shared by Fig. 2 and Supplementary Figs. S6 and S7."""
+"""Within-person spaghetti panels shared by Fig. 2 and Extended Data Fig. 4 and Supplementary Fig. S3."""
 from __future__ import annotations
 
 import numpy as np

@@ -1,5 +1,5 @@
 """NHANES all-cause mortality per block, ages 50 and over (Table 3, Supplementary
-Table 14). Writes results/nhanes_mortality/aging_survival_levels.csv.
+Table 11). Writes results/nhanes_mortality/aging_survival_levels.csv.
 
     python -m analyses.nhanes_mortality
 """

@@ -29,7 +29,7 @@
  },
  {
   "section": "Introduction",
-  "sentence": "The current study applied these tools to multiday recordings from 1,023 older adults in MAP.",
+  "sentence": "Here, we applied ElderNet, a validated tool that extracts gait quality and quantity measures from multiday wrist recordings, to 1,023 older adults in the Rush Memory and Aging Project (MAP).",
   "number": "1,023",
   "occurrence": 0,
   "source": "results/participant_flow/counts.csv: cohort_participants value 1023 (also results/table1/characteristics.csv MAP age n)"
@@ -85,14 +85,14 @@
  },
  {
   "section": "Results",
-  "sentence": "The mean correlation among the five gait facets was 0.58, and correlations among the gait facets were stronger than their correlations with the three non-gait measures, which averaged 0.32 (Supplementary Fig. 3).",
+  "sentence": "The mean correlation among the five gait facets was 0.58, and correlations among the gait facets were stronger than their correlations with the three non-gait measures, which averaged 0.32 (Extended Data Fig. 2).",
   "number": "0.58",
   "occurrence": 0,
   "source": "results/within_person/correlation_summary.csv MAP facet_mean (0.584)"
  },
  {
   "section": "Results",
-  "sentence": "The mean correlation among the five gait facets was 0.58, and correlations among the gait facets were stronger than their correlations with the three non-gait measures, which averaged 0.32 (Supplementary Fig. 3).",
+  "sentence": "The mean correlation among the five gait facets was 0.58, and correlations among the gait facets were stronger than their correlations with the three non-gait measures, which averaged 0.32 (Extended Data Fig. 2).",
   "number": "0.32",
   "occurrence": 0,
   "source": "results/within_person/correlation_summary.csv MAP facet_nongait_mean (0.316)"
@@ -190,14 +190,14 @@
  },
  {
   "section": "Results",
-  "sentence": "The DLGI was among the strongest mortality associations and improved cross-validated discrimination beyond the covariate model, increasing Harrell’s c from 0.73 to 0.78 (Supplementary Table 5).",
+  "sentence": "The DLGI was among the strongest mortality associations and improved cross-validated discrimination beyond the covariate model, increasing Harrell’s c from 0.73 to 0.78 (Supplementary Table 4).",
   "number": "0.73",
   "occurrence": 0,
   "source": "results/map_mortality/mortality_forest.csv: key MI cv_adj_cov_c_index 0.7349"
  },
  {
   "section": "Results",
-  "sentence": "The DLGI was among the strongest mortality associations and improved cross-validated discrimination beyond the covariate model, increasing Harrell’s c from 0.73 to 0.78 (Supplementary Table 5).",
+  "sentence": "The DLGI was among the strongest mortality associations and improved cross-validated discrimination beyond the covariate model, increasing Harrell’s c from 0.73 to 0.78 (Supplementary Table 4).",
   "number": "0.78",
   "occurrence": 0,
   "source": "results/map_mortality/mortality_forest.csv: key MI cv_adj_c_index 0.7776"
@@ -239,94 +239,94 @@
  },
  {
   "section": "Results",
-  "sentence": "In the 948 participants who also completed the usual-pace 8-ft walk at their first recording, the DLGI correlated with clinic gait speed at r = 0.60, and the individual facets at r = 0.39–0.59 (Supplementary Table 7).",
+  "sentence": "In the 948 participants who also completed the usual-pace 8-ft walk at their first recording, the DLGI correlated with clinic gait speed at r = 0.60, and the individual facets at r = 0.39–0.59 (Supplementary Table 6).",
   "number": "948",
   "occurrence": 0,
   "source": "results/clinic_comparison/clinic_corr.csv: n (L1-L4 rows; matched cohort base8 = 948)"
  },
  {
   "section": "Results",
-  "sentence": "In the 948 participants who also completed the usual-pace 8-ft walk at their first recording, the DLGI correlated with clinic gait speed at r = 0.60, and the individual facets at r = 0.39–0.59 (Supplementary Table 7).",
+  "sentence": "In the 948 participants who also completed the usual-pace 8-ft walk at their first recording, the DLGI correlated with clinic gait speed at r = 0.60, and the individual facets at r = 0.39–0.59 (Supplementary Table 6).",
   "number": "8",
   "occurrence": 0,
   "source": "fixed text (8-ft walk)"
  },
  {
   "section": "Results",
-  "sentence": "In the 948 participants who also completed the usual-pace 8-ft walk at their first recording, the DLGI correlated with clinic gait speed at r = 0.60, and the individual facets at r = 0.39–0.59 (Supplementary Table 7).",
+  "sentence": "In the 948 participants who also completed the usual-pace 8-ft walk at their first recording, the DLGI correlated with clinic gait speed at r = 0.60, and the individual facets at r = 0.39–0.59 (Supplementary Table 6).",
   "number": "0.60",
   "occurrence": 0,
   "source": "results/clinic_comparison/clinic_corr.csv: MI pearson_r 0.595"
  },
  {
   "section": "Results",
-  "sentence": "In the 948 participants who also completed the usual-pace 8-ft walk at their first recording, the DLGI correlated with clinic gait speed at r = 0.60, and the individual facets at r = 0.39–0.59 (Supplementary Table 7).",
+  "sentence": "In the 948 participants who also completed the usual-pace 8-ft walk at their first recording, the DLGI correlated with clinic gait speed at r = 0.60, and the individual facets at r = 0.39–0.59 (Supplementary Table 6).",
   "number": "0.39",
   "occurrence": 0,
   "source": "results/clinic_comparison/clinic_corr.csv: L4 pearson_r 0.387 (min of L1-L5)"
  },
  {
   "section": "Results",
-  "sentence": "In the 948 participants who also completed the usual-pace 8-ft walk at their first recording, the DLGI correlated with clinic gait speed at r = 0.60, and the individual facets at r = 0.39–0.59 (Supplementary Table 7).",
+  "sentence": "In the 948 participants who also completed the usual-pace 8-ft walk at their first recording, the DLGI correlated with clinic gait speed at r = 0.60, and the individual facets at r = 0.39–0.59 (Supplementary Table 6).",
   "number": "0.59",
   "occurrence": 0,
   "source": "results/clinic_comparison/clinic_corr.csv: L1 pearson_r 0.588 (max of L1-L5)"
  },
  {
   "section": "Results",
-  "sentence": "In this subsample, the DLGI and clinic gait speed declined at similar average rates (−0.17 and −0.16 SD per year), and participants who declined faster on one also declined faster on the other (correlation of person-specific rates of decline in a bivariate mixed-effects model, r = 0.76, 95% CI 0.62–0.90).",
+  "sentence": "The two measures also declined together, at similar average rates (−0.17 and −0.16 SD per year), and participants who declined faster on one also declined faster on the other (correlation of person-specific rates of decline in a bivariate mixed-effects model, r = 0.76, 95% CI 0.62–0.90).",
   "number": "−0.17",
   "occurrence": 0,
   "source": "results/clinic_comparison/clinic_slopes.csv: MI slope_sd_per_year -0.166"
  },
  {
   "section": "Results",
-  "sentence": "In this subsample, the DLGI and clinic gait speed declined at similar average rates (−0.17 and −0.16 SD per year), and participants who declined faster on one also declined faster on the other (correlation of person-specific rates of decline in a bivariate mixed-effects model, r = 0.76, 95% CI 0.62–0.90).",
+  "sentence": "The two measures also declined together, at similar average rates (−0.17 and −0.16 SD per year), and participants who declined faster on one also declined faster on the other (correlation of person-specific rates of decline in a bivariate mixed-effects model, r = 0.76, 95% CI 0.62–0.90).",
   "number": "−0.16",
   "occurrence": 0,
   "source": "results/clinic_comparison/clinic_slopes.csv: G8 slope_sd_per_year -0.164"
  },
  {
   "section": "Results",
-  "sentence": "In this subsample, the DLGI and clinic gait speed declined at similar average rates (−0.17 and −0.16 SD per year), and participants who declined faster on one also declined faster on the other (correlation of person-specific rates of decline in a bivariate mixed-effects model, r = 0.76, 95% CI 0.62–0.90).",
+  "sentence": "The two measures also declined together, at similar average rates (−0.17 and −0.16 SD per year), and participants who declined faster on one also declined faster on the other (correlation of person-specific rates of decline in a bivariate mixed-effects model, r = 0.76, 95% CI 0.62–0.90).",
   "number": "0.76",
   "occurrence": 0,
   "source": "results/clinic_bivariate/bivariate_slopes.csv: MI slope_cor 0.7599"
  },
  {
   "section": "Results",
-  "sentence": "In this subsample, the DLGI and clinic gait speed declined at similar average rates (−0.17 and −0.16 SD per year), and participants who declined faster on one also declined faster on the other (correlation of person-specific rates of decline in a bivariate mixed-effects model, r = 0.76, 95% CI 0.62–0.90).",
+  "sentence": "The two measures also declined together, at similar average rates (−0.17 and −0.16 SD per year), and participants who declined faster on one also declined faster on the other (correlation of person-specific rates of decline in a bivariate mixed-effects model, r = 0.76, 95% CI 0.62–0.90).",
   "number": "95",
   "occurrence": 0,
   "source": "results/clinic_bivariate/bivariate_slopes.csv: MI slope_cor_lo/slope_cor_hi = 2.5/97.5 percentiles (95% CI)"
  },
  {
   "section": "Results",
-  "sentence": "In this subsample, the DLGI and clinic gait speed declined at similar average rates (−0.17 and −0.16 SD per year), and participants who declined faster on one also declined faster on the other (correlation of person-specific rates of decline in a bivariate mixed-effects model, r = 0.76, 95% CI 0.62–0.90).",
+  "sentence": "The two measures also declined together, at similar average rates (−0.17 and −0.16 SD per year), and participants who declined faster on one also declined faster on the other (correlation of person-specific rates of decline in a bivariate mixed-effects model, r = 0.76, 95% CI 0.62–0.90).",
   "number": "0.62",
   "occurrence": 0,
   "source": "results/clinic_bivariate/bivariate_slopes.csv: MI slope_cor_lo 0.6242"
  },
  {
   "section": "Results",
-  "sentence": "In this subsample, the DLGI and clinic gait speed declined at similar average rates (−0.17 and −0.16 SD per year), and participants who declined faster on one also declined faster on the other (correlation of person-specific rates of decline in a bivariate mixed-effects model, r = 0.76, 95% CI 0.62–0.90).",
+  "sentence": "The two measures also declined together, at similar average rates (−0.17 and −0.16 SD per year), and participants who declined faster on one also declined faster on the other (correlation of person-specific rates of decline in a bivariate mixed-effects model, r = 0.76, 95% CI 0.62–0.90).",
   "number": "0.90",
   "occurrence": 0,
   "source": "results/clinic_bivariate/bivariate_slopes.csv: MI slope_cor_hi 0.9039"
  },
  {
   "section": "Results",
-  "sentence": "Adding the DLGI to clinic gait speed improved cross-validated discrimination of all-cause mortality (Δc = 0.02) and incident mobility disability (Δc = 0.03), and improved overall prediction accuracy with calibration preserved (Supplementary Table 9).",
+  "sentence": "Adding the DLGI to clinic gait speed improved cross-validated discrimination of all-cause mortality (Δc = 0.02) and incident mobility disability (Δc = 0.03), and improved overall prediction accuracy with calibration preserved (Extended Data Table 2).",
   "number": "0.02",
   "occurrence": 0,
-  "source": "results/clinical_utility/contrasts.csv: mortality/clinic/dlgi_beyond_cmp/c delta 0.022 (Table S9)"
+  "source": "results/clinical_utility/contrasts.csv: mortality/clinic/dlgi_beyond_cmp/c delta 0.022 (Extended Data Table 2)"
  },
  {
   "section": "Results",
-  "sentence": "Adding the DLGI to clinic gait speed improved cross-validated discrimination of all-cause mortality (Δc = 0.02) and incident mobility disability (Δc = 0.03), and improved overall prediction accuracy with calibration preserved (Supplementary Table 9).",
+  "sentence": "Adding the DLGI to clinic gait speed improved cross-validated discrimination of all-cause mortality (Δc = 0.02) and incident mobility disability (Δc = 0.03), and improved overall prediction accuracy with calibration preserved (Extended Data Table 2).",
   "number": "0.03",
   "occurrence": 0,
-  "source": "results/clinical_utility/contrasts.csv: mobility_disability_binary/clinic/dlgi_beyond_cmp/c delta 0.028 (Table S9)"
+  "source": "results/clinical_utility/contrasts.csv: mobility_disability_binary/clinic/dlgi_beyond_cmp/c delta 0.028 (Extended Data Table 2)"
  },
  {
   "section": "Captions",
@@ -351,28 +351,28 @@
  },
  {
   "section": "Results",
-  "sentence": "We next applied the same processing pipeline to 7,451 NHANES adults aged 20–79 years, recorded with a different wrist accelerometer, to assess the reproducibility of the gait framework across cohorts and devices.",
+  "sentence": "We applied the same pipeline to 7,451 NHANES adults aged 20–79 years, recorded with a different wrist accelerometer.",
   "number": "7,451",
   "occurrence": 0,
   "source": "results/nhanes_decline_onset/level_age_trajectory.csv: n (common sample ages 20-79, all ten blocks); also Table1 NHANES n"
  },
  {
   "section": "Results",
-  "sentence": "We next applied the same processing pipeline to 7,451 NHANES adults aged 20–79 years, recorded with a different wrist accelerometer, to assess the reproducibility of the gait framework across cohorts and devices.",
+  "sentence": "We applied the same pipeline to 7,451 NHANES adults aged 20–79 years, recorded with a different wrist accelerometer.",
   "number": "20",
   "occurrence": 0,
   "source": "results/table1/characteristics.csv: NHANES age min"
  },
  {
   "section": "Results",
-  "sentence": "We next applied the same processing pipeline to 7,451 NHANES adults aged 20–79 years, recorded with a different wrist accelerometer, to assess the reproducibility of the gait framework across cohorts and devices.",
+  "sentence": "We applied the same pipeline to 7,451 NHANES adults aged 20–79 years, recorded with a different wrist accelerometer.",
   "number": "79",
   "occurrence": 0,
   "source": "dlgait.nhanes_analyses.onset.MAX_AGE (top-code exclusion); results/table1/characteristics.csv NHANES age max"
  },
  {
   "section": "Results",
-  "sentence": "Within the overlapping older age range (65 years and over), the proportion of variance explained by each facet's first principal component was broadly similar in MAP and NHANES (Fig. 1;",
+  "sentence": "At ages 65 and over, the proportion of variance explained by each facet's first principal component was broadly similar in MAP and NHANES (Fig. 1;",
   "number": "65",
   "occurrence": 0,
   "source": "design: NHANES congruence sample is ages 65+ (dlgait.cohorts.nhanes.MIN_AGE), results/within_person/level_congruence.csv"
@@ -414,17 +414,38 @@
  },
  {
   "section": "Results",
-  "sentence": "The mean correlation among gait facets was comparable between cohorts (0.51 in NHANES versus 0.58 in MAP), and in both cohorts the gait facets were more closely correlated with one another than with non-gait measures (Supplementary Fig. 3).",
+  "sentence": "The mean correlation among gait facets was comparable between cohorts (0.51 in NHANES versus 0.58 in MAP), and in both cohorts the gait facets were more closely correlated with one another than with non-gait measures (Extended Data Fig. 2).",
   "number": "0.51",
   "occurrence": 0,
   "source": "results/within_person/correlation_summary.csv NHANES 65+ facet_mean 0.514"
  },
  {
   "section": "Results",
-  "sentence": "The mean correlation among gait facets was comparable between cohorts (0.51 in NHANES versus 0.58 in MAP), and in both cohorts the gait facets were more closely correlated with one another than with non-gait measures (Supplementary Fig. 3).",
+  "sentence": "The mean correlation among gait facets was comparable between cohorts (0.51 in NHANES versus 0.58 in MAP), and in both cohorts the gait facets were more closely correlated with one another than with non-gait measures (Extended Data Fig. 2).",
   "number": "0.58",
   "occurrence": 0,
   "source": "results/within_person/correlation_summary.csv MAP facet_mean (0.584)"
+ },
+ {
+  "section": "Results",
+  "sentence": "Within ages 65 to 79, cross-sectional age gradients ranked the five gait facets in a similar order in NHANES and MAP (Spearman ρ = 0.70), with typical performance declining most steeply in both cohorts (Extended Data Fig. 5).",
+  "number": "65",
+  "occurrence": 0,
+  "source": ""
+ },
+ {
+  "section": "Results",
+  "sentence": "Within ages 65 to 79, cross-sectional age gradients ranked the five gait facets in a similar order in NHANES and MAP (Spearman ρ = 0.70), with typical performance declining most steeply in both cohorts (Extended Data Fig. 5).",
+  "number": "79",
+  "occurrence": 0,
+  "source": ""
+ },
+ {
+  "section": "Results",
+  "sentence": "Within ages 65 to 79, cross-sectional age gradients ranked the five gait facets in a similar order in NHANES and MAP (Spearman ρ = 0.70), with typical performance declining most steeply in both cohorts (Extended Data Fig. 5).",
+  "number": "0.70",
+  "occurrence": 0,
+  "source": ""
  },
  {
   "section": "Captions",
@@ -512,14 +533,14 @@
  },
  {
   "section": "Results",
-  "sentence": "Although the relative strength of individual facets differed between cohorts, the DLGI showed consistently strong associations and improved cross-validated mortality discrimination in NHANES, increasing Harrell's c from 0.75 to 0.79 (Supplementary Table 5), consistent with the improvement observed in MAP.",
+  "sentence": "The DLGI improved cross-validated mortality discrimination, increasing Harrell's c from 0.75 to 0.79 (Supplementary Table 4), although the relative strength of individual facets differed between cohorts.",
   "number": "0.75",
   "occurrence": 0,
   "source": "results/nhanes_mortality/aging_survival_levels.csv: metric MI c_base (age+sex+education, 20 x 5-fold CV)"
  },
  {
   "section": "Results",
-  "sentence": "Although the relative strength of individual facets differed between cohorts, the DLGI showed consistently strong associations and improved cross-validated mortality discrimination in NHANES, increasing Harrell's c from 0.75 to 0.79 (Supplementary Table 5), consistent with the improvement observed in MAP.",
+  "sentence": "The DLGI improved cross-validated mortality discrimination, increasing Harrell's c from 0.75 to 0.79 (Supplementary Table 4), although the relative strength of individual facets differed between cohorts.",
   "number": "0.79",
   "occurrence": 0,
   "source": "results/nhanes_mortality/aging_survival_levels.csv: metric MI c_full"
@@ -582,108 +603,80 @@
  },
  {
   "section": "Results",
-  "sentence": "To test whether summarizing each facet by its first principal component alone understated associations, we retained enough components to explain 80% of the variance within each facet; cross-validated Harrell’s c changed by at most 0.022 across adverse health outcomes, the largest change being for incident mobility disability (Supplementary Table 16).",
+  "sentence": "Retaining enough principal components to explain 80% of the variance within each facet changed cross-validated Harrell’s c by at most 0.022 across adverse health outcomes, most for incident mobility disability (Supplementary Table 13).",
   "number": "80",
   "occurrence": 0,
   "source": "fixed text (analyses/multipc_sensitivity.py K80 variance target)"
  },
  {
   "section": "Results",
-  "sentence": "To test whether summarizing each facet by its first principal component alone understated associations, we retained enough components to explain 80% of the variance within each facet; cross-validated Harrell’s c changed by at most 0.022 across adverse health outcomes, the largest change being for incident mobility disability (Supplementary Table 16).",
+  "sentence": "Retaining enough principal components to explain 80% of the variance within each facet changed cross-validated Harrell’s c by at most 0.022 across adverse health outcomes, most for incident mobility disability (Supplementary Table 13).",
   "number": "0.022",
   "occurrence": 0,
   "source": "results/multipc_sensitivity/multipc_sensitivity.csv max |delta c| 0.0218 (mobility disability, F4)"
  },
  {
   "section": "Results",
-  "sentence": "To test whether participants with a single recording influenced estimates of within-person change, we refitted the longitudinal models in the 647 participants with two or more recordings; annual slopes shifted by no more than 0.01 SD per year, against primary slopes of −0.12 to −0.16 SD per year (Supplementary Table 17).",
+  "sentence": "Refitting the longitudinal models in the 647 participants with two or more recordings shifted annual slopes by no more than 0.01 SD per year, against primary slopes of −0.12 to −0.16 SD per year (Supplementary Table 14).",
   "number": "647",
   "occurrence": 0,
   "source": "results/within_person/slopes_2plus.csv n_subj (647)"
  },
  {
   "section": "Results",
-  "sentence": "To test whether participants with a single recording influenced estimates of within-person change, we refitted the longitudinal models in the 647 participants with two or more recordings; annual slopes shifted by no more than 0.01 SD per year, against primary slopes of −0.12 to −0.16 SD per year (Supplementary Table 17).",
+  "sentence": "Refitting the longitudinal models in the 647 participants with two or more recordings shifted annual slopes by no more than 0.01 SD per year, against primary slopes of −0.12 to −0.16 SD per year (Supplementary Table 14).",
   "number": "0.01",
   "occurrence": 0,
   "source": "results/within_person/max |slopes_2plus.within_slope - slopes.within_slope| (0.0085)"
  },
  {
   "section": "Results",
-  "sentence": "To test whether participants with a single recording influenced estimates of within-person change, we refitted the longitudinal models in the 647 participants with two or more recordings; annual slopes shifted by no more than 0.01 SD per year, against primary slopes of −0.12 to −0.16 SD per year (Supplementary Table 17).",
+  "sentence": "Refitting the longitudinal models in the 647 participants with two or more recordings shifted annual slopes by no more than 0.01 SD per year, against primary slopes of −0.12 to −0.16 SD per year (Supplementary Table 14).",
   "number": "−0.12",
   "occurrence": 0,
   "source": "results/within_person/slopes.csv, five facets and DLGI: least steep L4 -0.116 -> -0.12"
  },
  {
   "section": "Results",
-  "sentence": "To test whether participants with a single recording influenced estimates of within-person change, we refitted the longitudinal models in the 647 participants with two or more recordings; annual slopes shifted by no more than 0.01 SD per year, against primary slopes of −0.12 to −0.16 SD per year (Supplementary Table 17).",
+  "sentence": "Refitting the longitudinal models in the 647 participants with two or more recordings shifted annual slopes by no more than 0.01 SD per year, against primary slopes of −0.12 to −0.16 SD per year (Supplementary Table 14).",
   "number": "−0.16",
   "occurrence": 0,
   "source": "results/within_person/slopes.csv, five facets and DLGI: steepest DLGI -0.156 -> -0.16"
  },
  {
   "section": "Results",
-  "sentence": "To test the requirement that incident outcomes be confirmed at the following annual evaluation, we instead dated them at the first qualifying evaluation; this increased case counts by 14% to 21% and changed no hazard ratio by more than 0.07, against hazard ratios of 0.59 to 1.03 (Supplementary Table 18).",
+  "sentence": "Counting incident outcomes at the first qualifying evaluation without requiring confirmation at the next evaluation increased case counts by 14% to 21% and changed no hazard ratio by more than 0.07, against hazard ratios of 0.59 to 1.03 (Supplementary Table 15).",
   "number": "14",
   "occurrence": 0,
   "source": "results/map_incident/incident_cox_{first,confirmed}.csv: parkinsonism events 224/196 - 1 = 14.3%"
  },
  {
   "section": "Results",
-  "sentence": "To test the requirement that incident outcomes be confirmed at the following annual evaluation, we instead dated them at the first qualifying evaluation; this increased case counts by 14% to 21% and changed no hazard ratio by more than 0.07, against hazard ratios of 0.59 to 1.03 (Supplementary Table 18).",
+  "sentence": "Counting incident outcomes at the first qualifying evaluation without requiring confirmation at the next evaluation increased case counts by 14% to 21% and changed no hazard ratio by more than 0.07, against hazard ratios of 0.59 to 1.03 (Supplementary Table 15).",
   "number": "21",
   "occurrence": 0,
   "source": "results/map_incident/incident_cox_{first,confirmed}.csv: cognitive impairment events 190/157 - 1 = 21.0%"
  },
  {
   "section": "Results",
-  "sentence": "To test the requirement that incident outcomes be confirmed at the following annual evaluation, we instead dated them at the first qualifying evaluation; this increased case counts by 14% to 21% and changed no hazard ratio by more than 0.07, against hazard ratios of 0.59 to 1.03 (Supplementary Table 18).",
+  "sentence": "Counting incident outcomes at the first qualifying evaluation without requiring confirmation at the next evaluation increased case counts by 14% to 21% and changed no hazard ratio by more than 0.07, against hazard ratios of 0.59 to 1.03 (Supplementary Table 15).",
   "number": "0.07",
   "occurrence": 0,
-  "source": "output/tables/TableS18.csv: max |HR first - HR confirmed| 0.068 (CIRC, parkinsonism; all ten rows)"
+  "source": "output/tables/TableS15.csv: max |HR first - HR confirmed| 0.068 (CIRC, parkinsonism; all ten rows)"
  },
  {
   "section": "Results",
-  "sentence": "To test the requirement that incident outcomes be confirmed at the following annual evaluation, we instead dated them at the first qualifying evaluation; this increased case counts by 14% to 21% and changed no hazard ratio by more than 0.07, against hazard ratios of 0.59 to 1.03 (Supplementary Table 18).",
+  "sentence": "Counting incident outcomes at the first qualifying evaluation without requiring confirmation at the next evaluation increased case counts by 14% to 21% and changed no hazard ratio by more than 0.07, against hazard ratios of 0.59 to 1.03 (Supplementary Table 15).",
   "number": "0.59",
   "occurrence": 0,
   "source": "results/map_incident/incident_cox_confirmed.csv min HR over all ten measures (GSI 0.59)"
  },
  {
   "section": "Results",
-  "sentence": "To test the requirement that incident outcomes be confirmed at the following annual evaluation, we instead dated them at the first qualifying evaluation; this increased case counts by 14% to 21% and changed no hazard ratio by more than 0.07, against hazard ratios of 0.59 to 1.03 (Supplementary Table 18).",
+  "sentence": "Counting incident outcomes at the first qualifying evaluation without requiring confirmation at the next evaluation increased case counts by 14% to 21% and changed no hazard ratio by more than 0.07, against hazard ratios of 0.59 to 1.03 (Supplementary Table 15).",
   "number": "1.03",
   "occurrence": 0,
   "source": "results/map_incident/incident_cox_confirmed.csv: max HR = L2 parkinsonism 1.034"
- },
- {
-  "section": "Discussion",
-  "sentence": "The prognostic value of this structure was especially clear for mortality, a major endpoint of aging: in two independent cohorts recorded with different wrist sensors, the DLGI from a single multiday recording improved cross-validated discrimination of death beyond demographic and recording covariates, raising Harrell's c from 0.73 to 0.78 in MAP and from 0.75 to 0.79 in NHANES.",
-  "number": "0.73",
-  "occurrence": 0,
-  "source": "results/map_mortality/mortality_forest.csv: MI cv_adj_cov_c_index 0.73487"
- },
- {
-  "section": "Discussion",
-  "sentence": "The prognostic value of this structure was especially clear for mortality, a major endpoint of aging: in two independent cohorts recorded with different wrist sensors, the DLGI from a single multiday recording improved cross-validated discrimination of death beyond demographic and recording covariates, raising Harrell's c from 0.73 to 0.78 in MAP and from 0.75 to 0.79 in NHANES.",
-  "number": "0.78",
-  "occurrence": 0,
-  "source": "results/map_mortality/mortality_forest.csv: MI cv_adj_c_index 0.77764"
- },
- {
-  "section": "Discussion",
-  "sentence": "The prognostic value of this structure was especially clear for mortality, a major endpoint of aging: in two independent cohorts recorded with different wrist sensors, the DLGI from a single multiday recording improved cross-validated discrimination of death beyond demographic and recording covariates, raising Harrell's c from 0.73 to 0.78 in MAP and from 0.75 to 0.79 in NHANES.",
-  "number": "0.75",
-  "occurrence": 0,
-  "source": "results/nhanes_mortality/aging_survival_levels.csv: MI c_adj_base 0.75488"
- },
- {
-  "section": "Discussion",
-  "sentence": "The prognostic value of this structure was especially clear for mortality, a major endpoint of aging: in two independent cohorts recorded with different wrist sensors, the DLGI from a single multiday recording improved cross-validated discrimination of death beyond demographic and recording covariates, raising Harrell's c from 0.73 to 0.78 in MAP and from 0.75 to 0.79 in NHANES.",
-  "number": "0.79",
-  "occurrence": 0,
-  "source": "results/nhanes_mortality/aging_survival_levels.csv: MI c_adj_full 0.79170"
  },
  {
   "section": "Discussion",
@@ -694,7 +687,7 @@
  },
  {
   "section": "Discussion",
-  "sentence": "Because only 41 participants met the super-mover definition, however, this analysis had limited power to detect more modest differences in longitudinal decline.",
+  "sentence": "With only 41 super movers, power to detect modest differences in decline was limited.",
   "number": "41",
   "occurrence": 0,
   "source": "results/supermovers/cohort.csv: n_super"
@@ -708,14 +701,14 @@
  },
  {
   "section": "Discussion",
-  "sentence": "Each facet score summarizes the dominant shared signal of its metrics rather than the whole facet, and the first component captured less variance in some facets than others (25% for distributional structure and stability against 80% for gait quantity), so associations for less completely summarized facets may be underestimated, although retaining additional components made little difference to discrimination (Supplementary Table 16).",
+  "sentence": "Each facet score summarizes the dominant shared signal of its metrics rather than the whole facet, and the first component captured less variance in some facets than others (25% for distributional structure and stability against 80% for gait quantity), so associations for less completely summarized facets may be underestimated, although retaining additional components made little difference to discrimination (Supplementary Table 13).",
   "number": "25",
   "occurrence": 0,
   "source": "results/within_person/facet_variance.csv: L5 pc1_var 0.24635"
  },
  {
   "section": "Discussion",
-  "sentence": "Each facet score summarizes the dominant shared signal of its metrics rather than the whole facet, and the first component captured less variance in some facets than others (25% for distributional structure and stability against 80% for gait quantity), so associations for less completely summarized facets may be underestimated, although retaining additional components made little difference to discrimination (Supplementary Table 16).",
+  "sentence": "Each facet score summarizes the dominant shared signal of its metrics rather than the whole facet, and the first component captured less variance in some facets than others (25% for distributional structure and stability against 80% for gait quantity), so associations for less completely summarized facets may be underestimated, although retaining additional components made little difference to discrimination (Supplementary Table 13).",
   "number": "80",
   "occurrence": 0,
   "source": "results/within_person/facet_variance.csv: L2 pc1_var 0.79914"
@@ -848,7 +841,7 @@
  },
  {
   "section": "Methods",
-  "sentence": "Of these, 7,451 carried a complete set of measure scores; because the breakpoint analysis compares the measures with one another, Fig. 4 and Supplementary Tables 12 and 13 are all fitted on that common sample.",
+  "sentence": "Of these, 7,451 carried a complete set of measure scores; because the breakpoint analysis compares the measures with one another, Fig. 4 and Extended Data Table 3 and Supplementary Table 10 are all fitted on that common sample.",
   "number": "7,451",
   "occurrence": 0,
   "source": "results/nhanes_decline_onset/level_age_trajectory.csv: n 7451 (common sample of all ten blocks, ages 20-79); results/table1/characteristics.csv NHANES n"
@@ -1114,17 +1107,24 @@
  },
  {
   "section": "Methods",
-  "sentence": "For mortality and incident mobility disability, the comparison was repeated with clinic gait speed, total daily physical activity, gait quantity or, as a sensitivity comparator, daily step count as the comparator, and the predicted risk at 5 and 3 years, respectively, was also assessed by the inverse-probability-of-censoring-weighted Brier score and index of prediction accuracy, calibration slope and observed-to-expected ratio, and decision-curve net benefit.",
+  "sentence": "For mortality and incident mobility disability, the comparison was repeated with clinic gait speed, total daily physical activity, gait quantity or, as a sensitivity comparator, daily step count as the comparator, and the predicted risk at 5 and 3 years, respectively, was also assessed by the inverse-probability-of-censoring-weighted Brier score and index of prediction accuracy, calibration slope and observed-to-expected ratio, and decision-curve net benefit at a 30% risk threshold.",
   "number": "5",
   "occurrence": 0,
   "source": "fixed (HORIZON mortality, dlgait.clinic.utility)"
  },
  {
   "section": "Methods",
-  "sentence": "For mortality and incident mobility disability, the comparison was repeated with clinic gait speed, total daily physical activity, gait quantity or, as a sensitivity comparator, daily step count as the comparator, and the predicted risk at 5 and 3 years, respectively, was also assessed by the inverse-probability-of-censoring-weighted Brier score and index of prediction accuracy, calibration slope and observed-to-expected ratio, and decision-curve net benefit.",
+  "sentence": "For mortality and incident mobility disability, the comparison was repeated with clinic gait speed, total daily physical activity, gait quantity or, as a sensitivity comparator, daily step count as the comparator, and the predicted risk at 5 and 3 years, respectively, was also assessed by the inverse-probability-of-censoring-weighted Brier score and index of prediction accuracy, calibration slope and observed-to-expected ratio, and decision-curve net benefit at a 30% risk threshold.",
   "number": "3",
   "occurrence": 0,
   "source": "fixed (HORIZON mobility disability, dlgait.clinic.utility)"
+ },
+ {
+  "section": "Methods",
+  "sentence": "For mortality and incident mobility disability, the comparison was repeated with clinic gait speed, total daily physical activity, gait quantity or, as a sensitivity comparator, daily step count as the comparator, and the predicted risk at 5 and 3 years, respectively, was also assessed by the inverse-probability-of-censoring-weighted Brier score and index of prediction accuracy, calibration slope and observed-to-expected ratio, and decision-curve net benefit at a 30% risk threshold.",
+  "number": "30",
+  "occurrence": 0,
+  "source": "src/dlgait/clinic/utility.py: REPORT_THR includes 0.30 (net benefit column of ExtDataTable2)"
  },
  {
   "section": "Methods",
@@ -1184,6 +1184,27 @@
  },
  {
   "section": "Methods",
+  "sentence": "Cross-sectional age gradients were compared between cohorts over the overlapping ages of 65 to 79 years, with NHANES scores fitted on participants aged 65 and over.",
+  "number": "65",
+  "occurrence": 0,
+  "source": ""
+ },
+ {
+  "section": "Methods",
+  "sentence": "Cross-sectional age gradients were compared between cohorts over the overlapping ages of 65 to 79 years, with NHANES scores fitted on participants aged 65 and over.",
+  "number": "79",
+  "occurrence": 0,
+  "source": ""
+ },
+ {
+  "section": "Methods",
+  "sentence": "Cross-sectional age gradients were compared between cohorts over the overlapping ages of 65 to 79 years, with NHANES scores fitted on participants aged 65 and over.",
+  "number": "65",
+  "occurrence": 1,
+  "source": ""
+ },
+ {
+  "section": "Methods",
   "sentence": "Because public-use NHANES data record all participants aged 80 years or older as age 80, NHANES survival models included an additional indicator for age 80 years or older.",
   "number": "80",
   "occurrence": 0,
@@ -1205,10 +1226,17 @@
  },
  {
   "section": "Methods",
-  "sentence": "Analyses were conducted in Python 3.10 using statsmodels, lifelines, scikit-survival and scikit-learn.",
+  "sentence": "Analyses were conducted in Python 3.10 using statsmodels, lifelines, scikit-survival and scikit-learn, and the bivariate mixed-effects model in R 4.3.3 using nlme.",
   "number": "3.10",
   "occurrence": 0,
   "source": "fixed text (python=3.10.13, environment.yml)"
+ },
+ {
+  "section": "Methods",
+  "sentence": "Analyses were conducted in Python 3.10 using statsmodels, lifelines, scikit-survival and scikit-learn, and the bivariate mixed-effects model in R 4.3.3 using nlme.",
+  "number": "4.3",
+  "occurrence": 0,
+  "source": "fixed text (R 4.3.3 ran analyses/clinic_bivariate; any R >= 4 with nlme reproduces it)"
  },
  {
   "section": "Captions",
@@ -1450,6 +1478,244 @@
  },
  {
   "section": "Captions",
+  "sentence": "Each of the nine panels stands for one of the five gait facets, the three non-gait measures or the DLGI, and plots that measure’s fastest-declining constituent metric rather than its component score, named in the panel title with the annual slope in baseline SD units and its 95% confidence interval.",
+  "number": "95",
+  "occurrence": 0,
+  "source": "fixed text (95% CI convention: 2.5/97.5 percentiles or Wald 1.96 SE)"
+ },
+ {
+  "section": "Captions",
+  "sentence": "(a) NHANES 2011-2014, ages 65 to 79, N = 1,468, ActiGraph, with scores fitted on participants aged 65 and over.",
+  "number": "2011",
+  "occurrence": 0,
+  "source": ""
+ },
+ {
+  "section": "Captions",
+  "sentence": "(a) NHANES 2011-2014, ages 65 to 79, N = 1,468, ActiGraph, with scores fitted on participants aged 65 and over.",
+  "number": "2014",
+  "occurrence": 0,
+  "source": ""
+ },
+ {
+  "section": "Captions",
+  "sentence": "(a) NHANES 2011-2014, ages 65 to 79, N = 1,468, ActiGraph, with scores fitted on participants aged 65 and over.",
+  "number": "65",
+  "occurrence": 0,
+  "source": ""
+ },
+ {
+  "section": "Captions",
+  "sentence": "(a) NHANES 2011-2014, ages 65 to 79, N = 1,468, ActiGraph, with scores fitted on participants aged 65 and over.",
+  "number": "79",
+  "occurrence": 0,
+  "source": ""
+ },
+ {
+  "section": "Captions",
+  "sentence": "(a) NHANES 2011-2014, ages 65 to 79, N = 1,468, ActiGraph, with scores fitted on participants aged 65 and over.",
+  "number": "1,468",
+  "occurrence": 0,
+  "source": ""
+ },
+ {
+  "section": "Captions",
+  "sentence": "(a) NHANES 2011-2014, ages 65 to 79, N = 1,468, ActiGraph, with scores fitted on participants aged 65 and over.",
+  "number": "65",
+  "occurrence": 1,
+  "source": ""
+ },
+ {
+  "section": "Captions",
+  "sentence": "(b) Rush Memory and Aging Project, first recording per participant, N = 1,023, Axivity or GENEActiv.",
+  "number": "1,023",
+  "occurrence": 0,
+  "source": "MAP first recordings in xsec_scores (1,023)"
+ },
+ {
+  "section": "Captions",
+  "sentence": "Participants aged ≥80 years without dementia were classified as super movers when in-clinic walking speed was ≥1.5 SD above the age- and sex-expected value (41 of 711 participants). a–j, Trajectories of five mobility facets, three non-gait measures, the DLGI and the Global Sensor Index.",
+  "number": "80",
+  "occurrence": 0,
+  "source": "fixed text (AGE_MIN = 80.0, src/dlgait/supermovers.py)"
+ },
+ {
+  "section": "Captions",
+  "sentence": "Participants aged ≥80 years without dementia were classified as super movers when in-clinic walking speed was ≥1.5 SD above the age- and sex-expected value (41 of 711 participants). a–j, Trajectories of five mobility facets, three non-gait measures, the DLGI and the Global Sensor Index.",
+  "number": "1.5",
+  "occurrence": 0,
+  "source": "fixed text (SD_THRESHOLD = 1.5, src/dlgait/supermovers.py)"
+ },
+ {
+  "section": "Captions",
+  "sentence": "Participants aged ≥80 years without dementia were classified as super movers when in-clinic walking speed was ≥1.5 SD above the age- and sex-expected value (41 of 711 participants). a–j, Trajectories of five mobility facets, three non-gait measures, the DLGI and the Global Sensor Index.",
+  "number": "41",
+  "occurrence": 0,
+  "source": "results/supermovers/cohort.csv: n_super 41"
+ },
+ {
+  "section": "Captions",
+  "sentence": "Participants aged ≥80 years without dementia were classified as super movers when in-clinic walking speed was ≥1.5 SD above the age- and sex-expected value (41 of 711 participants). a–j, Trajectories of five mobility facets, three non-gait measures, the DLGI and the Global Sensor Index.",
+  "number": "711",
+  "occurrence": 0,
+  "source": "results/supermovers/cohort.csv: n_eligible 711"
+ },
+ {
+  "section": "Captions",
+  "sentence": "Models were adjusted for age, sex, education, accelerometer device, valid recording days and recording season. *P < 0.05, **P < 0.01, ***P < 0.001; ns, not significant.",
+  "number": "0.05",
+  "occurrence": 0,
+  "source": "fixed text (star threshold 0.05, display/figures/ExtDataFig6.py)"
+ },
+ {
+  "section": "Captions",
+  "sentence": "Models were adjusted for age, sex, education, accelerometer device, valid recording days and recording season. *P < 0.05, **P < 0.01, ***P < 0.001; ns, not significant.",
+  "number": "0.01",
+  "occurrence": 0,
+  "source": "fixed text (star threshold 0.01, display/figures/ExtDataFig6.py)"
+ },
+ {
+  "section": "Captions",
+  "sentence": "Models were adjusted for age, sex, education, accelerometer device, valid recording days and recording season. *P < 0.05, **P < 0.01, ***P < 0.001; ns, not significant.",
+  "number": "0.001",
+  "occurrence": 0,
+  "source": "fixed text (star threshold 0.001, display/figures/ExtDataFig6.py)"
+ },
+ {
+  "section": "Captions",
+  "sentence": "Models included 1,005 participants and 2,474 of the 2,523 recordings, restricted to the visits carrying all eight measures so that every row is estimated on one sample.",
+  "number": "1,005",
+  "occurrence": 0,
+  "source": "results/within_person/slopes.csv n_subj (1,005)"
+ },
+ {
+  "section": "Captions",
+  "sentence": "Models included 1,005 participants and 2,474 of the 2,523 recordings, restricted to the visits carrying all eight measures so that every row is estimated on one sample.",
+  "number": "2,474",
+  "occurrence": 0,
+  "source": "results/within_person/slopes.csv n_obs (2,474)"
+ },
+ {
+  "section": "Captions",
+  "sentence": "Models included 1,005 participants and 2,474 of the 2,523 recordings, restricted to the visits carrying all eight measures so that every row is estimated on one sample.",
+  "number": "2,523",
+  "occurrence": 0,
+  "source": "MAP recordings in load_map (2,523)"
+ },
+ {
+  "section": "Captions",
+  "sentence": "For typical performance it corresponds to the annual decline steepening from about 0.09 to 0.16 SD per year between the 10th and 90th percentile of follow-up.",
+  "number": "0.09",
+  "occurrence": 0,
+  "source": "results/within_person/change_in_rate.csv L1 slope_younger -0.090"
+ },
+ {
+  "section": "Captions",
+  "sentence": "For typical performance it corresponds to the annual decline steepening from about 0.09 to 0.16 SD per year between the 10th and 90th percentile of follow-up.",
+  "number": "0.16",
+  "occurrence": 0,
+  "source": "results/within_person/change_in_rate.csv L1 slope_older (-0.161)"
+ },
+ {
+  "section": "Captions",
+  "sentence": "Curvature is informed only by the 379 participants with three or more recordings, since a curve cannot be fitted to two points.",
+  "number": "379",
+  "occurrence": 0,
+  "source": "results/within_person/change_in_rate.csv n_subj_ge3 (379, common sample)"
+ },
+ {
+  "section": "Captions",
+  "sentence": "Clinical utility of the DLGI relative to clinic gait speed, total daily physical activity, gait quantity and, as a sensitivity comparator, daily step count, at 5 years for mortality and 3 years for mobility disability.",
+  "number": "5",
+  "occurrence": 0,
+  "source": "fixed text (HORIZON mortality 5.0 in src/dlgait/clinic/utility.py; results/clinical_utility/metrics.csv horizon 5.0)"
+ },
+ {
+  "section": "Captions",
+  "sentence": "Clinical utility of the DLGI relative to clinic gait speed, total daily physical activity, gait quantity and, as a sensitivity comparator, daily step count, at 5 years for mortality and 3 years for mobility disability.",
+  "number": "3",
+  "occurrence": 0,
+  "source": "fixed text (HORIZON mobility_disability_binary 3.0 in src/dlgait/clinic/utility.py; results/clinical_utility/metrics.csv horizon 3.0)"
+ },
+ {
+  "section": "Captions",
+  "sentence": "Twenty repeats of five-fold cross-validation with the facet scores, DLGI weights and standardization re-estimated within each training fold; 95% CIs from 500 participant bootstrap replicates rerunning the whole pipeline.",
+  "number": "95",
+  "occurrence": 0,
+  "source": "fixed text (quantile 0.025/0.975 in src/dlgait/clinic/utility.py contrasts)"
+ },
+ {
+  "section": "Captions",
+  "sentence": "Twenty repeats of five-fold cross-validation with the facet scores, DLGI weights and standardization re-estimated within each training fold; 95% CIs from 500 participant bootstrap replicates rerunning the whole pipeline.",
+  "number": "500",
+  "occurrence": 0,
+  "source": "fixed text (BOOT = 500 in src/dlgait/clinic/utility.py; results/clinical_utility/boot.csv 4000 rows = 8 comparisons x 500)"
+ },
+ {
+  "section": "Captions",
+  "sentence": "Net benefit is at a 30% risk threshold.",
+  "number": "30",
+  "occurrence": 0,
+  "source": "src/dlgait/clinic/utility.py: REPORT_THR includes 0.30 (net benefit column of ExtDataTable2)"
+ },
+ {
+  "section": "Captions",
+  "sentence": "Across all models, the observed-to-expected ratio ranged from 1.00 to 1.07 and the calibration slope from 0.88 to 0.97.",
+  "number": "1.00",
+  "occurrence": 0,
+  "source": "results/clinical_utility/metrics.csv: min over M0-M3 *_oe = 0.9967 (mortality clinic M1)"
+ },
+ {
+  "section": "Captions",
+  "sentence": "Across all models, the observed-to-expected ratio ranged from 1.00 to 1.07 and the calibration slope from 0.88 to 0.97.",
+  "number": "1.07",
+  "occurrence": 0,
+  "source": "results/clinical_utility/metrics.csv: max over M0-M3 *_oe = 1.0669 (mobility pa/gq/steps M0)"
+ },
+ {
+  "section": "Captions",
+  "sentence": "Across all models, the observed-to-expected ratio ranged from 1.00 to 1.07 and the calibration slope from 0.88 to 0.97.",
+  "number": "0.88",
+  "occurrence": 0,
+  "source": "results/clinical_utility/metrics.csv: min over M0-M3 *_cslope = 0.8773 (mobility clinic M3)"
+ },
+ {
+  "section": "Captions",
+  "sentence": "Across all models, the observed-to-expected ratio ranged from 1.00 to 1.07 and the calibration slope from 0.88 to 0.97.",
+  "number": "0.97",
+  "occurrence": 0,
+  "source": "results/clinical_utility/metrics.csv: max over M0-M3 *_cslope = 0.9651 (mortality pa M2)"
+ },
+ {
+  "section": "Captions",
+  "sentence": "Bootstrap 95% confidence intervals are shown for breakpoint estimates.",
+  "number": "95",
+  "occurrence": 0,
+  "source": "fixed text (np.percentile 2.5/97.5 in src/dlgait/nhanes_analyses/onset.py bootstrap_bp / breakpoint_by_sex)"
+ },
+ {
+  "section": "Captions",
+  "sentence": "The last three columns give the breakpoint age estimated separately in 3,575 men and 3,876 women and the difference between them, with a bootstrap 95% confidence interval and an uncorrected P value.",
+  "number": "3,575",
+  "occurrence": 0,
+  "source": "results/nhanes_decline_onset/breakpoint_sex.csv: n_men 3575"
+ },
+ {
+  "section": "Captions",
+  "sentence": "The last three columns give the breakpoint age estimated separately in 3,575 men and 3,876 women and the difference between them, with a bootstrap 95% confidence interval and an uncorrected P value.",
+  "number": "3,876",
+  "occurrence": 0,
+  "source": "results/nhanes_decline_onset/breakpoint_sex.csv: n_women 3876"
+ },
+ {
+  "section": "Captions",
+  "sentence": "The last three columns give the breakpoint age estimated separately in 3,575 men and 3,876 women and the difference between them, with a bootstrap 95% confidence interval and an uncorrected P value.",
+  "number": "95",
+  "occurrence": 0,
+  "source": "fixed text (np.percentile 2.5/97.5 in src/dlgait/nhanes_analyses/onset.py breakpoint_by_sex -> diff_ci_lo/hi)"
+ },
+ {
+  "section": "Captions",
   "sentence": "(a) MAP, first recording (N = 1,003 scorable on all ten measures; ages 62–103) and (b) NHANES 2011–2014 (N = 7,451; ages 20–79).",
   "number": "1,003",
   "occurrence": 0,
@@ -1513,13 +1779,6 @@
  },
  {
   "section": "Captions",
-  "sentence": "Each of the nine panels stands for one of the five gait facets, the three non-gait measures or the DLGI, and plots that measure’s fastest-declining constituent metric rather than its component score, named in the panel title with the annual slope in baseline SD units and its 95% confidence interval.",
-  "number": "95",
-  "occurrence": 0,
-  "source": "fixed text (95% CI convention: 2.5/97.5 percentiles or Wald 1.96 SE)"
- },
- {
-  "section": "Captions",
   "sentence": "Annotations give slopes in baseline SD units per year with 95% confidence intervals.",
   "number": "95",
   "occurrence": 0,
@@ -1569,48 +1828,6 @@
  },
  {
   "section": "Captions",
-  "sentence": "(a) NHANES 2011-2014, ages 20 to 79, N = 7,451, ActiGraph.",
-  "number": "2011",
-  "occurrence": 0,
-  "source": "fixed text (NHANES 2011-2014 cycles G and H, src/dlgait/cohorts/nhanes_build)"
- },
- {
-  "section": "Captions",
-  "sentence": "(a) NHANES 2011-2014, ages 20 to 79, N = 7,451, ActiGraph.",
-  "number": "2014",
-  "occurrence": 0,
-  "source": "fixed text (NHANES 2011-2014 cycles G and H, src/dlgait/cohorts/nhanes_build)"
- },
- {
-  "section": "Captions",
-  "sentence": "(a) NHANES 2011-2014, ages 20 to 79, N = 7,451, ActiGraph.",
-  "number": "20",
-  "occurrence": 0,
-  "source": "fixed text (NHANES_MIN_AGE = 20, src/dlgait/within_person.py; ages 20-79 analysis range)"
- },
- {
-  "section": "Captions",
-  "sentence": "(a) NHANES 2011-2014, ages 20 to 79, N = 7,451, ActiGraph.",
-  "number": "79",
-  "occurrence": 0,
-  "source": "fixed text (NHANES_MAX_AGE = 79, src/dlgait/within_person.py; MAX_AGE = 79 in src/dlgait/nhanes_analyses/onset.py)"
- },
- {
-  "section": "Captions",
-  "sentence": "(a) NHANES 2011-2014, ages 20 to 79, N = 7,451, ActiGraph.",
-  "number": "7,451",
-  "occurrence": 0,
-  "source": "results/within_person: xsec_scores NHANES 20-79 complete on all blocks = 7,451 (common lifespan sample)"
- },
- {
-  "section": "Captions",
-  "sentence": "(b) Rush Memory and Aging Project, first recording per participant, N = 1,023, Axivity or GENEActiv.",
-  "number": "1,023",
-  "occurrence": 0,
-  "source": "MAP first recordings in xsec_scores (1,023)"
- },
- {
-  "section": "Captions",
   "sentence": "Cross-sectional trajectories are shown for 7,451 adults aged 20 to 79 years, adjusted for sex, education and wear days, as in Fig. 4.",
   "number": "7,451",
   "occurrence": 0,
@@ -1650,55 +1867,6 @@
   "number": "45",
   "occurrence": 0,
   "source": "results/nhanes_decline_onset/level_age_trajectory.csv: PA breakpoint 45.0"
- },
- {
-  "section": "Captions",
-  "sentence": "Participants aged ≥80 years without dementia were classified as super movers when in-clinic walking speed was ≥1.5 SD above the age- and sex-expected value (41 of 711 participants). a–j, Trajectories of five mobility facets, three non-gait measures, the DLGI and the Global Sensor Index.",
-  "number": "80",
-  "occurrence": 0,
-  "source": "fixed text (AGE_MIN = 80.0, src/dlgait/supermovers.py)"
- },
- {
-  "section": "Captions",
-  "sentence": "Participants aged ≥80 years without dementia were classified as super movers when in-clinic walking speed was ≥1.5 SD above the age- and sex-expected value (41 of 711 participants). a–j, Trajectories of five mobility facets, three non-gait measures, the DLGI and the Global Sensor Index.",
-  "number": "1.5",
-  "occurrence": 0,
-  "source": "fixed text (SD_THRESHOLD = 1.5, src/dlgait/supermovers.py)"
- },
- {
-  "section": "Captions",
-  "sentence": "Participants aged ≥80 years without dementia were classified as super movers when in-clinic walking speed was ≥1.5 SD above the age- and sex-expected value (41 of 711 participants). a–j, Trajectories of five mobility facets, three non-gait measures, the DLGI and the Global Sensor Index.",
-  "number": "41",
-  "occurrence": 0,
-  "source": "results/supermovers/cohort.csv: n_super 41"
- },
- {
-  "section": "Captions",
-  "sentence": "Participants aged ≥80 years without dementia were classified as super movers when in-clinic walking speed was ≥1.5 SD above the age- and sex-expected value (41 of 711 participants). a–j, Trajectories of five mobility facets, three non-gait measures, the DLGI and the Global Sensor Index.",
-  "number": "711",
-  "occurrence": 0,
-  "source": "results/supermovers/cohort.csv: n_eligible 711"
- },
- {
-  "section": "Captions",
-  "sentence": "Models were adjusted for age, sex, education, accelerometer device, valid recording days and recording season. *P < 0.05, **P < 0.01, ***P < 0.001; ns, not significant.",
-  "number": "0.05",
-  "occurrence": 0,
-  "source": "fixed text (star threshold 0.05, display/figures/FigS12.py)"
- },
- {
-  "section": "Captions",
-  "sentence": "Models were adjusted for age, sex, education, accelerometer device, valid recording days and recording season. *P < 0.05, **P < 0.01, ***P < 0.001; ns, not significant.",
-  "number": "0.01",
-  "occurrence": 0,
-  "source": "fixed text (star threshold 0.01, display/figures/FigS12.py)"
- },
- {
-  "section": "Captions",
-  "sentence": "Models were adjusted for age, sex, education, accelerometer device, valid recording days and recording season. *P < 0.05, **P < 0.01, ***P < 0.001; ns, not significant.",
-  "number": "0.001",
-  "occurrence": 0,
-  "source": "fixed text (star threshold 0.001, display/figures/FigS12.py)"
  },
  {
   "section": "Captions",
@@ -1828,48 +1996,6 @@
  },
  {
   "section": "Captions",
-  "sentence": "Models included 1,005 participants and 2,474 of the 2,523 recordings, restricted to the visits carrying all eight measures so that every row is estimated on one sample.",
-  "number": "1,005",
-  "occurrence": 0,
-  "source": "results/within_person/slopes.csv n_subj (1,005)"
- },
- {
-  "section": "Captions",
-  "sentence": "Models included 1,005 participants and 2,474 of the 2,523 recordings, restricted to the visits carrying all eight measures so that every row is estimated on one sample.",
-  "number": "2,474",
-  "occurrence": 0,
-  "source": "results/within_person/slopes.csv n_obs (2,474)"
- },
- {
-  "section": "Captions",
-  "sentence": "Models included 1,005 participants and 2,474 of the 2,523 recordings, restricted to the visits carrying all eight measures so that every row is estimated on one sample.",
-  "number": "2,523",
-  "occurrence": 0,
-  "source": "MAP recordings in load_map (2,523)"
- },
- {
-  "section": "Captions",
-  "sentence": "For typical performance it corresponds to the annual decline steepening from about 0.09 to 0.16 SD per year between the 10th and 90th percentile of follow-up.",
-  "number": "0.09",
-  "occurrence": 0,
-  "source": "results/within_person/change_in_rate.csv L1 slope_younger -0.090"
- },
- {
-  "section": "Captions",
-  "sentence": "For typical performance it corresponds to the annual decline steepening from about 0.09 to 0.16 SD per year between the 10th and 90th percentile of follow-up.",
-  "number": "0.16",
-  "occurrence": 0,
-  "source": "results/within_person/change_in_rate.csv L1 slope_older (-0.161)"
- },
- {
-  "section": "Captions",
-  "sentence": "Curvature is informed only by the 379 participants with three or more recordings, since a curve cannot be fitted to two points.",
-  "number": "379",
-  "occurrence": 0,
-  "source": "results/within_person/change_in_rate.csv n_subj_ge3 (379, common sample)"
- },
- {
-  "section": "Captions",
   "sentence": "Attenuation indicates the percentage reduction in the unadjusted slope, and a value above 100% indicates that the adjusted slope changed sign; adjusted slopes are expressed in baseline SD units per year.",
   "number": "100",
   "occurrence": 0,
@@ -1922,7 +2048,7 @@
   "sentence": "Values below 1 indicate lower risk with better function. * denotes BH-FDR q < 0.05 across the 16 tests in this table, which is a separate correction family from Table 2.",
   "number": "16",
   "occurrence": 0,
-  "source": "output/tables/TableS6.csv: 4 measures x 4 outcomes = 16 cells, one BH family (display/tables/Table2.py)"
+  "source": "output/tables/TableS5.csv: 4 measures x 4 outcomes = 16 cells, one BH family (display/tables/Table2.py)"
  },
  {
   "section": "Captions",
@@ -1937,62 +2063,6 @@
   "number": "95",
   "occurrence": 0,
   "source": "fixed text (bootstrap percentile 2.5/97.5 in src/dlgait/outcomes/cox.py -> results/clinic_comparison/clinic_incremental.csv dcm_lo/dcm_hi)"
- },
- {
-  "section": "Captions",
-  "sentence": "Clinical utility of the DLGI relative to clinic gait speed, total daily physical activity, gait quantity and, as a sensitivity comparator, daily step count, at 5 years for mortality and 3 years for mobility disability.",
-  "number": "5",
-  "occurrence": 0,
-  "source": "fixed text (HORIZON mortality 5.0 in src/dlgait/clinic/utility.py; results/clinical_utility/metrics.csv horizon 5.0)"
- },
- {
-  "section": "Captions",
-  "sentence": "Clinical utility of the DLGI relative to clinic gait speed, total daily physical activity, gait quantity and, as a sensitivity comparator, daily step count, at 5 years for mortality and 3 years for mobility disability.",
-  "number": "3",
-  "occurrence": 0,
-  "source": "fixed text (HORIZON mobility_disability_binary 3.0 in src/dlgait/clinic/utility.py; results/clinical_utility/metrics.csv horizon 3.0)"
- },
- {
-  "section": "Captions",
-  "sentence": "Twenty repeats of five-fold cross-validation with the facet scores, DLGI weights and standardization re-estimated within each training fold; 95% CIs from 500 participant bootstrap replicates rerunning the whole pipeline.",
-  "number": "95",
-  "occurrence": 0,
-  "source": "fixed text (quantile 0.025/0.975 in src/dlgait/clinic/utility.py contrasts)"
- },
- {
-  "section": "Captions",
-  "sentence": "Twenty repeats of five-fold cross-validation with the facet scores, DLGI weights and standardization re-estimated within each training fold; 95% CIs from 500 participant bootstrap replicates rerunning the whole pipeline.",
-  "number": "500",
-  "occurrence": 0,
-  "source": "fixed text (BOOT = 500 in src/dlgait/clinic/utility.py; results/clinical_utility/boot.csv 4000 rows = 8 comparisons x 500)"
- },
- {
-  "section": "Captions",
-  "sentence": "Across all models, the observed-to-expected ratio ranged from 1.00 to 1.07 and the calibration slope from 0.88 to 0.97.",
-  "number": "1.00",
-  "occurrence": 0,
-  "source": "results/clinical_utility/metrics.csv: min over M0-M3 *_oe = 0.9967 (mortality clinic M1)"
- },
- {
-  "section": "Captions",
-  "sentence": "Across all models, the observed-to-expected ratio ranged from 1.00 to 1.07 and the calibration slope from 0.88 to 0.97.",
-  "number": "1.07",
-  "occurrence": 0,
-  "source": "results/clinical_utility/metrics.csv: max over M0-M3 *_oe = 1.0669 (mobility pa/gq/steps M0)"
- },
- {
-  "section": "Captions",
-  "sentence": "Across all models, the observed-to-expected ratio ranged from 1.00 to 1.07 and the calibration slope from 0.88 to 0.97.",
-  "number": "0.88",
-  "occurrence": 0,
-  "source": "results/clinical_utility/metrics.csv: min over M0-M3 *_cslope = 0.8773 (mobility clinic M3)"
- },
- {
-  "section": "Captions",
-  "sentence": "Across all models, the observed-to-expected ratio ranged from 1.00 to 1.07 and the calibration slope from 0.88 to 0.97.",
-  "number": "0.97",
-  "occurrence": 0,
-  "source": "results/clinical_utility/metrics.csv: max over M0-M3 *_cslope = 0.9651 (mortality pa M2)"
  },
  {
   "section": "Captions",
@@ -2021,34 +2091,6 @@
   "number": "200",
   "occurrence": 0,
   "source": "fixed text (BOOT = 200 in src/dlgait/clinic/benchmark.py; results/full_feature_benchmark/boot.csv 400 rows = 2 outcomes x 200)"
- },
- {
-  "section": "Captions",
-  "sentence": "Bootstrap 95% confidence intervals are shown for breakpoint estimates.",
-  "number": "95",
-  "occurrence": 0,
-  "source": "fixed text (np.percentile 2.5/97.5 in src/dlgait/nhanes_analyses/onset.py bootstrap_bp / breakpoint_by_sex)"
- },
- {
-  "section": "Captions",
-  "sentence": "The last three columns give the breakpoint age estimated separately in 3,575 men and 3,876 women and the difference between them, with a bootstrap 95% confidence interval and an uncorrected P value.",
-  "number": "3,575",
-  "occurrence": 0,
-  "source": "results/nhanes_decline_onset/breakpoint_sex.csv: n_men 3575"
- },
- {
-  "section": "Captions",
-  "sentence": "The last three columns give the breakpoint age estimated separately in 3,575 men and 3,876 women and the difference between them, with a bootstrap 95% confidence interval and an uncorrected P value.",
-  "number": "3,876",
-  "occurrence": 0,
-  "source": "results/nhanes_decline_onset/breakpoint_sex.csv: n_women 3876"
- },
- {
-  "section": "Captions",
-  "sentence": "The last three columns give the breakpoint age estimated separately in 3,575 men and 3,876 women and the difference between them, with a bootstrap 95% confidence interval and an uncorrected P value.",
-  "number": "95",
-  "occurrence": 0,
-  "source": "fixed text (np.percentile 2.5/97.5 in src/dlgait/nhanes_analyses/onset.py breakpoint_by_sex -> diff_ci_lo/hi)"
  },
  {
   "section": "Captions",
@@ -2122,14 +2164,14 @@
  },
  {
   "section": "Captions",
-  "sentence": "The primary models use all 1,005 participants who can be scored on all eight measures (Supplementary Fig. 1); the within-person slope itself is informed by the 647 of them with two or more recordings, while a participant recorded once contributes to the intercept, the covariate coefficients and the variance components.",
+  "sentence": "The primary models use all 1,005 participants who can be scored on all eight measures (Extended Data Fig. 1); the within-person slope itself is informed by the 647 of them with two or more recordings, while a participant recorded once contributes to the intercept, the covariate coefficients and the variance components.",
   "number": "1,005",
   "occurrence": 0,
   "source": "results/within_person/slopes.csv n_subj (1,005)"
  },
  {
   "section": "Captions",
-  "sentence": "The primary models use all 1,005 participants who can be scored on all eight measures (Supplementary Fig. 1); the within-person slope itself is informed by the 647 of them with two or more recordings, while a participant recorded once contributes to the intercept, the covariate coefficients and the variance components.",
+  "sentence": "The primary models use all 1,005 participants who can be scored on all eight measures (Extended Data Fig. 1); the within-person slope itself is informed by the 647 of them with two or more recordings, while a participant recorded once contributes to the intercept, the covariate coefficients and the variance components.",
   "number": "647",
   "occurrence": 0,
   "source": "results/within_person/slopes_2plus.csv n_subj (647)"
@@ -2174,7 +2216,7 @@
   "sentence": "Hazard ratios are per 1 SD higher score from Cox models adjusted for age, sex, education, wear time, recording season and accelerometer device, as in Table 2, and no hazard ratio moves by more than 0.07.",
   "number": "1",
   "occurrence": 0,
-  "source": "fixed text (scores standardized per SD; display/tables/TableS18.py)"
+  "source": "fixed text (scores standardized per SD; display/tables/TableS15.py)"
  },
  {
   "section": "Captions",

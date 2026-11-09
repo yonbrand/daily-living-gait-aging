@@ -1,9 +1,9 @@
-"""Supplementary Figure 1: participants entering each analysis.
+"""Extended Data Figure 1: participants entering each analysis.
 
 MAP counts come from results/participant_flow/counts.csv (computed from the data). The
 NHANES box is not computed here: its counts belong to the NHANES analyses and are
 passed in as NHANES_LINES.
-Writes output/figures/FigS1.png.
+Writes output/figures/ExtDataFig1.png.
 """
 from __future__ import annotations
 
@@ -85,7 +85,7 @@ def main(paths=None):
             box(ax, x, 0.660, lines, ANALYSIS)
             arrow(ax, 0.5, 0.845, x, 0.715)
         box(ax, 0.5, 0.285, NHANES_LINES, COHORT)
-        out = paths.figures / "FigS1.png"
+        out = paths.figures / "ExtDataFig1.png"
         out.parent.mkdir(parents=True, exist_ok=True)
         fig.savefig(out, dpi=600, bbox_inches="tight", facecolor="white")
         plt.close(fig)

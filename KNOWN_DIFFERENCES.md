@@ -44,14 +44,14 @@ ratios in the second decimal.
 Writing this code found the following errors in an earlier draft; the manuscript was
 corrected to the values this code produces.
 
-- Supp. Table 5: the joint-model rows had been computed without F3.
+- Supp. Table 4: the joint-model rows had been computed without F3.
 - Table 1: the MAP Asian count used the wrong RADC race code (now 7, 0.7%).
-- Supp. Tables 2 and 15: three cells had been rounded twice.
-- Supp. Table 3: the change-in-rate column now uses the sample, covariates and DLGI
+- Supp. Tables 2 and 12: three cells had been rounded twice.
+- Extended Data Table 1: the change-in-rate column now uses the sample, covariates and DLGI
   weights stated in its caption.
-- Supp. Table 19: the mortality rows now use the Table 2 scores and standardization.
-- Supp. Fig. 1: 379 (not 390) participants with three or more recordings.
-- Captions of Fig. 4 and Supp. Figs. 8, 10 and 11: covariates and sample sizes.
+- Supp. Table 16: the mortality rows now use the Table 2 scores and standardization.
+- Extended Data Fig. 1: 379 (not 390) participants with three or more recordings.
+- Captions of Fig. 4 and Supp. Figs. 4 and 6 and Extended Data Fig. 5: covariates and sample sizes.
 - Supp. Table 1: wording.
 
 ## Fixed constants
@@ -59,5 +59,5 @@ corrected to the values this code produces.
 - NHANES DLGI and GSI weights are the frozen constants used for the manuscript
   (`dlgait.cohorts.nhanes`); refitting them on the current NHANES table moves individual
   weights by up to 0.012.
-- Fig. 1 compares MAP with NHANES participants aged 65 and over, Supp. Fig. 2 with all
+- Fig. 1 compares MAP with NHANES participants aged 65 and over, Supp. Fig. 1 with all
   NHANES participants aged 20 and over.

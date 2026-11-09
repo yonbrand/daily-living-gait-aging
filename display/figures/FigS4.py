@@ -1,7 +1,6 @@
-"""Supplementary Figs. S4 (facets and the DLGI) and S5 (non-gait measures and the GSI):
-Spearman correlations with age and sex and the sex difference in the age correlation
-(delta-rho), MAP first recordings and NHANES ages 20-79. Both slots share one sample and
-one colour scale. Reads results/within_person/age_sex_correlations.csv."""
+"""Supplementary Fig. S4: Spearman correlations of each participant's within-person
+rate of change with age at the first recording, sex and education.
+Reads results/within_person/slope_correlates.csv."""
 from __future__ import annotations
 
 import numpy as np
@@ -9,69 +8,43 @@ import pandas as pd
 
 from dlgait import within_person as W
 from dlgait.config import load_paths
-from dlgait.facets import DOMAINS, FACETS
-from dlgait.plotting import DPI, plt, pub_style
+from dlgait.plotting import DPI, plt
 
-COLS = ["Age", "Sex\n(male)", "Age × Sex\n(Δρ)"]
-FIELDS = [("r_age", "p_age"), ("r_sex", "p_sex"), ("r_agexsex", "p_agexsex")]
-LABEL = {**W.TITLE, "L3": "F3  within-bout var.", "L4": "F4  bout-to-bout var.",
-         "L5": "F5  distrib. structure & stability"}
-SLOTS = {"FigS4": [*FACETS, "MI"], "FigS5": [*DOMAINS, "GSI"]}
-
-
-def _matrix(t, cohort):
-    t = t[t["cohort"] == cohort].set_index("key").loc[W.AGE_SEX_KEYS]
-    R = np.column_stack([t[r].to_numpy(float) for r, _ in FIELDS])
-    P = np.column_stack([t[p].to_numpy(float) for _, p in FIELDS])
-    return R, P
-
-
-def _panel(ax, R, P, vmax, title, ylabels, keys):
-    im = ax.imshow(R, cmap="RdBu_r", vmin=-vmax, vmax=vmax, aspect="auto")
-    ax.set_xticks(range(len(COLS)))
-    ax.set_xticklabels(COLS, fontsize=11)
-    ax.set_yticks(range(len(keys)))
-    ax.set_yticklabels([LABEL[k] for k in keys] if ylabels else [""] * len(keys),
-                       fontsize=10.5)
-    if "MI" in keys:
-        i = keys.index("MI")
-        if i > 0:
-            ax.axhline(i - 0.5, color="#444", lw=1.0)
-        if i + 1 < len(keys):
-            ax.axhline(i + 0.5, color="#222", lw=1.4)
-    if "GSI" in keys and keys.index("GSI") > 0:
-        ax.axhline(keys.index("GSI") - 0.5, color="#888", lw=1.0, ls=(0, (4, 3)))
-    for i in range(len(keys)):
-        for j in range(len(COLS)):
-            if not np.isfinite(R[i, j]):
-                continue
-            star = "*" if P[i, j] < 0.05 else ""
-            ax.text(j, i, f"{R[i, j]:+.2f}{star}", ha="center", va="center",
-                    color="white" if abs(R[i, j]) > 0.6 * vmax else "#222", fontsize=10.5)
-    ax.set_title(title, fontsize=11, pad=8)
-    return im
+FIG_COLS = ["age", "sex (male)", "education"]
 
 
 def main(paths=None):
     paths = paths or load_paths()
-    t = pd.read_csv(paths.results / "within_person" / "age_sex_correlations.csv")
-    Ra, Pa = _matrix(t, "MAP")
-    Rb, Pb = _matrix(t, "NHANES")
-    vmax = max(0.1, float(np.ceil(np.nanmax(np.abs(np.concatenate([Ra, Rb]))) * 10) / 10))
-    pub_style()
-    for slot, keys in SLOTS.items():
-        rows = [W.AGE_SEX_KEYS.index(k) for k in keys]
-        fig, axes = plt.subplots(1, 2, figsize=(11.2, 0.72 * len(keys) + 1.1),
-                                 squeeze=False)
-        _panel(axes[0][0], Ra[rows], Pa[rows], vmax, "a  Rush MAP", True, keys)
-        im = _panel(axes[0][1], Rb[rows], Pb[rows], vmax, "b  NHANES", False, keys)
-        cb = fig.colorbar(im, ax=axes[0].tolist(), fraction=0.046, pad=0.04)
-        cb.set_label("Spearman ρ  (last column: Δρ)", fontsize=10)
-        out = paths.figures / f"{slot}.png"
-        out.parent.mkdir(parents=True, exist_ok=True)
-        fig.savefig(out, bbox_inches="tight", dpi=DPI)
-        plt.close(fig)
-        print(f"[fig] {out}")
+    t = pd.read_csv(paths.results / "within_person" / "slope_correlates.csv")
+    R = t.pivot(index="measure", columns="correlate", values="rho").loc[W.MEASURES, FIG_COLS]
+    P = t.pivot(index="measure", columns="correlate", values="p").loc[W.MEASURES, FIG_COLS]
+    R, P = R.to_numpy(float), P.to_numpy(float)
+    plt.rcParams.update({"font.family": "sans-serif",
+                         "font.sans-serif": ["Arial", "Helvetica", "DejaVu Sans"]})
+    vmax = float(np.nanmax(np.abs(R))) or 0.1
+    fig, ax = plt.subplots(figsize=(5.9, 4.6))
+    im = ax.imshow(R, cmap="RdBu_r", vmin=-vmax, vmax=vmax, aspect="auto")
+    ax.set_xticks(range(len(FIG_COLS)))
+    ax.set_xticklabels(FIG_COLS, fontsize=10)
+    ax.set_yticks(range(len(W.MEASURES)))
+    ax.set_yticklabels([W.TITLE[k] for k in W.MEASURES], fontsize=9.5)
+    ax.axhline(4.5, color="#222", lw=1.4)
+    ax.axhline(W.MEASURES.index("MI") - 0.5, color="#888", lw=1.0, ls=(0, (4, 3)))
+    for i in range(len(W.MEASURES)):
+        for j in range(len(FIG_COLS)):
+            star = "*" if P[i, j] < 0.05 else ""
+            ax.text(j, i, f"{R[i, j]:+.2f}{star}", ha="center", va="center",
+                    color="white" if abs(R[i, j]) > 0.6 * vmax else "#222", fontsize=10)
+    ax.set_title("Correlates of the within-person decline rate", fontsize=11, pad=8)
+    cb = fig.colorbar(im, ax=ax, fraction=0.035, pad=0.03)
+    cb.set_label("Spearman rho", fontsize=9.5)
+    cb.ax.tick_params(labelsize=9)
+    fig.tight_layout()
+    out = paths.figures / "FigS4.png"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out, dpi=DPI, bbox_inches="tight")
+    plt.close(fig)
+    print(f"[fig] {out}")
 
 
 if __name__ == "__main__":

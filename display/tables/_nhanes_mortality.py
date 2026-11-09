@@ -1,4 +1,4 @@
-"""Shared writer for Table 3 and Supplementary Table S14 (NHANES mortality hazard
+"""Shared writer for Table 3 and Supplementary Table S11 (NHANES mortality hazard
 ratios, BH-FDR across the tests of each table)."""
 from __future__ import annotations
 

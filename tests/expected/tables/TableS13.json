@@ -1,466 +1,181 @@
 {
  "slot": "TableS13",
- "caption": "Supplementary Table 13. Pairwise comparisons of estimated trajectory breakpoint ages across the eight wrist-derived mobility measures. Pairwise differences in breakpoint age were estimated among the eight measures and two summary indices in the common NHANES complete-case sample (N = 7,451), accounting for the survey design. Positive values indicate a later breakpoint for the first versus the second measure. P values were Holm-corrected across all 45 comparisons.",
+ "caption": "Supplementary Table 13. Facet discrimination when each facet keeps enough components to capture 80% of its variance. The manuscript represents each facet by its first principal component, which captures 80% of gait quantity but only 25% of distributional structure and stability. Here each facet instead keeps the smallest number of components reaching 80% of its baseline variance, pre-specified per facet and held fixed across folds. Loadings are fitted within each training fold and applied to the held-out fold, so no held-out participant contributes to the rotation that scores them. Both columns use the same folds, the same samples and the same covariates, and the change is paired on the same out-of-fold predictions. Cross-validated Harrell’s c charges each additional component its own optimism, so the two columns remain comparable despite differing degrees of freedom.",
  "rows": [
   [
-   "Measure A",
-   "Measure B",
-   "Breakpoint A",
-   "Breakpoint B",
-   "Difference (years)",
-   "95% CI",
-   "P",
-   "P (Holm)"
+   "Outcome and facet",
+   "Components",
+   "Cross-validated c, one component",
+   "Cross-validated c, components to 80% variance",
+   "Change (95% CI), P"
   ],
   [
-   "F1 performance",
-   "Sleep",
-   "51",
-   "43",
-   "+8",
-   "+6 to +13",
-   "0.002",
-   "0.09"
+   "All-cause mortality (n = 922, 299 events)",
+   "",
+   "",
+   "",
+   ""
   ],
   [
-   "F2 gait quantity",
-   "Sleep",
-   "52",
-   "43",
-   "+9",
-   "+6 to +19",
-   "0.002",
-   "0.09"
-  ],
-  [
-   "F5 distributional structure and stability",
-   "Sleep",
-   "51",
-   "43",
-   "+8",
-   "+6 to +13",
-   "0.002",
-   "0.09"
-  ],
-  [
-   "DLGI",
-   "Sleep",
-   "52",
-   "43",
-   "+9",
-   "+7 to +14",
-   "0.002",
-   "0.09"
-  ],
-  [
-   "Sleep",
-   "Global Sensor Index",
-   "43",
-   "51",
-   "-8",
-   "-12 to -3",
-   "0.002",
-   "0.09"
+   "F1 typical performance",
+   "5 of 24",
+   "0.767",
+   "0.771",
+   "+0.004 (-0.006 to +0.013), P = 0.42"
   ],
   [
    "F2 gait quantity",
-   "Physical activity",
-   "52",
-   "45",
-   "+7",
-   "+1 to +16",
-   "0.02",
-   "0.64"
+   "2 of 7",
+   "0.763",
+   "0.763",
+   "0.000 (-0.004 to +0.004), P > 0.99"
   ],
   [
    "F3 within-bout variability",
+   "2 of 5",
+   "0.758",
+   "0.756",
+   "-0.001 (-0.003 to +0.000), P = 0.12"
+  ],
+  [
+   "F4 bout-to-bout variability",
+   "5 of 10",
+   "0.757",
+   "0.764",
+   "+0.007 (0.000 to +0.015), P = 0.07"
+  ],
+  [
    "F5 distributional structure and stability",
-   "68",
-   "51",
-   "+17",
-   "+9 to +21",
-   "0.02",
-   "0.90"
+   "7 of 24",
+   "0.773",
+   "0.771",
+   "-0.002 (-0.007 to +0.003), P = 0.52"
   ],
   [
-   "F1 performance",
-   "F3 within-bout variability",
-   "51",
-   "68",
-   "-17",
-   "-19 to -9",
-   "0.02",
-   "0.90"
+   "Incident parkinsonism (n = 428, 196 events)",
+   "",
+   "",
+   "",
+   ""
   ],
   [
-   "F3 within-bout variability",
-   "DLGI",
-   "68",
-   "52",
-   "+16",
-   "+8 to +18",
-   "0.02",
-   "0.90"
-  ],
-  [
-   "F3 within-bout variability",
-   "Physical activity",
-   "68",
-   "45",
-   "+23",
-   "+13 to +25",
-   "0.02",
-   "0.90"
-  ],
-  [
-   "F3 within-bout variability",
-   "Global Sensor Index",
-   "68",
-   "51",
-   "+17",
-   "+10 to +23",
-   "0.02",
-   "0.90"
+   "F1 typical performance",
+   "5 of 24",
+   "0.776",
+   "0.786",
+   "+0.010 (-0.002 to +0.023), P = 0.11"
   ],
   [
    "F2 gait quantity",
-   "F3 within-bout variability",
-   "52",
-   "68",
-   "-16",
-   "-19 to -4",
-   "0.02",
-   "0.90"
+   "2 of 7",
+   "0.762",
+   "0.759",
+   "-0.003 (-0.008 to +0.001), P = 0.25"
   ],
   [
    "F3 within-bout variability",
-   "Sleep",
-   "68",
-   "43",
-   "+25",
-   "+18 to +30",
-   "0.03",
-   "0.90"
+   "2 of 5",
+   "0.762",
+   "0.761",
+   "-0.002 (-0.006 to +0.004), P = 0.54"
   ],
   [
-   "DLGI",
-   "Physical activity",
-   "52",
-   "45",
-   "+7",
-   "+1 to +9",
-   "0.03",
-   "0.90"
+   "F4 bout-to-bout variability",
+   "5 of 10",
+   "0.770",
+   "0.776",
+   "+0.006 (-0.005 to +0.019), P = 0.31"
   ],
   [
-   "DLGI",
-   "Global Sensor Index",
-   "52",
-   "51",
-   "+1",
-   "0 to +6",
-   "0.03",
-   ">0.99"
+   "F5 distributional structure and stability",
+   "7 of 24",
+   "0.780",
+   "0.793",
+   "+0.014 (-0.002 to +0.030), P = 0.11"
+  ],
+  [
+   "Incident mobility disability (n = 500, 232 events)",
+   "",
+   "",
+   "",
+   ""
+  ],
+  [
+   "F1 typical performance",
+   "5 of 24",
+   "0.735",
+   "0.731",
+   "-0.003 (-0.016 to +0.008), P = 0.61"
+  ],
+  [
+   "F2 gait quantity",
+   "2 of 7",
+   "0.700",
+   "0.701",
+   "+0.000 (-0.009 to +0.010), P = 0.94"
   ],
   [
    "F3 within-bout variability",
-   "Circadian rest-activity rhythm",
-   "68",
-   "27",
-   "+41",
-   "0 to +43",
-   "0.06",
-   ">0.99"
+   "2 of 5",
+   "0.696",
+   "0.708",
+   "+0.013 (+0.000 to +0.024), P = 0.04"
+  ],
+  [
+   "F4 bout-to-bout variability",
+   "5 of 10",
+   "0.711",
+   "0.733",
+   "+0.022 (+0.003 to +0.042), P = 0.03"
+  ],
+  [
+   "F5 distributional structure and stability",
+   "7 of 24",
+   "0.718",
+   "0.736",
+   "+0.019 (-0.001 to +0.037), P = 0.046"
+  ],
+  [
+   "Incident cognitive impairment (n = 627, 157 events)",
+   "",
+   "",
+   "",
+   ""
+  ],
+  [
+   "F1 typical performance",
+   "5 of 24",
+   "0.706",
+   "0.702",
+   "-0.004 (-0.017 to +0.009), P = 0.57"
+  ],
+  [
+   "F2 gait quantity",
+   "2 of 7",
+   "0.691",
+   "0.692",
+   "+0.001 (-0.010 to +0.011), P = 0.87"
   ],
   [
    "F3 within-bout variability",
+   "2 of 5",
+   "0.691",
+   "0.690",
+   "-0.001 (-0.004 to +0.002), P = 0.54"
+  ],
+  [
    "F4 bout-to-bout variability",
-   "68",
-   "52",
-   "+16",
-   "0 to +32",
-   "0.07",
-   ">0.99"
-  ],
-  [
-   "Physical activity",
-   "Sleep",
-   "45",
-   "43",
-   "+2",
-   "0 to +11",
-   "0.08",
-   ">0.99"
-  ],
-  [
-   "F1 performance",
-   "Physical activity",
-   "51",
-   "45",
-   "+6",
-   "0 to +9",
-   "0.11",
-   ">0.99"
-  ],
-  [
-   "F2 gait quantity",
-   "Global Sensor Index",
-   "52",
-   "51",
-   "+1",
-   "0 to +11",
-   "0.12",
-   ">0.99"
+   "5 of 10",
+   "0.692",
+   "0.694",
+   "+0.002 (-0.014 to +0.018), P = 0.78"
   ],
   [
    "F5 distributional structure and stability",
-   "DLGI",
-   "51",
-   "52",
-   "-1",
-   "-3 to 0",
-   "0.13",
-   ">0.99"
-  ],
-  [
-   "F5 distributional structure and stability",
-   "Physical activity",
-   "51",
-   "45",
-   "+6",
-   "0 to +8",
-   "0.17",
-   ">0.99"
-  ],
-  [
-   "Physical activity",
-   "Global Sensor Index",
-   "45",
-   "51",
-   "-6",
-   "-8 to 0",
-   "0.19",
-   ">0.99"
-  ],
-  [
-   "F1 performance",
-   "Circadian rest-activity rhythm",
-   "51",
-   "27",
-   "+24",
-   "-17 to +26",
-   "0.20",
-   ">0.99"
-  ],
-  [
-   "F2 gait quantity",
-   "Circadian rest-activity rhythm",
-   "52",
-   "27",
-   "+25",
-   "-11 to +35",
-   "0.20",
-   ">0.99"
-  ],
-  [
-   "F5 distributional structure and stability",
-   "Circadian rest-activity rhythm",
-   "51",
-   "27",
-   "+24",
-   "-17 to +26",
-   "0.20",
-   ">0.99"
-  ],
-  [
-   "DLGI",
-   "Circadian rest-activity rhythm",
-   "52",
-   "27",
-   "+25",
-   "-16 to +28",
-   "0.20",
-   ">0.99"
-  ],
-  [
-   "Circadian rest-activity rhythm",
-   "Global Sensor Index",
-   "27",
-   "51",
-   "-24",
-   "-26 to +17",
-   "0.20",
-   ">0.99"
-  ],
-  [
-   "Physical activity",
-   "Circadian rest-activity rhythm",
-   "45",
-   "27",
-   "+18",
-   "-20 to +24",
-   "0.21",
-   ">0.99"
-  ],
-  [
-   "F4 bout-to-bout variability",
-   "Sleep",
-   "52",
-   "43",
-   "+9",
-   "-8 to +24",
-   "0.28",
-   ">0.99"
-  ],
-  [
-   "F4 bout-to-bout variability",
-   "Circadian rest-activity rhythm",
-   "52",
-   "27",
-   "+25",
-   "-16 to +41",
-   "0.28",
-   ">0.99"
-  ],
-  [
-   "Sleep",
-   "Circadian rest-activity rhythm",
-   "43",
-   "27",
-   "+16",
-   "-24 to +18",
-   "0.31",
-   ">0.99"
-  ],
-  [
-   "F2 gait quantity",
-   "F5 distributional structure and stability",
-   "52",
-   "51",
-   "+1",
-   "-1 to +10",
-   "0.31",
-   ">0.99"
-  ],
-  [
-   "F1 performance",
-   "DLGI",
-   "51",
-   "52",
-   "-1",
-   "-3 to 0",
-   "0.31",
-   ">0.99"
-  ],
-  [
-   "F4 bout-to-bout variability",
-   "Physical activity",
-   "52",
-   "45",
-   "+7",
-   "-14 to +23",
-   "0.36",
-   ">0.99"
-  ],
-  [
-   "F1 performance",
-   "F2 gait quantity",
-   "51",
-   "52",
-   "-1",
-   "-10 to +1",
-   "0.36",
-   ">0.99"
-  ],
-  [
-   "F4 bout-to-bout variability",
-   "Global Sensor Index",
-   "52",
-   "51",
-   "+1",
-   "-15 to +17",
-   "0.47",
-   ">0.99"
-  ],
-  [
-   "F1 performance",
-   "Global Sensor Index",
-   "51",
-   "51",
-   "0",
-   "-1 to +6",
-   "0.48",
-   ">0.99"
-  ],
-  [
-   "F4 bout-to-bout variability",
-   "F5 distributional structure and stability",
-   "52",
-   "51",
-   "+1",
-   "-15 to +17",
-   "0.52",
-   ">0.99"
-  ],
-  [
-   "F2 gait quantity",
-   "DLGI",
-   "52",
-   "52",
-   "0",
-   "-3 to +9",
-   "0.61",
-   ">0.99"
-  ],
-  [
-   "F1 performance",
-   "F4 bout-to-bout variability",
-   "51",
-   "52",
-   "-1",
-   "-17 to +16",
-   "0.62",
-   ">0.99"
-  ],
-  [
-   "F5 distributional structure and stability",
-   "Global Sensor Index",
-   "51",
-   "51",
-   "0",
-   "-1 to +5",
-   "0.66",
-   ">0.99"
-  ],
-  [
-   "F2 gait quantity",
-   "F4 bout-to-bout variability",
-   "52",
-   "52",
-   "0",
-   "-12 to +21",
-   "0.75",
-   ">0.99"
-  ],
-  [
-   "F1 performance",
-   "F5 distributional structure and stability",
-   "51",
-   "51",
-   "0",
-   "-1 to +1",
-   "0.81",
-   ">0.99"
-  ],
-  [
-   "F4 bout-to-bout variability",
-   "DLGI",
-   "52",
-   "52",
-   "0",
-   "-16 to +15",
-   "0.83",
-   ">0.99"
+   "7 of 24",
+   "0.703",
+   "0.697",
+   "-0.006 (-0.017 to +0.005), P = 0.26"
   ]
  ]
 }

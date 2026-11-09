@@ -1,4 +1,4 @@
-"""NHANES decline onset per block (Fig. 4, Supplementary Fig. 11, Supplementary Table 12).
+"""NHANES decline onset per block (Fig. 4, Supplementary Fig. 6, Extended Data Table 3).
 
 Writes results/nhanes_decline_onset/level_age_trajectory.csv.
 

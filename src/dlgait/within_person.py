@@ -63,6 +63,7 @@ EXEMPLARS = {
 
 NHANES_MIN_AGE = 20
 NHANES_MAX_AGE = 79
+XSEC_NHANES_MIN_AGE = 65   # Extended Data Fig. 5: NHANES scores refit on ages 65+
 FRAC_NHANES = 0.55
 FRAC_MAP = 0.60
 MAP_XSEC_ADJ = ["C(device)", WEAR_COL, *SEASON_COLS, "msex", "educ"]
@@ -529,10 +530,10 @@ def _restandardized_dlgi(scores):
     return scores
 
 
-def xsec_scores(paths, df_map):
+def xsec_scores(paths, df_map, nhanes_min_age=NHANES_MIN_AGE):
     """Cross-sectional score frames: MAP first recordings (scored on that sample alone)
-    and NHANES ages 20-79 refit natively with signs aligned to MAP, restricted to the
-    participants scorable on every block. Returns (map_scores, nhanes_scores, nhanes)."""
+    and NHANES ages nhanes_min_age-79 refit natively with signs aligned to MAP, restricted
+    to the participants scorable on every block. Returns (map_scores, nhanes_scores, nhanes)."""
     warnings.simplefilter("ignore")
     ru = df_map.sort_values(AGE_COL).groupby(ID_COL, sort=False).head(1).reset_index(drop=True)
     ru_f = resolve_facets(ru, verbose=False)
@@ -546,7 +547,7 @@ def xsec_scores(paths, df_map):
     g = {k: k for k in [*FACETS, *ru_present] if k in ru_scores.columns}
     ru_scores["GSI"] = weighted_index(ru_scores, g, GSI_WEIGHTS)
 
-    nh = NH.load_nhanes(paths, min_age=NHANES_MIN_AGE, verbose=False)
+    nh = NH.load_nhanes(paths, min_age=nhanes_min_age, verbose=False)
     nh_f = resolve_facets(nh, verbose=False)
     nh_scores, _, _ = NH.build_scores(nh, nh_f, ref_loadings=ru_load)
     nh_scores = NH.reweight_mi(nh_scores)
@@ -579,6 +580,26 @@ def xsec_curves(map_scores, nh_scores):
                 rows.append(pd.DataFrame({"cohort": cohort, "measure": k,
                                           "age": tr[0], "value": tr[1]}))
     return pd.concat(rows, ignore_index=True)
+
+
+def xsec_slope_rank(map_scores, nh_scores):
+    """Adjusted cross-sectional age slope of each gait facet (SD per decade) in NHANES and
+    MAP, and the Spearman correlation of the two facet orderings. Returns (table, rho)."""
+    rows = []
+    for k in FACETS:
+        row = {"measure": k}
+        for cohort, frame, adj in (("nhanes", nh_scores, NHANES_XSEC_ADJ),
+                                   ("map", map_scores, MAP_XSEC_ADJ)):
+            raw = [t[2:-1] if t.startswith("C(") and t.endswith(")") else t for t in adj]
+            terms = [t for t, c in zip(adj, raw) if c in frame.columns]
+            keep = [c for c in raw if c in frame.columns]
+            sub = frame[[k, AGE_COL, *keep]].replace([np.inf, -np.inf], np.nan).dropna()
+            r = smf.ols(f"Q('{k}') ~ {AGE_COL} + " + " + ".join(terms), sub).fit()
+            row[f"slope_{cohort}"] = r.params[AGE_COL] * 10 / sub[k].std()
+            row[f"n_{cohort}"] = len(sub)
+        rows.append(row)
+    table = pd.DataFrame(rows)
+    return table, float(spearmanr(table["slope_nhanes"], table["slope_map"])[0])
 
 
 # Readable metric names for the NHANES exemplar search (statistic first, metric after).

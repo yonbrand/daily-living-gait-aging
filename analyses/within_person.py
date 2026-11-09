@@ -10,7 +10,9 @@ Writes results/within_person/:
   age_sex_correlations.csv   Spearman age / sex / delta-rho, MAP and NHANES
   correlations_map.csv, correlations_nhanes[_65].csv, correlation_summary.csv
   facet_variance.csv, facet_loadings.csv, domain_variance.csv, level_congruence.csv
-  xsec_curves.csv, nhanes_exemplars.csv, nhanes_exemplar_curves.csv
+  xsec_curves.csv           Extended Data Fig. 5 curves (NHANES 65-79, scored on 65+)
+  xsec_slope_rank.csv       facet age slopes per cohort and their Spearman rho
+  nhanes_exemplars.csv, nhanes_exemplar_curves.csv
 
     python -m analyses.within_person [step ...]
 """
@@ -114,8 +116,12 @@ def run_structure(paths):
 def run_xsec(paths):
     out = _out(paths)
     ru, nh_scores, nh = W.xsec_scores(paths, W.load_map(paths))
-    print(f"[xsec] MAP n={len(ru)}  NHANES n={len(nh_scores)}")
-    W.xsec_curves(ru, nh_scores).to_csv(out / "xsec_curves.csv", index=False)
+    _, nh65, _ = W.xsec_scores(paths, W.load_map(paths), nhanes_min_age=W.XSEC_NHANES_MIN_AGE)
+    print(f"[xsec] MAP n={len(ru)}  NHANES 20-79 n={len(nh_scores)}  NHANES 65-79 n={len(nh65)}")
+    W.xsec_curves(ru, nh65).to_csv(out / "xsec_curves.csv", index=False)
+    rank, rho = W.xsec_slope_rank(ru, nh65)
+    rank.assign(spearman_rho=rho).to_csv(out / "xsec_slope_rank.csv", index=False)
+    print(f"[xsec] facet slope ranking NHANES 65-79 vs MAP: Spearman rho {rho:.2f}")
     sel, curves = W.nhanes_exemplars(nh, nh_scores)
     sel.to_csv(out / "nhanes_exemplars.csv", index=False)
     curves.to_csv(out / "nhanes_exemplar_curves.csv", index=False)

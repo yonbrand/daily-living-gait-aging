@@ -119,10 +119,13 @@ def run_analyses(paths, have, only=None, scope=None):
 
 
 def run_display(paths, have, only=None, scope=None):
+    import matplotlib
     for slot, module, needs in DISPLAY:
         if (only and slot not in only) or (scope and needs != scope):
             continue
-        run_step(slot, module, needs, have, paths)
+        # each display item starts from the same plotting defaults, whatever ran before
+        with matplotlib.rc_context():
+            run_step(slot, module, needs, have, paths)
 
 
 def run_verify(only=None):

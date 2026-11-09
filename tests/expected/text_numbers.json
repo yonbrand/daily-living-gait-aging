@@ -431,21 +431,21 @@
   "sentence": "Within ages 65 to 79, cross-sectional age gradients ranked the five gait facets in a similar order in NHANES and MAP (Spearman ρ = 0.70), with typical performance declining most steeply in both cohorts (Extended Data Fig. 5).",
   "number": "65",
   "occurrence": 0,
-  "source": ""
+  "source": "src/dlgait/within_person.py: XSEC_NHANES_MIN_AGE 65 (NHANES 65-79 in xsec_slope_rank)"
  },
  {
   "section": "Results",
   "sentence": "Within ages 65 to 79, cross-sectional age gradients ranked the five gait facets in a similar order in NHANES and MAP (Spearman ρ = 0.70), with typical performance declining most steeply in both cohorts (Extended Data Fig. 5).",
   "number": "79",
   "occurrence": 0,
-  "source": ""
+  "source": "src/dlgait/within_person.py: NHANES_MAX_AGE 79"
  },
  {
   "section": "Results",
   "sentence": "Within ages 65 to 79, cross-sectional age gradients ranked the five gait facets in a similar order in NHANES and MAP (Spearman ρ = 0.70), with typical performance declining most steeply in both cohorts (Extended Data Fig. 5).",
   "number": "0.70",
   "occurrence": 0,
-  "source": ""
+  "source": "results/within_person/xsec_slope_rank.csv: spearman_rho 0.70 (five facets, NHANES 65-79 vs MAP)"
  },
  {
   "section": "Captions",
@@ -1187,21 +1187,21 @@
   "sentence": "Cross-sectional age gradients were compared between cohorts over the overlapping ages of 65 to 79 years, with NHANES scores fitted on participants aged 65 and over.",
   "number": "65",
   "occurrence": 0,
-  "source": ""
+  "source": "src/dlgait/within_person.py: XSEC_NHANES_MIN_AGE 65 (NHANES scores refit on ages 65+)"
  },
  {
   "section": "Methods",
   "sentence": "Cross-sectional age gradients were compared between cohorts over the overlapping ages of 65 to 79 years, with NHANES scores fitted on participants aged 65 and over.",
   "number": "79",
   "occurrence": 0,
-  "source": ""
+  "source": "src/dlgait/within_person.py: NHANES_MAX_AGE 79"
  },
  {
   "section": "Methods",
   "sentence": "Cross-sectional age gradients were compared between cohorts over the overlapping ages of 65 to 79 years, with NHANES scores fitted on participants aged 65 and over.",
   "number": "65",
   "occurrence": 1,
-  "source": ""
+  "source": "src/dlgait/within_person.py: XSEC_NHANES_MIN_AGE 65 (NHANES scores refit on ages 65+)"
  },
  {
   "section": "Methods",
@@ -1488,42 +1488,42 @@
   "sentence": "(a) NHANES 2011-2014, ages 65 to 79, N = 1,468, ActiGraph, with scores fitted on participants aged 65 and over.",
   "number": "2011",
   "occurrence": 0,
-  "source": ""
+  "source": "fixed text (NHANES 2011-2014 cycles G and H)"
  },
  {
   "section": "Captions",
   "sentence": "(a) NHANES 2011-2014, ages 65 to 79, N = 1,468, ActiGraph, with scores fitted on participants aged 65 and over.",
   "number": "2014",
   "occurrence": 0,
-  "source": ""
+  "source": "fixed text (NHANES 2011-2014 cycles G and H)"
  },
  {
   "section": "Captions",
   "sentence": "(a) NHANES 2011-2014, ages 65 to 79, N = 1,468, ActiGraph, with scores fitted on participants aged 65 and over.",
   "number": "65",
   "occurrence": 0,
-  "source": ""
+  "source": "src/dlgait/within_person.py: XSEC_NHANES_MIN_AGE 65 (NHANES scores refit on ages 65+)"
  },
  {
   "section": "Captions",
   "sentence": "(a) NHANES 2011-2014, ages 65 to 79, N = 1,468, ActiGraph, with scores fitted on participants aged 65 and over.",
   "number": "79",
   "occurrence": 0,
-  "source": ""
+  "source": "src/dlgait/within_person.py: NHANES_MAX_AGE 79"
  },
  {
   "section": "Captions",
   "sentence": "(a) NHANES 2011-2014, ages 65 to 79, N = 1,468, ActiGraph, with scores fitted on participants aged 65 and over.",
   "number": "1,468",
   "occurrence": 0,
-  "source": ""
+  "source": "analyses/within_person.py run_xsec log: NHANES 65-79 n=1468 (results/within_person/xsec_slope_rank.csv n_nhanes)"
  },
  {
   "section": "Captions",
   "sentence": "(a) NHANES 2011-2014, ages 65 to 79, N = 1,468, ActiGraph, with scores fitted on participants aged 65 and over.",
   "number": "65",
   "occurrence": 1,
-  "source": ""
+  "source": "src/dlgait/within_person.py: XSEC_NHANES_MIN_AGE 65 (NHANES scores refit on ages 65+)"
  },
  {
   "section": "Captions",

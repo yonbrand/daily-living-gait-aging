@@ -1,5 +1,5 @@
 """Extended Data Fig. 5: cross-sectional age gradients of every measure in NHANES
-(ages 20-79) and MAP (first recordings). Reads results/within_person/xsec_curves.csv."""
+(ages 65-79, scores fitted on ages 65+) and MAP (first recordings). Reads results/within_person/xsec_curves.csv."""
 from __future__ import annotations
 
 import numpy as np

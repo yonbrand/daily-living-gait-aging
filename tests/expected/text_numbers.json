@@ -428,21 +428,21 @@
  },
  {
   "section": "Results",
-  "sentence": "Within ages 65 to 79, cross-sectional age gradients ranked the five gait facets in a similar order in NHANES and MAP (Spearman ρ = 0.70), with typical performance declining most steeply in both cohorts (Extended Data Fig. 5).",
+  "sentence": "Cross-sectional age gradients in NHANES participants aged 65 to 79 ranked the five gait facets in a similar order to those in MAP (Spearman ρ = 0.70), with typical performance declining most steeply in both cohorts (Extended Data Fig. 5).",
   "number": "65",
   "occurrence": 0,
   "source": "src/dlgait/within_person.py: XSEC_NHANES_MIN_AGE 65 (NHANES 65-79 in xsec_slope_rank)"
  },
  {
   "section": "Results",
-  "sentence": "Within ages 65 to 79, cross-sectional age gradients ranked the five gait facets in a similar order in NHANES and MAP (Spearman ρ = 0.70), with typical performance declining most steeply in both cohorts (Extended Data Fig. 5).",
+  "sentence": "Cross-sectional age gradients in NHANES participants aged 65 to 79 ranked the five gait facets in a similar order to those in MAP (Spearman ρ = 0.70), with typical performance declining most steeply in both cohorts (Extended Data Fig. 5).",
   "number": "79",
   "occurrence": 0,
   "source": "src/dlgait/within_person.py: NHANES_MAX_AGE 79"
  },
  {
   "section": "Results",
-  "sentence": "Within ages 65 to 79, cross-sectional age gradients ranked the five gait facets in a similar order in NHANES and MAP (Spearman ρ = 0.70), with typical performance declining most steeply in both cohorts (Extended Data Fig. 5).",
+  "sentence": "Cross-sectional age gradients in NHANES participants aged 65 to 79 ranked the five gait facets in a similar order to those in MAP (Spearman ρ = 0.70), with typical performance declining most steeply in both cohorts (Extended Data Fig. 5).",
   "number": "0.70",
   "occurrence": 0,
   "source": "results/within_person/xsec_slope_rank.csv: spearman_rho 0.70 (five facets, NHANES 65-79 vs MAP)"
@@ -1184,21 +1184,35 @@
  },
  {
   "section": "Methods",
-  "sentence": "Cross-sectional age gradients were compared between cohorts over the overlapping ages of 65 to 79 years, with NHANES scores fitted on participants aged 65 and over.",
+  "sentence": "Cross-sectional age gradients were compared between NHANES participants aged 65 to 79 years, as NHANES records all ages from 80 upward as 80, and all MAP participants, with NHANES scores fitted on participants aged 65 and over.",
   "number": "65",
   "occurrence": 0,
   "source": "src/dlgait/within_person.py: XSEC_NHANES_MIN_AGE 65 (NHANES scores refit on ages 65+)"
  },
  {
   "section": "Methods",
-  "sentence": "Cross-sectional age gradients were compared between cohorts over the overlapping ages of 65 to 79 years, with NHANES scores fitted on participants aged 65 and over.",
+  "sentence": "Cross-sectional age gradients were compared between NHANES participants aged 65 to 79 years, as NHANES records all ages from 80 upward as 80, and all MAP participants, with NHANES scores fitted on participants aged 65 and over.",
   "number": "79",
   "occurrence": 0,
   "source": "src/dlgait/within_person.py: NHANES_MAX_AGE 79"
  },
  {
   "section": "Methods",
-  "sentence": "Cross-sectional age gradients were compared between cohorts over the overlapping ages of 65 to 79 years, with NHANES scores fitted on participants aged 65 and over.",
+  "sentence": "Cross-sectional age gradients were compared between NHANES participants aged 65 to 79 years, as NHANES records all ages from 80 upward as 80, and all MAP participants, with NHANES scores fitted on participants aged 65 and over.",
+  "number": "80",
+  "occurrence": 0,
+  "source": "fixed text (TOPCODE_AGE = 80, dlgait.nhanes_analyses.survival; NHANES public-use RIDAGEYR top-code)"
+ },
+ {
+  "section": "Methods",
+  "sentence": "Cross-sectional age gradients were compared between NHANES participants aged 65 to 79 years, as NHANES records all ages from 80 upward as 80, and all MAP participants, with NHANES scores fitted on participants aged 65 and over.",
+  "number": "80",
+  "occurrence": 1,
+  "source": "fixed text (TOPCODE_AGE = 80, dlgait.nhanes_analyses.survival; NHANES public-use RIDAGEYR top-code)"
+ },
+ {
+  "section": "Methods",
+  "sentence": "Cross-sectional age gradients were compared between NHANES participants aged 65 to 79 years, as NHANES records all ages from 80 upward as 80, and all MAP participants, with NHANES scores fitted on participants aged 65 and over.",
   "number": "65",
   "occurrence": 1,
   "source": "src/dlgait/within_person.py: XSEC_NHANES_MIN_AGE 65 (NHANES scores refit on ages 65+)"

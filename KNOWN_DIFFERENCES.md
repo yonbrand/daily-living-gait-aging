@@ -50,6 +50,8 @@ corrected to the values this code produces.
 - Extended Data Table 1: the change-in-rate column now uses the sample, covariates and DLGI
   weights stated in its caption.
 - Supp. Table 16: the mortality rows now use the Table 2 scores and standardization.
+- Supp. Fig. 4: the DLGI row had been computed with the Global Sensor Index weights
+  restricted to the five facets; it now uses the DLGI weights (age -0.28, education +0.04).
 - Extended Data Fig. 1: 379 (not 390) participants with three or more recordings.
 - Captions of Fig. 4 and Supp. Figs. 4 and 6 and Extended Data Fig. 5: covariates and sample sizes.
 - Supp. Table 1: wording.

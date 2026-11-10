@@ -1,7 +1,7 @@
 """Dump every table of the manuscript .docx to tests/expected/tables/<slot>.json.
 
 Each table is keyed by the caption paragraph closest above it ("Table 2", "Supplementary
-Table 7", ...). Cells are kept as the exact strings printed, which is what verify.py
+Table 6", ...). Cells are kept as the exact strings printed, which is what verify.py
 compares against.
 
     python tools/extract_docx_tables.py path/to/manuscript.docx
@@ -18,12 +18,13 @@ from docx.table import Table
 from docx.text.paragraph import Paragraph
 
 OUT = Path(__file__).resolve().parents[1] / "tests" / "expected" / "tables"
-CAPTION = re.compile(r"^(Supplementary )?Table (S?\d+)\.")
+CAPTION = re.compile(r"^(Supplementary |Extended Data )?Table (S?\d+)\.")
 
 
 def slot_of(caption: str) -> str:
     m = CAPTION.match(caption)
-    return ("TableS" if m.group(1) else "Table") + m.group(2).lstrip("S")
+    prefix = {"Supplementary ": "TableS", "Extended Data ": "ExtDataTable", None: "Table"}[m.group(1)]
+    return prefix + m.group(2).lstrip("S")
 
 
 def cell_text(cell) -> str:

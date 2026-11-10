@@ -1,4 +1,4 @@
-"""Supplementary Fig. S3: correlations among the facets, the DLGI, the non-gait measures
+"""Extended Data Fig. 2: correlations among the facets, the DLGI, the non-gait measures
 and the GSI in MAP and NHANES (ages 20-79), lower triangle.
 Reads results/within_person/correlations_{map,nhanes}.csv."""
 from __future__ import annotations
@@ -76,7 +76,7 @@ def main(paths=None):
     cb.outline.set_linewidth(0.5)
     cb.outline.set_edgecolor("#666")
     fig.tight_layout()
-    out = paths.figures / "FigS3.png"
+    out = paths.figures / "ExtDataFig2.png"
     out.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out, bbox_inches="tight", dpi=DPI)
     plt.close(fig)

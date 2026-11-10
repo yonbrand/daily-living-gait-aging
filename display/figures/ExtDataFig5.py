@@ -1,5 +1,5 @@
-"""Supplementary Fig. S10: cross-sectional age gradients of every measure in NHANES
-(ages 20-79) and MAP (first recordings). Reads results/within_person/xsec_curves.csv."""
+"""Extended Data Fig. 5: cross-sectional age gradients of every measure in NHANES
+(ages 65-79, scores fitted on ages 65+) and MAP (first recordings). Reads results/within_person/xsec_curves.csv."""
 from __future__ import annotations
 
 import numpy as np
@@ -58,7 +58,7 @@ def main(paths=None):
                fontsize=10.5, bbox_to_anchor=(0.5, -0.04), columnspacing=2.4,
                handlelength=2.2)
     fig.tight_layout(rect=(0, 0.11, 1, 1))
-    out = paths.figures / "FigS10.png"
+    out = paths.figures / "ExtDataFig5.png"
     out.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out, dpi=DPI, bbox_inches="tight")
     plt.close(fig)

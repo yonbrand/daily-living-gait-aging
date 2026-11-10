@@ -153,7 +153,7 @@ def _zmat(sub):
     return sub[zc].to_numpy(float) if zc else None
 
 
-# --- Fig. 4, Supplementary Fig. 11 and Supplementary Table 12 -------------------------
+# --- Fig. 4, Supplementary Fig. 6 and Extended Data Table 3 -------------------------
 def decline_onsets(scores, paths=None, n_boot=1000, seed=0, max_age=MAX_AGE,
                    keys=ANALYSIS_KEYS, min_age=None):
     """Broken-stick fit and cluster-bootstrap CI per block on one common complete-case
@@ -199,7 +199,7 @@ def decline_onsets(scores, paths=None, n_boot=1000, seed=0, max_age=MAX_AGE,
     return pd.DataFrame(rows), fits
 
 
-# --- Supplementary Table 13: pairwise onset differences -------------------------------
+# --- Supplementary Table 10: pairwise onset differences -------------------------------
 def common_frame(scores, keys=FAMILY_KEYS, max_age=MAX_AGE):
     cols = [k for k in keys if k in scores.columns] + [AGE_COL] + COVARS
     sub = scores[[ID_COL] + cols].replace([np.inf, -np.inf], np.nan).dropna(subset=cols)
@@ -283,7 +283,7 @@ def breakpoint_differences(scores, paths=None, n_boot=2000, seed=0, max_age=MAX_
     return res.sort_values(["primary", "p"], ascending=[False, True]).reset_index(drop=True)
 
 
-# --- Supplementary Table 12, last three columns: onset by sex --------------------------
+# --- Extended Data Table 3, last three columns: onset by sex --------------------------
 def _fit_frame(frame, key, grid, w=None):
     cols = [key, AGE_COL] + [c for c in COVARS if c in frame.columns]
     d = frame[cols].replace([np.inf, -np.inf], np.nan)

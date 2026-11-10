@@ -1,4 +1,4 @@
-"""Hazard ratios by follow-up period (Supplementary Table 19).
+"""Hazard ratios by follow-up period (Supplementary Table 16).
 
 Each Table 2 gait model (the five facets and the DLGI) is refit on the Table 2 sample
 and scores: for mortality the first-recording scores of analyses.map_mortality, for the

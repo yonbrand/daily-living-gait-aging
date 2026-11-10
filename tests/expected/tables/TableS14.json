@@ -1,26 +1,72 @@
 {
  "slot": "TableS14",
- "caption": "Supplementary Table 14. Baseline non-gait measures, the Global Sensor Index and all-cause mortality in NHANES. Hazard ratios are per 1-SD higher score, with 95% confidence intervals, adjusted as in Table 3. Values below 1 indicate lower mortality risk with better function. * denotes BH-FDR q < 0.05 across the four tests in this table. The Global Sensor Index, which summarizes all eight measures, was the single strongest predictor of death in both cohorts, ahead of the DLGI; it is reported here rather than in the main text because it is not a measure of gait.",
+ "caption": "Supplementary Table 14. Within-person slopes estimated with and without the participants recorded once. The primary models use all 1,005 participants who can be scored on all eight measures (Extended Data Fig. 1); the within-person slope itself is informed by the 647 of them with two or more recordings, while a participant recorded once contributes to the intercept, the covariate coefficients and the variance components. This table refits every model on those 647 participants alone. The estimator, the covariates and the facet and non-gait scores are unchanged; the baseline standard deviation that defines the unit is recomputed within the restricted sample. Slopes are in baseline SD per year. No slope moves by more than 0.009 SD per year, the ordering of the measures is unchanged, and the five gait facets and both summary indices are slightly steeper on the restricted sample, so including the participants recorded once does not overstate the rate of decline.",
  "rows": [
   [
    "Measure",
-   "NHANES (n = 4,157, 722 deaths)"
+   "Slope, all 1,005 participants (95% CI)",
+   "Slope, 647 with two or more recordings (95% CI)",
+   "Difference"
+  ],
+  [
+   "F1 performance",
+   "-0.137 (-0.155 to -0.120)",
+   "-0.137 (-0.156 to -0.118)",
+   "+0.000"
+  ],
+  [
+   "F2 gait quantity",
+   "-0.127 (-0.145 to -0.109)",
+   "-0.130 (-0.149 to -0.111)",
+   "-0.003"
+  ],
+  [
+   "F3 within-bout variability",
+   "-0.117 (-0.142 to -0.093)",
+   "-0.119 (-0.146 to -0.092)",
+   "-0.002"
+  ],
+  [
+   "F4 bout-to-bout variability",
+   "-0.116 (-0.138 to -0.094)",
+   "-0.115 (-0.139 to -0.090)",
+   "+0.001"
+  ],
+  [
+   "F5 distributional structure and stability",
+   "-0.138 (-0.157 to -0.118)",
+   "-0.140 (-0.161 to -0.118)",
+   "-0.002"
   ],
   [
    "Physical activity",
-   "0.44 (0.37–0.53)*"
+   "-0.097 (-0.116 to -0.079)",
+   "-0.091 (-0.110 to -0.072)",
+   "+0.006"
   ],
   [
    "Sleep",
-   "0.66 (0.60–0.73)*"
+   "-0.113 (-0.137 to -0.088)",
+   "-0.110 (-0.137 to -0.083)",
+   "+0.003"
   ],
   [
    "Circadian rest-activity rhythm",
-   "0.62 (0.56–0.68)*"
+   "-0.111 (-0.134 to -0.088)",
+   "-0.102 (-0.128 to -0.076)",
+   "+0.009"
+  ],
+  [
+   "DLGI",
+   "-0.156 (-0.174 to -0.137)",
+   "-0.161 (-0.182 to -0.140)",
+   "-0.005"
   ],
   [
    "Global Sensor Index",
-   "0.41 (0.36–0.46)*"
+   "-0.168 (-0.187 to -0.150)",
+   "-0.175 (-0.195 to -0.154)",
+   "-0.006"
   ]
  ]
 }

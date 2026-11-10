@@ -1,11 +1,11 @@
-"""Supplementary Figure 12: trajectories of super movers and their age peers.
+"""Extended Data Figure 6: trajectories of super movers and their age peers.
 
 One panel per wrist score: participants with two or more visits from the qualifying
 visit onward (super movers in colour, peers grey), each group's model-implied mean
 trajectory, and the difference at the qualifying visit ('intercept') and in annual
 change ('slope') with significance markers.
-Reads results/supermovers; writes output/figures/FigS12.png and
-output/figure_data/FigS12.csv (the per-panel estimates and the mean lines).
+Reads results/supermovers; writes output/figures/ExtDataFig6.png and
+output/figure_data/ExtDataFig6.csv (the per-panel estimates and the mean lines).
 """
 from __future__ import annotations
 
@@ -87,13 +87,13 @@ def main(paths=None):
             axes[i].set_ylabel("Score (SD)")
         fig.tight_layout(pad=0.55, rect=(0, 0.055, 1, 1))
         fig.supxlabel("Years since qualifying visit", fontsize=7, y=0.012)
-        out = paths.figures / "FigS12.png"
+        out = paths.figures / "ExtDataFig6.png"
         out.parent.mkdir(parents=True, exist_ok=True)
         fig.savefig(out, dpi=600, bbox_inches="tight")
         plt.close(fig)
     (paths.output / "figure_data").mkdir(parents=True, exist_ok=True)
     sl.reset_index().merge(lines, on="key").to_csv(
-        paths.output / "figure_data" / "FigS12.csv", index=False)
+        paths.output / "figure_data" / "ExtDataFig6.csv", index=False)
     print(f"[figure] {out}")
 
 

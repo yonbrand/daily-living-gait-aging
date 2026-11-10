@@ -1,4 +1,4 @@
-"""Fig. 1 (the five facets) and Supplementary Fig. S2 (the three non-gait measures):
+"""Fig. 1 (the five facets) and Supplementary Fig. S1 (the three non-gait measures):
 feature families, PCA, and the PC1 variance share in MAP (solid) and NHANES (hatched).
 
 Reads results/within_person/facet_variance.csv (level, n_features, pc1_var),
@@ -33,7 +33,7 @@ DESC = {
 }
 CODE = {"L1": "F1", "L2": "F2", "L3": "F3", "L4": "F4", "L5": "F5"}
 TITLE = {"Fig1": "Five facets of daily-living gait",
-         "FigS2": "Non-gait wrist measures from the same recordings"}
+         "FigS1": "Non-gait wrist measures from the same recordings"}
 
 
 def _text_on(color):
@@ -152,7 +152,7 @@ def main(paths=None):
     var = {**fv["pc1_var"].to_dict(), **dv["pc1_var_rush"].to_dict()}
     var_nh = {**cv.to_dict(), **dv["pc1_var_nhanes"].dropna().to_dict()}
     draw("Fig1", list(FACETS), [], nfeat, var, var_nh, paths.figures / "Fig1.png")
-    draw("FigS2", [], list(DOMAINS), nfeat, var, var_nh, paths.figures / "FigS2.png")
+    draw("FigS1", [], list(DOMAINS), nfeat, var, var_nh, paths.figures / "FigS1.png")
 
 
 if __name__ == "__main__":

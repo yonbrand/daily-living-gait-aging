@@ -1,5 +1,5 @@
 """All-cause mortality in NHANES participants aged 50 and over (Table 3, Supplementary
-Table 14).
+Table 11).
 
 Per block: Cox hazard ratio per 1 SD, adjusted for age, sex, education, wear days,
 accelerometry season (May-October) and an age-80 top-code indicator, fit with the

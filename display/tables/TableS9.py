@@ -1,44 +1,49 @@
-"""Supplementary Table 9: clinical utility of the DLGI relative to clinic gait speed,
-physical activity, gait quantity and daily step count (results/clinical_utility).
-Also prints the O/E and calibration-slope ranges quoted in the caption."""
+"""Supplementary Table 9: incremental prognostic value of successive mobility
+measures. Reads results/incremental_ladder/volume_anchor_incremental.csv. The
+likelihood-ratio chi-square is recovered from the stored p and df."""
 from __future__ import annotations
 
-import sys
-from pathlib import Path
+import numpy as np
+import pandas as pd
+from scipy.stats import chi2
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
+from dlgait.config import load_paths
+from display.tables._outcomes import OUTCOMES, dec, pval, write
 
-import pandas as pd  # noqa: E402
+RUNGS = [("PA_alone", "+ physical activity"), ("L2_beyond_PA", "+ gait quantity"),
+         ("PUBSET_beyond_PA_L2", "+ Facets 1, 3, 4 and 5"),
+         ("L5_beyond_all", "Distributional structure and stability entered last (1 df)")]
 
-from dlgait.clinic.fmt import est_ci, write_table  # noqa: E402
-from dlgait.config import load_paths  # noqa: E402
 
-OUTCOMES = [("mortality", "All-cause mortality"),
-            ("mobility_disability_binary", "Incident mobility disability")]
-NAMES = {"clinic": "clinic gait speed", "pa": "physical activity",
-         "gq": "gait quantity", "steps": "daily step count"}
+def P(p):
+    s = pval(p)
+    return f"P < {s[1:]}" if s.startswith("<") else f"P = {s}"
 
 
 def main(paths=None):
     paths = paths or load_paths()
-    res = paths.results / "clinical_utility"
-    c = pd.read_csv(res / "contrasts.csv")
-    rows = [["Outcome", "Comparison", "Δc (95% CI)", "ΔIPA (95% CI)",
-             "Δ net benefit at 30% (95% CI)"]]
-    for key, lab in OUTCOMES:
-        for comp, name in NAMES.items():
-            for con, what in [("dlgi_beyond_cmp", f"DLGI added to {name}"),
-                              ("cmp_beyond_dlgi", f"{name.capitalize()} added to DLGI")]:
-                s = c[(c.outcome == key) & (c.comparator == comp) & (c.contrast == con)]
-                cell = {m: est_ci(*s[s.metric == m].iloc[0][["delta", "lo", "hi"]], 3)
-                        for m in ["c", "ipa", "nb30"]}
-                rows.append([lab, what, cell["c"], cell["ipa"], cell["nb30"]])
-    write_table(rows, paths.tables / "TableS9.csv")
-    m = pd.read_csv(res / "metrics.csv")
-    oe = m[[f"M{i}_oe" for i in range(4)]].to_numpy()
-    sl = m[[f"M{i}_cslope" for i in range(4)]].to_numpy()
-    print(f"[caption] O/E {oe.min():.2f} to {oe.max():.2f}; "
-          f"calibration slope {sl.min():.2f} to {sl.max():.2f}")
+    d = pd.read_csv(paths.results / "incremental_ladder" / "volume_anchor_incremental.csv")
+    out = [["Outcome and model step", "Hazard ratio per SD (95% CI)",
+            "Likelihood-ratio chi-square (df), P",
+            "Cross-validated c, change (95% CI), P, q"]]
+    for oc, lab in OUTCOMES:
+        sub = d[d["outcome"] == oc].set_index("contrast")
+        first = sub.loc[RUNGS[0][0]]
+        out.append([f"{lab} (n = {int(first['n'])}, {int(first['events'])} events)",
+                    "", "", ""])
+        for key, label in RUNGS:
+            r = sub.loc[key]
+            hr = ("" if not np.isfinite(r["HR"])
+                  else f"{r['HR']:.2f} ({r['ci_lo']:.2f} to {r['ci_hi']:.2f})")
+            x2 = chi2.isf(max(float(r["lr_p"]), np.finfo(float).tiny), int(r["lr_df"]))
+            lr = f"{x2:.1f} ({int(r['lr_df'])}), {P(r['lr_p'])}"
+            c = (f"{r['cv_adj_cov_c_index']:.3f} to {r['cv_adj_c_index']:.3f}; "
+                 f"{dec(r['delta_c_meas'])} ({dec(r['dcm_lo'])} to {dec(r['dcm_hi'])}); "
+                 f"{P(r['dcm_p'])}")
+            if np.isfinite(r.get("q_dcm_fig", np.nan)):
+                c += f", q = {pval(r['q_dcm_fig'])}"
+            out.append([label, hr, lr, c])
+    write(out, paths.tables / "TableS9.csv")
 
 
 if __name__ == "__main__":

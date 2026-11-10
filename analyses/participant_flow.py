@@ -1,4 +1,4 @@
-"""Counts for the participant flow diagram (Supplementary Figure 1), computed from the
+"""Counts for the participant flow diagram (Extended Data Figure 1), computed from the
 MAP table with each analysis's inclusion rule:
 
   cohort          participants with a recording and complete id, age, sex, education

@@ -1,5 +1,5 @@
 """Facet discrimination with enough components for 80% of variance (Supplementary
-Table 16).
+Table 13).
 
 Per outcome and facet, on the outcome's common sample and the published 5-fold split:
   a  the published PC1 score (fit on all baseline participants)

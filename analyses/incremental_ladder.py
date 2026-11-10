@@ -1,4 +1,4 @@
-"""Incremental prognostic value of successive mobility measures (Supplementary Table 11).
+"""Incremental prognostic value of successive mobility measures (Supplementary Table 9).
 
 Four nested Cox models per outcome on the outcome's common sample: demographics; plus
 physical activity; plus gait quantity (F2); plus F1, F3, F4 and F5. A further contrast

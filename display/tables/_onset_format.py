@@ -1,4 +1,4 @@
-"""Labels and number formats shared by Supplementary Tables S12 and S13."""
+"""Labels and number formats shared by Extended Data Table 3 and Supplementary Table S10."""
 from __future__ import annotations
 
 ROWS = [("L1", "F1 performance"), ("L2", "F2 gait quantity"),

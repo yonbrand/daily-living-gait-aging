@@ -1,33 +1,31 @@
-"""Supplementary Table S3: within-person slopes of the ten measures on the common sample,
-with the quadratic change-in-rate term. Reads results/within_person/slopes.csv and
-change_in_rate.csv."""
+"""Supplementary Table S3: facet slopes mutually adjusted for the other four facets, and
+each facet's DLGI weight. Reads results/within_person/mutual_adjustment.csv."""
 from __future__ import annotations
 
 import pandas as pd
 
 from dlgait import within_person as W
 from dlgait.config import load_paths
+from dlgait.facets import DLGI_WEIGHTS, FACETS
 from display.tables._format import num, pval, write
 
-HEADER = ["Facet or measure", "Within-person slope (baseline SD per year)", "95% CI",
-          "P", "N participants", "N recordings in model", "N with 2+ recordings",
-          "Change in rate (SD per year squared)", "P for change in rate"]
+HEADER = ["Facet", "Attenuation under mutual adjustment (%)",
+          "Adjusted slope (SD per year)", "95% CI", "P",
+          "Weight in the DLGI (PC1 loading)"]
 
 
 def main(paths=None):
     paths = paths or load_paths()
-    res = paths.results / "within_person"
-    s = pd.read_csv(res / "slopes.csv").set_index("measure")
-    c = pd.read_csv(res / "change_in_rate.csv").set_index("measure")
+    t = pd.read_csv(paths.results / "within_person" / "mutual_adjustment.csv")
+    t = t.set_index("level")
     rows = [HEADER]
-    for k in W.MEASURES:
-        r, q = s.loc[k], c.loc[k]
-        rows.append([
-            W.TABLE_LABEL[k], num(r["within_slope"], pre=4),
-            f"{num(r['ci_lo'], pre=4)} to {num(r['ci_hi'], pre=4)}", pval(r["p"]),
-            f"{int(r['n_subj']):,}", f"{int(r['n_obs']):,}", f"{int(r['n_long']):,}",
-            f"{num(q['curvature'], pre=4)} ({num(q['curv_lo'], pre=4)} to "
-            f"{num(q['curv_hi'], pre=4)})", pval(q["curv_p"])])
+    for k in FACETS:
+        r = t.loc[k]
+        rows.append([W.TABLE_LABEL[k], num(r["attenuation_pct"], 1),
+                     num(r["adj_all_slope"], plus=True, pre=4),
+                     f"{num(r['adj_all_ci_lo'], plus=True, pre=4)} to "
+                     f"{num(r['adj_all_ci_hi'], plus=True, pre=4)}",
+                     pval(r["adj_all_p"]), num(DLGI_WEIGHTS[k], 2)])
     write(rows, paths.tables / "TableS3.csv")
 
 

@@ -1,4 +1,4 @@
-"""Table 2 (gait facets and DLGI) and Supplementary Table 6 (non-gait measures and
+"""Table 2 (gait facets and DLGI) and Supplementary Table 5 (non-gait measures and
 GSI): hazard ratios per SD for mortality and the three incident outcomes in MAP.
 Each table is one BH-FDR family over all of its cells (24 and 16 tests). Reads
 results/map_mortality and results/map_incident (confirmed onset)."""
@@ -38,7 +38,7 @@ def main(paths=None):
     paths = paths or load_paths()
     d = load_hr(paths)
     write(table(d, GAIT), paths.tables / "Table2.csv")
-    write(table(d, NONGAIT), paths.tables / "TableS6.csv")
+    write(table(d, NONGAIT), paths.tables / "TableS5.csv")
 
 
 if __name__ == "__main__":

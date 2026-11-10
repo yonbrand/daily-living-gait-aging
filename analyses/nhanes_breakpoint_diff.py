@@ -1,4 +1,4 @@
-"""Pairwise differences between NHANES onset ages (Supplementary Table 13): paired
+"""Pairwise differences between NHANES onset ages (Supplementary Table 10): paired
 cluster bootstrap, 2,000 resamples, Holm over the 45 pairs.
 
     python -m analyses.nhanes_breakpoint_diff

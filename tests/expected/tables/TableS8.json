@@ -1,78 +1,96 @@
 {
  "slot": "TableS8",
- "caption": "Supplementary Table 8. Reciprocal incremental Cox models for the DLGI and clinic gait speed. Cox models adjusted for age, sex, education, recording season, wear time and accelerometer device; HR per SD of better function; LR P from the nested likelihood-ratio test; cross-validated Harrell's c before and after adding the measure, with bootstrap 95% CI for the change.",
+ "caption": "Supplementary Table 8. Prognostic information retained by the DLGI. Each model includes age, sex, education and clinic gait speed, and summarizes daily-living gait as the DLGI, the five facet scores, or all daily-living gait features extracted from the recordings, the last in an elastic-net Cox model (covariates unpenalized) or a gradient-boosted survival model (XGBoost, Cox objective, Breslow baseline hazard). All preprocessing and tuning were done within training folds, tuning by inner three-fold cross-validation. Harrell's c, IPA and calibration slope are out-of-fold values for mortality at 5 years and mobility disability at 3 years, averaged over five repeats of five-fold cross-validation; differences are from the DLGI model, with 95% CIs from 200 participant bootstrap replicates rerunning the whole nested pipeline. P values for the two full-feature models are Holm-corrected across the four primary comparisons, those for the five facet scores unadjusted. IPA, index of prediction accuracy.",
  "rows": [
   [
    "Outcome (n/events)",
-   "Comparison",
-   "HR per SD (95% CI)",
-   "LR P",
+   "Model",
    "Cross-validated c",
-   "Δc (95% CI)"
+   "Δc (95% CI)",
+   "P",
+   "IPA",
+   "ΔIPA (95% CI)",
+   "Calibration slope"
   ],
   [
    "All-cause mortality (861/253)",
-   "DLGI added to clinic gait speed",
-   "0.57 (0.48 to 0.67)",
-   "<0.001",
-   "0.743 to 0.763",
-   "0.020 (0.004 to 0.036)"
+   "DLGI",
+   "0.766",
+   "reference",
+   "",
+   "0.242",
+   "reference",
+   "0.96"
   ],
   [
    "All-cause mortality (861/253)",
-   "Clinic gait speed added to DLGI",
-   "1.00 (0.85 to 1.18)",
+   "Five facet scores",
+   "0.764",
+   "-0.002 (-0.017 to 0.005)",
+   "0.26",
+   "0.230",
+   "-0.012 (-0.047 to 0.008)",
+   "0.93"
+  ],
+  [
+   "All-cause mortality (861/253)",
+   "Elastic-net Cox, all gait features",
+   "0.767",
+   "0.002 (-0.030 to 0.010)",
    ">0.99",
-   "0.765 to 0.763",
-   "-0.001 (-0.003 to 0.000)"
+   "0.233",
+   "-0.009 (-0.091 to 0.021)",
+   "0.93"
+  ],
+  [
+   "All-cause mortality (861/253)",
+   "XGBoost, all gait features",
+   "0.750",
+   "-0.016 (-0.048 to 0.002)",
+   "0.32",
+   "0.195",
+   "-0.047 (-0.142 to 0.011)",
+   "0.80"
   ],
   [
    "Incident mobility disability (490/227)",
-   "DLGI added to clinic gait speed",
-   "0.69 (0.59 to 0.80)",
-   "<0.001",
-   "0.718 to 0.744",
-   "0.026 (0.010 to 0.042)"
+   "DLGI",
+   "0.747",
+   "reference",
+   "",
+   "0.247",
+   "reference",
+   "0.88"
   ],
   [
    "Incident mobility disability (490/227)",
-   "Clinic gait speed added to DLGI",
-   "0.83 (0.71 to 0.96)",
-   "0.01",
-   "0.738 to 0.744",
-   "0.006 (-0.002 to 0.015)"
+   "Five facet scores",
+   "0.748",
+   "0.001 (-0.017 to 0.016)",
+   "0.90",
+   "0.238",
+   "-0.010 (-0.047 to 0.027)",
+   "0.82"
   ],
   [
-   "Incident parkinsonism (407/191)",
-   "DLGI added to clinic gait speed",
-   "0.96 (0.81 to 1.13)",
-   "0.61",
-   "0.774 to 0.775",
-   "0.001 (-0.004 to 0.007)"
+   "Incident mobility disability (490/227)",
+   "Elastic-net Cox, all gait features",
+   "0.754",
+   "0.007 (-0.025 to 0.022)",
+   ">0.99",
+   "0.248",
+   "0.000 (-0.056 to 0.041)",
+   "0.97"
   ],
   [
-   "Incident parkinsonism (407/191)",
-   "Clinic gait speed added to DLGI",
-   "0.77 (0.64 to 0.94)",
-   "0.009",
-   "0.774 to 0.775",
-   "0.001 (-0.009 to 0.011)"
-  ],
-  [
-   "Incident cognitive impairment (603/149)",
-   "DLGI added to clinic gait speed",
-   "0.93 (0.75 to 1.15)",
-   "0.49",
-   "0.708 to 0.703",
-   "-0.005 (-0.009 to 0.000)"
-  ],
-  [
-   "Incident cognitive impairment (603/149)",
-   "Clinic gait speed added to DLGI",
-   "0.76 (0.61 to 0.96)",
-   "0.02",
-   "0.700 to 0.703",
-   "0.003 (-0.010 to 0.017)"
+   "Incident mobility disability (490/227)",
+   "XGBoost, all gait features",
+   "0.737",
+   "-0.010 (-0.053 to 0.023)",
+   ">0.99",
+   "0.225",
+   "-0.023 (-0.153 to 0.067)",
+   "0.60"
   ]
  ]
 }

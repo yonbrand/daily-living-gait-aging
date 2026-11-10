@@ -31,7 +31,8 @@ TITLE = {"L1": "F1\npace and quality", "L2": "F2\ngait quantity",
          "MI": "DLGI\n ", "GSI": "Global Sensor Index\n "}
 FONTS = {"font.size": 7, "axes.titlesize": 6.5, "axes.labelsize": 7,
          "xtick.labelsize": 6.5, "ytick.labelsize": 6.5, "axes.linewidth": 0.6,
-         "xtick.major.width": 0.6, "ytick.major.width": 0.6}
+         "xtick.major.width": 0.6, "ytick.major.width": 0.6,
+         "figure.dpi": 150}   # the manuscript image was drawn at this figure dpi
 FIGSIZE = (7.09, 4.1)
 NCOL = 5
 

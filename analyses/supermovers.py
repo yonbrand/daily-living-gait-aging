@@ -32,7 +32,9 @@ def main(paths=None):
     idx = S.assign_phenotype(S.eligible_index(df))
     n_super = int(idx["super"].sum())
     print(f"[cohort] {len(idx)} eligible, {n_super} super movers")
-    slopes, lines, post = S.compare_slopes(df, idx, score_cols)
+    slopes, lines, _ = S.compare_slopes(df, idx, score_cols)
+    # the figure draws every post-index visit, not only those complete on all ten scores
+    post = S.post_index_visits(df, idx).merge(idx[[ID_COL, "super"]], on=ID_COL, how="inner")
     slopes.to_csv(out / "slopes.csv", index=False)
     S.compare_clinical_slopes(df, idx).to_csv(out / "clinical_slopes.csv", index=False)
     pd.DataFrame([{"n_eligible": len(idx), "n_super": n_super,

@@ -24,16 +24,19 @@ import matplotlib.pyplot as plt  # noqa: E402
 
 COLOR = {**{k: COLORS[k] for k in ["L1", "L2", "L3", "L4", "L5", "PA", "SLEEP", "CIRC"]},
          "MI": "#882255", "GSI": "#117744"}   # not grey: grey marks the age peers
-TITLE = {"L1": "F1\npace and quality", "L2": "F2\ngait quantity",
+TITLE = {"L1": "F2\ngait bout characteristics", "L2": "F1\ngait quantity",
          "L3": "F3\nwithin-bout variability", "L4": "F4\nbout-to-bout variability",
-         "L5": "F5\ndistribution and stability", "PA": "Physical activity\n ",
-         "SLEEP": "Sleep\n ", "CIRC": "Circadian\nrest-activity rhythm",
-         "MI": "DLGI\n ", "GSI": "Global Sensor Index\n "}
-FONTS = {"font.size": 7, "axes.titlesize": 6.5, "axes.labelsize": 7,
+         "L5": "F5 distribution shape\nand day-to-day variability",
+         "PA": "Physical activity\n ", "SLEEP": "Sleep\n ",
+         "CIRC": "Circadian\nrest-activity rhythm", "MI": "DLGI\n ",
+         "GSI": "Global Sensor Index\n "}
+FONTS = {"font.family": "sans-serif",
+         "font.sans-serif": ["Arial", "Helvetica", "DejaVu Sans"], "font.size": 7, "axes.titlesize": 6.5, "axes.labelsize": 7,
          "xtick.labelsize": 6.5, "ytick.labelsize": 6.5, "axes.linewidth": 0.6,
          "xtick.major.width": 0.6, "ytick.major.width": 0.6,
          "figure.dpi": 150}   # the manuscript image was drawn at this figure dpi
-FIGSIZE = (7.09, 4.1)
+# 175 x 107 mm once bbox_inches="tight" adds the outer labels (rush 419b965)
+FIGSIZE = (6.75, 4.1)
 NCOL = 5
 
 
@@ -70,7 +73,7 @@ def main(paths=None):
                         solid_capstyle="round")
             ax.set_title(TITLE[key], loc="left", pad=3)
             ax.annotate(chr(ord("a") + i), xy=(0.0, 1.0), xycoords="axes fraction",
-                        xytext=(-24, 20), textcoords="offset points", fontsize=9,
+                        xytext=(-24, 20), textcoords="offset points", fontsize=8,
                         fontweight="bold", va="top", ha="left")
             r = sl.loc[key]
             ax.text(0.97, 0.97, f"intercept {r['entry_diff']:+.2f}{_stars(r['entry_p'])}",
@@ -91,6 +94,8 @@ def main(paths=None):
         out = paths.figures / "ExtDataFig6.png"
         out.parent.mkdir(parents=True, exist_ok=True)
         fig.savefig(out, dpi=600, bbox_inches="tight")
+        with plt.rc_context({"pdf.fonttype": 42}):      # editable text for the journal
+            fig.savefig(out.with_suffix(".pdf"), bbox_inches="tight")
         plt.close(fig)
     (paths.output / "figure_data").mkdir(parents=True, exist_ok=True)
     sl.reset_index().merge(lines, on="key").to_csv(

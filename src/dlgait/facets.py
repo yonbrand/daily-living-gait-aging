@@ -1,18 +1,19 @@
-"""The five gait facets, the three non-gait measures and the two summary indices.
+"""The five gait facets and the physical-activity comparator.
 
-Facets (internal keys L1-L5, printed F1-F5):
-  L1 typical performance        median, P10 and P90 of eight bout metrics
-  L2 gait quantity              seven daily walking counts and durations
-  L3 within-bout variability    within-bout SD / bout median (scale-free CV)
-  L4 bout-to-bout variability   across-bout CV of ten bout metrics
-  L5 higher-order organization  distribution shape and stability of four core metrics
-Non-gait measures: PA (total daily physical activity), SLEEP, CIRC (rest-activity rhythm).
+Facets (internal keys L1-L5; printed numbers in brackets follow the manuscript):
+  L1 gait bout characteristics (F2)  median, P10 and P90 of eight bout metrics
+  L2 gait quantity (F1)              seven daily walking counts and durations
+  L3 within-bout variability (F3)    within-bout SD / bout median (scale-free CV)
+  L4 bout-to-bout variability (F4)   across-bout CV of ten bout metrics
+  L5 distribution shape and day-to-day variability (F5)
+                                     distribution shape and stability of four core metrics
+Non-gait measure: PA (total daily physical activity). SLEEP and CIRC definitions are kept
+for the extraction outputs but are not scored.
 
 Every block is scored as the PC1 of its standardized features, with loadings fit on each
 participant's first recording and applied to all recordings, oriented so that higher is
-better. The DLGI (Daily-Living Gait Index) is the PC1-loading-weighted mean of the five
-facet scores on the baseline-SD ruler; the Global Sensor Index (GSI) does the same over
-all eight blocks.
+better. The DLGI (Daily-Living Gait Index, internal key MI) is the PC1-loading-weighted
+mean of the five facet scores on the baseline-SD ruler.
 """
 from __future__ import annotations
 

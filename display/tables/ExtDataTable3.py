@@ -11,7 +11,7 @@ from display.tables._onset_format import ROWS, pfmt, signed
 
 HEADER = ["Facet or measure", "Slope before breakpoint (SD per year)",
           "Breakpoint age (years)", "95% CI", "Slope after breakpoint (SD per year)",
-          "Delta AIC vs linear", "Breakpoint shown in Fig. 4", "N",
+          "Delta AIC vs linear", "Breakpoint identifiable", "N",
           "Breakpoint in men (years)", "Breakpoint in women (years)",
           "Men - women (95% CI), P"]
 

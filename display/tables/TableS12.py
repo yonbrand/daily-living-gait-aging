@@ -1,4 +1,4 @@
-"""Supplementary Table 13: facet discrimination with one component versus enough
+"""Supplementary Table 12: facet discrimination with one component versus enough
 components for 80% of variance, both refit within folds. Reads
 results/multipc_sensitivity/multipc_sensitivity.csv."""
 from __future__ import annotations
@@ -6,11 +6,10 @@ from __future__ import annotations
 import pandas as pd
 
 from dlgait.config import load_paths
+from display.labels import FACET_ORDER, flabel
 from display.tables._outcomes import OUTCOMES, dec, pval, write
 
-ROWS = [("L1", "F1 typical performance"), ("L2", "F2 gait quantity"),
-        ("L3", "F3 within-bout variability"), ("L4", "F4 bout-to-bout variability"),
-        ("L5", "F5 distributional structure and stability")]
+ROWS = [(k, flabel(k, " ")) for k in FACET_ORDER]
 
 
 def P(p):
@@ -36,7 +35,7 @@ def main(paths=None):
                         f"{r['c_b_pc1_fold']:.3f}", f"{r['c_c_multipc_fold']:.3f}",
                         f"{dec(r['delta_c_multipc_vs_pc1'])} ({dec(r['dc_lo'])} to "
                         f"{dec(r['dc_hi'])}), {P(r['dc_p'])}"])
-    write(out, paths.tables / "TableS13.csv")
+    write(out, paths.tables / "TableS12.csv")
 
 
 if __name__ == "__main__":

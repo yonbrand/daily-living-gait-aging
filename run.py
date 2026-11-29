@@ -32,6 +32,8 @@ ANALYSES = [
     ("within_person", {MAP, NHANES}),
     ("map_mortality", {MAP}),
     ("map_incident", {MAP}),
+    ("pct_declining", {MAP}),
+    ("pc1_sensitivity", {MAP}),
     ("incremental_ladder", {MAP}),
     ("multipc_sensitivity", {MAP}),
     ("ph_timesplit", {MAP}),

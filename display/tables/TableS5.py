@@ -1,4 +1,4 @@
-"""Supplementary Table 4: cross-validated discrimination for mortality (MAP, NHANES)
+"""Supplementary Table 5: cross-validated discrimination for mortality (MAP, NHANES)
 and the three incident outcomes (MAP). Per row: c of the covariate model and with the
 measure, both carrying the full adjustment set, the increment with its bootstrap 95%
 CI, BH q < 0.05 within each outcome and cohort, and the Schoenfeld p of the measure.
@@ -13,16 +13,12 @@ import numpy as np
 import pandas as pd
 
 from dlgait.config import load_paths
+from display.labels import flabel
 from display.tables._outcomes import OUTCOMES, bh, dec, write
 
-LABEL = {"GSI": "Global Sensor Index", "MI": "DLGI",
-         "L1": "F1 performance", "L2": "F2 gait quantity",
-         "L3": "F3 within-bout variability", "L4": "F4 bout-to-bout variability",
-         "L5": "F5 distributional structure and stability",
-         "PA": "Physical activity", "SLEEP": "Sleep",
-         "CIRC": "Circadian rest-activity rhythm",
-         "ALLDOM": "All eight measures (joint)", "ALL": "All gait facets (joint)"}
-NOT_PRINTED = {"L3"}
+LABEL = {**{k: flabel(k, " ") for k in ["L1", "L2", "L3", "L4", "L5", "MI", "PA"]},
+         "ALL": "All gait facets (joint)"}
+NOT_PRINTED = {"L3", "ALLDOM"}
 
 
 def _ordered(d):
@@ -78,7 +74,7 @@ def main(paths=None):
     out += _rows(_nhanes(nh), "All-cause mortality", "NHANES 2011-2014")
     for oc, lab in OUTCOMES[1:]:
         out += _rows(_map(inc[inc["outcome"] == oc].reset_index(drop=True)), lab, "MAP")
-    write(out, paths.tables / "TableS4.csv")
+    write(out, paths.tables / "TableS5.csv")
 
 
 if __name__ == "__main__":

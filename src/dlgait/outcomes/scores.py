@@ -140,13 +140,15 @@ MORT_Z = {"L1": "Performance_z", "L2": "Volume_z", "L3": "Within-bout_z",
           "PA": "PA_z"}
 
 
-def mortality_score_frame(df, paths, facets):
+def mortality_score_frame(df, paths, facets, restrict=True):
     """Per-participant mortality frame for Table 2: mortality_frame with first-recording
     block scores (pc1_frame), the DLGI, centred age and wear days and device
     dummies, restricted to participants scorable on every reported measure (the five
     facets, the DLGI and physical activity). `df` is the visit
     table with season attached; `facets` is resolve_facets applied to it.
-    Returns (frame, extra_cov), extra_cov being the wrist covariates."""
+    restrict=False skips the common-sample restriction (scores are always fit and
+    standardized on the full frame first). Returns (frame, extra_cov), extra_cov being
+    the wrist covariates."""
     frame = mortality_frame(df, paths.map.radc_long_followup)
     frame["base_age_c"] = frame["first_age"] - frame["first_age"].mean()
     frame["wear_days_c"] = frame[WEAR_COL] - frame[WEAR_COL].mean()
@@ -173,5 +175,6 @@ def mortality_score_frame(df, paths, facets):
     # common sample: participants scorable on every reported measure
     need = ["Performance_z", "Volume_z", "Within-bout_z", "Bout-to-bout_z",
             "Organization_z", "MI_z", *[f"{k}_z" for k in DOMAINS if k in dom_present]]
-    frame = frame[frame[need].notna().all(axis=1)].copy()
+    if restrict:
+        frame = frame[frame[need].notna().all(axis=1)].copy()
     return frame, list(SEASON_COLS) + ["wear_days_c"] + list(dev.columns)

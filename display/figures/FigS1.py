@@ -1,4 +1,4 @@
-"""Supplementary Fig. S4: Spearman correlations of each participant's within-person
+"""Supplementary Fig. 1: Spearman correlations of each participant's within-person
 rate of change with age at the first recording, sex and education.
 Reads results/within_person/slope_correlates.csv."""
 from __future__ import annotations
@@ -40,7 +40,7 @@ def main(paths=None):
     cb.set_label("Spearman rho", fontsize=9.5)
     cb.ax.tick_params(labelsize=9)
     fig.tight_layout()
-    out = paths.figures / "FigS4.png"
+    out = paths.figures / "FigS1.png"
     out.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out, dpi=DPI, bbox_inches="tight")
     plt.close(fig)

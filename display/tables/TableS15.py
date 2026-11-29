@@ -5,13 +5,10 @@ from __future__ import annotations
 import pandas as pd
 
 from dlgait.config import load_paths
+from display.labels import FACET_ORDER, flabel
 from display.tables._outcomes import OUTCOMES, write
 
-ROWS = [("L1", "F1 performance"), ("L2", "F2 gait quantity"),
-        ("L3", "F3 within-bout variability"), ("L4", "F4 bout-to-bout variability"),
-        ("L5", "F5 distributional structure and stability"), ("PA", "Physical activity"),
-        ("SLEEP", "Sleep"), ("CIRC", "Circadian rest-activity rhythm"), ("MI", "DLGI"),
-        ("GSI", "Global Sensor Index")]
+ROWS = [(k, flabel(k, " ")) for k in [*FACET_ORDER, "PA", "MI"]]
 
 
 def hr(r):

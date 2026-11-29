@@ -1,17 +1,13 @@
-"""Table 2 (gait facets and DLGI) and Supplementary Table 5 (non-gait measures and
-GSI): hazard ratios per SD for mortality and the three incident outcomes in MAP.
-Each table is one BH-FDR family over all of its cells (24 and 16 tests). Reads
-results/map_mortality and results/map_incident (confirmed onset)."""
+"""Table 2: hazard ratios per SD of the gait facets, the DLGI and physical activity for
+mortality and the three incident outcomes in MAP. One BH-FDR family over all 28 cells.
+Reads results/map_mortality and results/map_incident (confirmed onset)."""
 from __future__ import annotations
 
 from dlgait.config import load_paths
+from display.labels import REPORTED_ORDER, flabel
 from display.tables._outcomes import OUTCOMES, bh, load_hr, write
 
-GAIT = [("L1", "F1  typical performance"), ("L2", "F2  gait quantity"),
-        ("L3", "F3  within-bout variability"), ("L4", "F4  bout-to-bout variability"),
-        ("L5", "F5  distributional structure and stability"), ("MI", "DLGI")]
-NONGAIT = [("PA", "Physical activity"), ("SLEEP", "Sleep"),
-           ("CIRC", "Circadian rest-activity rhythm"), ("GSI", "Global Sensor Index")]
+ROWS = [(k, flabel(k)) for k in REPORTED_ORDER]
 
 
 def table(d, rows):
@@ -37,8 +33,7 @@ def table(d, rows):
 def main(paths=None):
     paths = paths or load_paths()
     d = load_hr(paths)
-    write(table(d, GAIT), paths.tables / "Table2.csv")
-    write(table(d, NONGAIT), paths.tables / "TableS5.csv")
+    write(table(d, ROWS), paths.tables / "Table2.csv")
 
 
 if __name__ == "__main__":

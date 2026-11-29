@@ -89,10 +89,11 @@ def score_map(df, mi_weights=DLGI_WEIGHTS, verbose=False):
     pc_<block>, pc_MI and the winsorized physical-activity features.
 
     mi_weights: weights of pc_MI (the DLGI)."""
-    add_facet_scores(df, verbose=verbose)
+    facets = add_facet_scores(df, verbose=verbose)
     pcs = {k: f"pc_{k}" for k in FACETS if f"pc_{k}" in df.columns}
     df["pc_MI"] = weighted_index(df, pcs, mi_weights)
     out, present = attach_domain_scores(df, verbose=verbose)
+    out.attrs["facets"] = facets            # the facet feature lists behind pc_L1..L5
     out["_years_in_study"] = out[AGE_COL] - out.groupby(ID_COL)[AGE_COL].transform("min")
     return out
 

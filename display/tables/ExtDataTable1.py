@@ -1,13 +1,15 @@
-"""Extended Data Table 1: within-person slopes of the ten measures on the common sample,
+"""Extended Data Table 1: within-person slopes of the seven measures on the common sample,
 with the quadratic change-in-rate term. Reads results/within_person/slopes.csv and
 change_in_rate.csv."""
 from __future__ import annotations
 
 import pandas as pd
 
-from dlgait import within_person as W
 from dlgait.config import load_paths
+from display.labels import FACET_ORDER, flabel
 from display.tables._format import num, pval, write
+
+ORDER = [*FACET_ORDER, "PA", "MI"]
 
 HEADER = ["Facet or measure", "Within-person slope (baseline SD per year)", "95% CI",
           "P", "N participants", "N recordings in model", "N with 2+ recordings",
@@ -20,10 +22,10 @@ def main(paths=None):
     s = pd.read_csv(res / "slopes.csv").set_index("measure")
     c = pd.read_csv(res / "change_in_rate.csv").set_index("measure")
     rows = [HEADER]
-    for k in W.MEASURES:
+    for k in ORDER:
         r, q = s.loc[k], c.loc[k]
         rows.append([
-            W.TABLE_LABEL[k], num(r["within_slope"], pre=4),
+            flabel(k, " "), num(r["within_slope"], pre=4),
             f"{num(r['ci_lo'], pre=4)} to {num(r['ci_hi'], pre=4)}", pval(r["p"]),
             f"{int(r['n_subj']):,}", f"{int(r['n_obs']):,}", f"{int(r['n_long']):,}",
             f"{num(q['curvature'], pre=4)} ({num(q['curv_lo'], pre=4)} to "

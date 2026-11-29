@@ -45,3 +45,8 @@ tests/parity/
 # Aggregate, non-participant reference values that ARE shipped
 !tests/expected/**/*.csv
 !frozen/*.csv
+
+# run.py demo: public NHANES sample and its expected output ARE shipped; its output is not
+!demo/*.csv
+!demo/expected/*.csv
+demo_output/

@@ -5,6 +5,8 @@
     python run.py verify   [--only SLOT ...]   compare tables with the manuscript
     python run.py all                          analyses, display, verify
     python run.py nhanes                       the NHANES-only items (open data)
+    python run.py demo                         scoring demo on 200 public NHANES rows
+                                               (no data or configuration needed)
 
 Steps whose inputs are absent (for example the MAP table, which needs a RADC data use
 agreement) are skipped with a message, not failed. Feature extraction from raw
@@ -142,9 +144,13 @@ def run_verify(only=None):
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=["analyses", "display", "verify", "all", "nhanes"])
+    ap.add_argument("command", choices=["analyses", "display", "verify", "all", "nhanes",
+                                                "demo"])
     ap.add_argument("--only", nargs="*", help="analysis names or display slots")
     args = ap.parse_args()
+    if args.command == "demo":
+        from dlgait.demo import main as demo
+        return demo()
     paths = load_paths()
     have = available(paths)
     print(f"data available: {', '.join(sorted(have)).upper() or 'none'}")

@@ -1,64 +1,42 @@
-"""Supplementary Table 12: super movers versus age peers at the qualifying visit and in
-annual change (results/supermovers). Parkinsonian signs and mobility disability are
-printed on their original scales (higher = worse), i.e. with the sign of the analysis
-orientation reversed."""
+"""Supplementary Table 13: facet discrimination with one component versus enough
+components for 80% of variance, both refit within folds. Reads
+results/multipc_sensitivity/multipc_sensitivity.csv."""
 from __future__ import annotations
 
-import sys
-from pathlib import Path
+import pandas as pd
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
+from dlgait.config import load_paths
+from display.tables._outcomes import OUTCOMES, dec, pval, write
 
-import pandas as pd  # noqa: E402
-
-from dlgait.clinic.fmt import fmt_p, write_table  # noqa: E402
-from dlgait.config import load_paths  # noqa: E402
-from dlgait.supermovers import FIG_ORDER  # noqa: E402
-
-WRIST = {"L1": ("F1 performance", "Gait facet"),
-         "L2": ("F2 gait quantity", "Gait facet"),
-         "L3": ("F3 within-bout variability", "Gait facet"),
-         "L4": ("F4 bout-to-bout variability", "Gait facet"),
-         "L5": ("F5 distributional structure and stability", "Gait facet"),
-         "PA": ("Physical activity", "Non-gait measure"),
-         "SLEEP": ("Sleep", "Non-gait measure"),
-         "CIRC": ("Circadian rest-activity rhythm", "Non-gait measure"),
-         "MI": ("DLGI (weighted F1-F5)", "Summary index"),
-         "GSI": ("Global Sensor Index (all eight measures)", "Summary index")}
-CLINICAL = {"cogn_global": "Global cognition",
-            "parksc": "Parkinsonian signs (higher = worse)",
-            "rosbsum": "Mobility disability (higher = worse)"}
+ROWS = [("L1", "F1 typical performance"), ("L2", "F2 gait quantity"),
+        ("L3", "F3 within-bout variability"), ("L4", "F4 bout-to-bout variability"),
+        ("L5", "F5 distributional structure and stability")]
 
 
-def _ci(lo, hi, dp):
-    return f"{lo:+.{dp}f} to {hi:+.{dp}f}"
+def P(p):
+    s = pval(p, gt99=True)
+    if s.startswith("<"):
+        return f"P < {s[1:]}"
+    return f"P {s}" if s.startswith(">") else f"P = {s}"
 
 
 def main(paths=None):
     paths = paths or load_paths()
-    res = paths.results / "supermovers"
-    sl = pd.read_csv(res / "slopes.csv").set_index("key")
-    cl = pd.read_csv(res / "clinical_slopes.csv").set_index("outcome")
-    n_super = int(pd.read_csv(res / "cohort.csv")["n_super"].iloc[0])
-    rows = [["Measure", "Category", "N", "Super movers", "Difference at qualifying visit",
-             "95% CI", "P value", "Difference in annual change", "95% CI", "P value"]]
-    for key in FIG_ORDER:
-        r = sl.loc[key]
-        name, cat = WRIST[key]
-        rows.append([name, cat, str(int(r["n_subj"])), str(n_super),
-                     f"{r['entry_diff']:+.2f}", _ci(r["entry_ci_lo"], r["entry_ci_hi"], 2),
-                     fmt_p(r["entry_p"]), f"{r['entry_slope_diff']:+.3f}",
-                     _ci(r["entry_slope_ci_lo"], r["entry_slope_ci_hi"], 3),
-                     fmt_p(r["entry_slope_p"])])
-    for col, name in CLINICAL.items():
-        r = cl.loc[col]
-        s = float(r["sign"])          # back to the original scale
-        lo, hi = sorted([s * r["ci_lo"], s * r["ci_hi"]])
-        slo, shi = sorted([s * r["slope_lo"], s * r["slope_hi"]])
-        rows.append([name, "Clinical", str(int(r["n_subj"])), str(int(r["n_super"])),
-                     f"{s * r['diff']:+.2f}", _ci(lo, hi, 2), fmt_p(r["p"]),
-                     f"{s * r['slope_diff']:+.3f}", _ci(slo, shi, 3), fmt_p(r["slope_p"])])
-    write_table(rows, paths.tables / "TableS12.csv")
+    d = pd.read_csv(paths.results / "multipc_sensitivity" / "multipc_sensitivity.csv")
+    d = d.set_index(["outcome", "facet"])
+    out = [["Outcome and facet", "Components", "Cross-validated c, one component",
+            "Cross-validated c, components to 80% variance", "Change (95% CI), P"]]
+    for oc, lab in OUTCOMES:
+        g = d.loc[oc]
+        out.append([f"{lab} (n = {int(g['n'].iloc[0])}, {int(g['events'].iloc[0])} events)",
+                    "", "", "", ""])
+        for k, name in ROWS:
+            r = g.loc[k]
+            out.append([name, f"{int(r['k'])} of {int(r['n_features'])}",
+                        f"{r['c_b_pc1_fold']:.3f}", f"{r['c_c_multipc_fold']:.3f}",
+                        f"{dec(r['delta_c_multipc_vs_pc1'])} ({dec(r['dc_lo'])} to "
+                        f"{dec(r['dc_hi'])}), {P(r['dc_p'])}"])
+    write(out, paths.tables / "TableS13.csv")
 
 
 if __name__ == "__main__":

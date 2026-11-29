@@ -26,7 +26,7 @@ from dlgait.config import load_paths  # noqa: E402
 MAP, NHANES = "map", "nhanes"
 
 # (module, data needed), in dependency order. Long runs: within_person ~30 min,
-# map_incident ~45 min, clinical_utility and full_feature_benchmark several hours,
+# map_incident ~45 min, clinical_utility, fig3_nested and full_feature_benchmark several hours,
 # the three NHANES onset bootstraps 1-3 h each.
 ANALYSES = [
     ("within_person", {MAP, NHANES}),
@@ -38,6 +38,7 @@ ANALYSES = [
     ("clinic_comparison", {MAP}),
     ("clinic_bivariate", {MAP}),
     ("clinical_utility", {MAP}),
+    ("fig3_nested", {MAP}),
     ("full_feature_benchmark", {MAP}),
     ("supermovers", {MAP}),
     ("participant_flow", {MAP}),
@@ -54,26 +55,27 @@ ANALYSES = [
 
 # (slot, module, data needed). A module may write a pair of slots (noted).
 DISPLAY = [
-    ("Fig1", "display.figures.Fig1", {MAP, NHANES}),          # + FigS1
-    ("Fig2", "display.figures.Fig2", {MAP}),                  # + FigS3
+    ("Fig1", "display.figures.Fig1", {MAP}),
+    ("Fig2", "display.figures.Fig2", {MAP}),
     ("Fig3", "display.figures.Fig3", {MAP}),
-    ("Fig4", "display.figures.Fig4", {NHANES}),               # + FigS6
+    ("Fig4", "display.figures.Fig4", {NHANES}),
     ("ExtDataFig1", "display.figures.ExtDataFig1", {MAP}),
     ("ExtDataFig2", "display.figures.ExtDataFig2", {MAP, NHANES}),
-    ("ExtDataFig3", "display.figures.ExtDataFig3", {MAP, NHANES}),        # + FigS2
+    ("ExtDataFig3", "display.figures.ExtDataFig3", {MAP, NHANES}),
     ("ExtDataFig4", "display.figures.ExtDataFig4", {MAP}),
-    ("FigS4", "display.figures.FigS4", {MAP}),
-    ("FigS5", "display.figures.FigS5", {MAP, NHANES}),
+    ("FigS1", "display.figures.FigS1", {MAP}),
+    ("FigS2", "display.figures.FigS2", {MAP, NHANES}),
     ("ExtDataFig5", "display.figures.ExtDataFig5", {MAP, NHANES}),
     ("ExtDataFig6", "display.figures.ExtDataFig6", {MAP}),
     ("Table1", "display.tables.Table1", {MAP, NHANES}),
-    ("Table2", "display.tables.Table2", {MAP}),               # + TableS5
+    ("Table2", "display.tables.Table2", {MAP}),
     ("Table3", "display.tables.Table3", {NHANES}),
     ("TableS1", "display.tables.TableS1", {MAP}),
     ("TableS2", "display.tables.TableS2", {MAP, NHANES}),
     ("ExtDataTable1", "display.tables.ExtDataTable1", {MAP}),
     ("TableS3", "display.tables.TableS3", {MAP}),
-    ("TableS4", "display.tables.TableS4", {MAP, NHANES}),
+    ("TableS4", "display.tables.TableS4", {MAP}),
+    ("TableS5", "display.tables.TableS5", {MAP, NHANES}),
     ("TableS6", "display.tables.TableS6", {MAP}),
     ("TableS7", "display.tables.TableS7", {MAP}),
     ("ExtDataTable2", "display.tables.ExtDataTable2", {MAP}),
@@ -81,7 +83,7 @@ DISPLAY = [
     ("TableS9", "display.tables.TableS9", {MAP}),
     ("ExtDataTable3", "display.tables.ExtDataTable3", {NHANES}),
     ("TableS10", "display.tables.TableS10", {NHANES}),
-    ("TableS11", "display.tables.TableS11", {NHANES}),
+    ("TableS11", "display.tables.TableS11", {MAP}),
     ("TableS12", "display.tables.TableS12", {MAP}),
     ("TableS13", "display.tables.TableS13", {MAP}),
     ("TableS14", "display.tables.TableS14", {MAP}),

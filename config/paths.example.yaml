@@ -42,6 +42,11 @@ map:
   # as radc_long [18,368 x 56].
   radc_long_followup: data/map/dataset_1707_long_08-04-2026.xlsx
 
+  # Figure 1 only. The recording drawn in panels a-d, as <projid>_<visit> (quoted, e.g.
+  # "01234567_05"); its raw file must be under raw_dir and its bouts/ and windows/
+  # tables under features_dir. Not published; leave empty to skip Figure 1.
+  fig1_recording:
+
 nhanes:
   # Working folder of the NHANES build (DATA.md). Must contain _cache/ with the public
   # CDC files (DEMO_G.xpt, DEMO_H.xpt, ... and the linked-mortality .dat files), which

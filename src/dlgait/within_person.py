@@ -390,6 +390,9 @@ def _pc1_unmasked(df, base, cols, orient, ref_load=None):
     pca = PCA(n_components=min(3, len(cols))).fit(zb.values)
     zall = ((df[cols] - mu) / sd).fillna(0.0)
     s = pd.Series(pca.transform(zall.values)[:, 0], index=df.index)
+    # a row with no observed feature is unscored (as baseline_pc1), not set to the mean,
+    # so the matrix is on the same participants as Extended Data Fig. 3
+    s[df[cols].isna().all(axis=1)] = np.nan
     load = dict(zip(cols, pca.components_[0]))
     if orient == "clinic" and CLINIC_REF in df.columns:
         bp = pd.Series(pca.transform(zb.values)[:, 0], index=base.index)
@@ -532,6 +535,10 @@ def xsec_scores(paths, df_map, nhanes_min_age=NHANES_MIN_AGE):
     ru_dom, ru_present = attach_domain_scores(ru, verbose=False)
     for k in ru_present:
         ru_scores[k] = ru_dom[f"pc_{k}"].values
+    # the MAP panel uses the participants whose first recording carries every reported
+    # measure, so its curves share one sample
+    ru_scores = ru_scores[ru_scores[[k for k in REPORTED if k in ru_scores.columns]]
+                          .notna().all(axis=1)].copy()
 
     nh = NH.load_nhanes(paths, min_age=nhanes_min_age, verbose=False)
     nh_f = resolve_facets(nh, verbose=False)

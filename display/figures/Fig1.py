@@ -152,7 +152,6 @@ def main(paths=None):
     var = {**fv["pc1_var"].to_dict(), **dv["pc1_var_rush"].to_dict()}
     var_nh = {**cv.to_dict(), **dv["pc1_var_nhanes"].dropna().to_dict()}
     draw("Fig1", list(FACETS), [], nfeat, var, var_nh, paths.figures / "Fig1.png")
-    draw("FigS1", [], list(DOMAINS), nfeat, var, var_nh, paths.figures / "FigS1.png")
 
 
 if __name__ == "__main__":

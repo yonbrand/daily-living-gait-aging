@@ -25,8 +25,7 @@ NAMES = {"L1": "F1  performance", "L2": "F2  gait quantity",
          "PA": "Physical activity", "SLEEP": "Sleep",
          "CIRC": "Circadian rest-activity rhythm", "GSI": "Global Sensor Index"}
 PANEL_COLORS = dict(COLORS, MI="#333333", GSI="#666666")
-PANELS = {"Fig4": ["L1", "L2", "L3", "L4", "L5", "MI"],
-          "FigS6": ["PA", "SLEEP", "CIRC", "GSI"]}
+PANELS = {"Fig4": ["L1", "L2", "L3", "L4", "L5", "MI"]}
 FS = dict(tick=10, label=10, title=11, letter=13, annot=9.5, legend=10)
 LW = dict(smooth=2.6, fit=1.6, knee=1.1, spine=0.8, pt=3.0)
 

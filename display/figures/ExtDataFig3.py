@@ -16,7 +16,7 @@ COLS = ["Age", "Sex\n(male)", "Age × Sex\n(Δρ)"]
 FIELDS = [("r_age", "p_age"), ("r_sex", "p_sex"), ("r_agexsex", "p_agexsex")]
 LABEL = {**W.TITLE, "L3": "F3  within-bout var.", "L4": "F4  bout-to-bout var.",
          "L5": "F5  distrib. structure & stability"}
-SLOTS = {"ExtDataFig3": [*FACETS, "MI"], "FigS2": [*DOMAINS, "GSI"]}
+SLOTS = {"ExtDataFig3": [*FACETS, "MI"]}
 
 
 def _matrix(t, cohort):

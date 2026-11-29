@@ -14,8 +14,13 @@ from display.tables._format import num, write
 DASH = "–"
 
 
-def slope(v, lo, hi):
-    return f"{num(v, pre=4, half_up=True)} ({num(lo, pre=4, half_up=True)} to {num(hi, pre=4, half_up=True)})"
+def slope(v, lo, hi, stored=False):
+    """stored=True: Extended Data Table 1's value, stored at 4 dp and rounded half up;
+    otherwise rounded from full precision."""
+    if stored:
+        return (f"{num(v, pre=4, half_up=True)} ({num(lo, pre=4, half_up=True)} to "
+                f"{num(hi, pre=4, half_up=True)})")
+    return f"{num(v)} ({num(lo)} to {num(hi)})"
 
 
 def hr(v, lo, hi):
@@ -38,7 +43,7 @@ def main(paths=None):
         pc2 = t.loc[(k, "PC2")] if (k, "PC2") in t.index else None
         rows.append([
             flabel(k, " "), f"{eq['r_with_PC1_baseline']:.2f}",
-            slope(p1["within_slope"], p1["ci_lo"], p1["ci_hi"]),
+            slope(p1["within_slope"], p1["ci_lo"], p1["ci_hi"], stored=True),
             slope(eq["slope"], eq["slope_lo"], eq["slope_hi"]),
             DASH if pc2 is None else slope(pc2["slope"], pc2["slope_lo"], pc2["slope_hi"]),
             hr(m1["HR"], m1["ci_lo"], m1["ci_hi"]),

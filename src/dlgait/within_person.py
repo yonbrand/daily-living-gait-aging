@@ -35,9 +35,10 @@ MEASURES = [*FACETS, *DOMAINS, "MI"]
 GAIT_PANELS = [*FACETS, "MI"]                 # Fig. 2
 EXEMPLAR_PANELS = [*FACETS, *DOMAINS, "MI"]   # Extended Data Fig. 4 and Supplementary Fig. S5
 
-TITLE = {"L1": "F1  performance", "L2": "F2  gait quantity",
+# Printed names (manuscript numbering: gait quantity is F1); keys stay L1-L5.
+TITLE = {"L1": "F2  gait bout characteristics", "L2": "F1  gait quantity",
          "L3": "F3  within-bout variability", "L4": "F4  bout-to-bout variability",
-         "L5": "F5  distributional structure and stability", "MI": "DLGI",
+         "L5": "F5  distribution shape and day-to-day variability", "MI": "DLGI",
          "GSI": "Global Sensor Index", "PA": "Physical activity", "SLEEP": "Sleep",
          "CIRC": "Circadian rest-activity rhythm"}
 TABLE_LABEL = {k: " ".join(v.split()) for k, v in TITLE.items()}

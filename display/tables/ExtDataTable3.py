@@ -25,8 +25,8 @@ def main(paths=None):
     for k, lab in ROWS:
         r, s = d.loc[k], sx.loc[k]
         rows.append([
-            lab, num(r["slope_before"], 3, pre=4), f"{r['breakpoint']:.0f}",
-            f"{r['bp_ci_lo']:.0f} to {r['bp_ci_hi']:.0f}", num(r["slope_after"], 3, pre=4),
+            lab, num(r["slope_before"], 3, pre=4, half_up=True), f"{r['breakpoint']:.0f}",
+            f"{r['bp_ci_lo']:.0f} to {r['bp_ci_hi']:.0f}", num(r["slope_after"], 3, pre=4, half_up=True),
             f"{r['delta_aic']:.1f}", "yes" if bool(r["onset_identified"]) else "no",
             f"{int(r['n']):,}", f"{s['bp_men']:.0f}", f"{s['bp_women']:.0f}",
             f"{signed(s['diff_point'])} ({signed(s['diff_ci_lo'])} to "

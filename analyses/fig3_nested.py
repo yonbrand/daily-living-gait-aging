@@ -17,7 +17,7 @@ weights and standardization re-estimated inside every training fold.
 
 Writes results/fig3_nested/{metrics,boot}.csv.
 
-    python -m analyses.fig3_nested [--boot 500] [--repeats 20] [--workers 12]
+    python -m analyses.fig3_nested [--boot 500] [--repeats 20] [--workers 10]
 """
 from __future__ import annotations
 
@@ -143,7 +143,7 @@ def bootstrap(key, s, feat, levels, covs, B, workers, path):
     return allb[(allb["ok"] == 1) & (allb["b"] < B)]
 
 
-def main(paths=None, boot=500, repeats=20, workers=12):
+def main(paths=None, boot=500, repeats=20, workers=10):
     warnings.simplefilter("ignore")
     paths = paths or load_paths()
     res = paths.results / "fig3_nested"
@@ -176,6 +176,6 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--boot", type=int, default=500)
     ap.add_argument("--repeats", type=int, default=20)
-    ap.add_argument("--workers", type=int, default=12)
+    ap.add_argument("--workers", type=int, default=10)
     a = ap.parse_args()
     main(boot=a.boot, repeats=a.repeats, workers=a.workers)

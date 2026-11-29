@@ -3,7 +3,7 @@ gait quantity and daily step count, for mortality (5 y) and incident mobility
 disability (3 y). Clinic gait speed uses the matched cohort; the wrist comparators use
 every participant with the activity inputs.
 
-    python -m analyses.clinical_utility [--boot 500] [--repeats 20] [--workers 12]
+    python -m analyses.clinical_utility [--boot 500] [--repeats 20] [--workers 10]
 Writes results/clinical_utility/{metrics,contrasts,boot}.csv. The bootstrap is
 checkpointed in boot.csv and resumes where it stopped.
 """
@@ -41,7 +41,7 @@ def samples_by_comparator(paths):
     return out, feat, levels
 
 
-def main(paths=None, boot=U.BOOT, repeats=U.REPEATS, workers=12):
+def main(paths=None, boot=U.BOOT, repeats=U.REPEATS, workers=10):
     warnings.simplefilter("ignore")
     paths = paths or load_paths()
     res = paths.results / "clinical_utility"
@@ -70,6 +70,6 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--boot", type=int, default=U.BOOT)
     ap.add_argument("--repeats", type=int, default=U.REPEATS)
-    ap.add_argument("--workers", type=int, default=12)
+    ap.add_argument("--workers", type=int, default=10)
     a = ap.parse_args()
     main(boot=a.boot, repeats=a.repeats, workers=a.workers)

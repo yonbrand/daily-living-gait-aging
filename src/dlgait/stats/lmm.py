@@ -173,7 +173,7 @@ def blup_slopes(df, outcome, covars=COVARS):
     """Person-specific within-person slopes (fixed age_dev + random age_dev BLUP) from
     the random-slope model of fit_aging, specified identically. Returns (fixed, Series
     indexed by participant), or (fixed, None) when the model falls back to a random
-    intercept."""
+    intercept, and (nan, None) when no model fits."""
     covars = [c for c in covars if c in df.columns]
     scov = sensor_covars(df, outcome)
     need = [outcome, AGE_COL, DEVICE_COL, ID_COL] + list(covars) + list(scov)
@@ -185,6 +185,8 @@ def blup_slopes(df, outcome, covars=COVARS):
     formula = (f"_z ~ age_dev + age_bar + {' + '.join(covars)} "
                f"{device_term(sub, outcome)}{scov_term}").strip()
     res, mtype, _ = fit_within_between(formula, sub)
+    if res is None:
+        return float("nan"), None
     fixed = res.params["age_dev"]
     if mtype != "mixedlm_rs":
         return fixed, None

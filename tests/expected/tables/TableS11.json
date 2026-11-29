@@ -1,26 +1,138 @@
 {
  "slot": "TableS11",
- "caption": "Supplementary Table 11. Baseline non-gait measures, the Global Sensor Index and all-cause mortality in NHANES. Hazard ratios are per 1-SD higher score, with 95% confidence intervals, adjusted as in Table 3. Values below 1 indicate lower mortality risk with better function. * denotes BH-FDR q < 0.05 across the four tests in this table. The Global Sensor Index, which summarizes all eight measures, was the single strongest predictor of death in both cohorts, ahead of the DLGI; it is reported here rather than in the main text because it is not a measure of gait.",
+ "caption": "Supplementary Table 11. Differences between super movers and their age peers at the qualifying visit and during follow-up. Group differences and differences in annual change were estimated with linear mixed-effects models and expressed in SD units. For the wrist measures and global cognition, higher scores indicate better function and a positive difference favors super movers. Parkinsonian signs and mobility disability are reported on their original scales, where higher scores indicate worse function, so for those two measures a negative difference favors super movers in both columns. Mobility disability enters as the continuous Rosow-Breslau sum rather than the derived binary, so it is directly comparable with parkinsonian signs. Wrist measures were adjusted for age, sex, education, accelerometer device, valid wear days and recording season, and clinical measures for age, sex and education. Wrist measures were estimated on the 710 participants scorable on every wrist measure. P values are two-sided and unadjusted; with Benjamini-Hochberg correction across the five exploratory wrist measures (F3–F5, physical activity and the DLGI), every difference at the qualifying visit remained significant (q ≤ 0.001) and no difference in annual change was (q ≥ 0.58).",
  "rows": [
   [
    "Measure",
-   "NHANES (n = 4,157, 722 deaths)"
+   "Category",
+   "N",
+   "Super movers",
+   "Difference at qualifying visit",
+   "95% CI",
+   "P value",
+   "Difference in annual change",
+   "95% CI",
+   "P value"
+  ],
+  [
+   "F1 gait quantity",
+   "Gait facet",
+   "710",
+   "41",
+   "+0.36",
+   "+0.10 to +0.63",
+   "0.007",
+   "+0.002",
+   "−0.049 to +0.054",
+   "0.93"
+  ],
+  [
+   "F2 gait bout characteristics",
+   "Gait facet",
+   "710",
+   "41",
+   "+0.44",
+   "+0.19 to +0.69",
+   "<0.001",
+   "+0.029",
+   "−0.027 to +0.084",
+   "0.31"
+  ],
+  [
+   "F3 within-bout variability",
+   "Gait facet",
+   "710",
+   "41",
+   "+0.51",
+   "+0.23 to +0.79",
+   "<0.001",
+   "−0.011",
+   "−0.083 to +0.062",
+   "0.78"
+  ],
+  [
+   "F4 bout-to-bout variability",
+   "Gait facet",
+   "710",
+   "41",
+   "+0.48",
+   "+0.21 to +0.76",
+   "<0.001",
+   "−0.050",
+   "−0.112 to +0.012",
+   "0.12"
+  ],
+  [
+   "F5 distribution shape and day-to-day variability",
+   "Gait facet",
+   "710",
+   "41",
+   "+0.57",
+   "+0.30 to +0.84",
+   "<0.001",
+   "−0.018",
+   "−0.076 to +0.040",
+   "0.54"
   ],
   [
    "Physical activity",
-   "0.44 (0.37–0.53)*"
+   "Non-gait measure",
+   "710",
+   "41",
+   "+0.44",
+   "+0.19 to +0.70",
+   "<0.001",
+   "−0.026",
+   "−0.072 to +0.021",
+   "0.28"
   ],
   [
-   "Sleep",
-   "0.66 (0.60–0.73)*"
+   "DLGI (weighted F1-F5)",
+   "Summary index",
+   "710",
+   "41",
+   "+0.59",
+   "+0.32 to +0.87",
+   "<0.001",
+   "−0.008",
+   "−0.068 to +0.051",
+   "0.78"
   ],
   [
-   "Circadian rest-activity rhythm",
-   "0.62 (0.56–0.68)*"
+   "Global cognition",
+   "Clinical",
+   "711",
+   "41",
+   "+0.19",
+   "−0.10 to +0.49",
+   "0.20",
+   "+0.014",
+   "−0.052 to +0.080",
+   "0.68"
   ],
   [
-   "Global Sensor Index",
-   "0.41 (0.36–0.46)*"
+   "Parkinsonian signs (higher = worse)",
+   "Clinical",
+   "640",
+   "37",
+   "−0.64",
+   "−0.99 to −0.29",
+   "<0.001",
+   "+0.072",
+   "−0.070 to +0.214",
+   "0.32"
+  ],
+  [
+   "Mobility disability (higher = worse)",
+   "Clinical",
+   "711",
+   "41",
+   "−0.48",
+   "−0.77 to −0.20",
+   "<0.001",
+   "−0.049",
+   "−0.121 to +0.022",
+   "0.18"
   ]
  ]
 }

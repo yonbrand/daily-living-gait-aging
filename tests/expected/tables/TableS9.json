@@ -1,6 +1,6 @@
 {
  "slot": "TableS9",
- "caption": "Supplementary Table 9. Incremental prognostic value of successive mobility measures. Four nested Cox models were fitted for each outcome: demographics; plus physical activity; plus gait quantity; and plus typical performance (F1), within-bout variability (F3), bout-to-bout variability (F4) and distributional structure and stability (F5). Models included device, valid wear days and recording season. Hazard ratios, likelihood-ratio tests and changes in cross-validated Harrell’s c are reported; q values for the final step were Benjamini–Hochberg corrected across the four outcomes. A further row per outcome re-enters the same final model with distributional structure and stability last, after activity, gait quantity and the other three facets, to separate what it adds from what the facets add together; being a single pre-specified test it carries no q value.",
+ "caption": "Supplementary Table 9. Incremental prognostic value of successive mobility measures. Four nested Cox models were fitted for each outcome: demographics; plus physical activity; plus gait quantity; and plus gait bout characteristics (F2), within-bout variability (F3), bout-to-bout variability (F4) and distribution shape and day-to-day variability (F5). Models included device, valid wear days and recording season. Hazard ratios, likelihood-ratio tests and changes in cross-validated Harrell’s c are reported; q values for the final step were Benjamini–Hochberg corrected across the four outcomes. A further row per outcome re-enters the same final model with distribution shape and day-to-day variability last, after activity, gait quantity and the other three facets, to separate what it adds from what the facets add together; its q values are Benjamini–Hochberg corrected across the four outcomes.",
  "rows": [
   [
    "Outcome and model step",
@@ -9,37 +9,37 @@
    "Cross-validated c, change (95% CI), P, q"
   ],
   [
-   "All-cause mortality (n = 922, 299 events)",
+   "All-cause mortality (n = 928, 304 events)",
    "",
    "",
    ""
   ],
   [
    "+ physical activity",
-   "0.67 (0.58 to 0.77)",
-   "32.3 (1), P < 0.001",
-   "0.735 to 0.745; +0.010 (-0.001 to +0.021); P = 0.06"
+   "0.67 (0.58 to 0.78)",
+   "31.2 (1), P < 0.001",
+   "0.733 to 0.744; +0.011 (0.000 to +0.023); P = 0.06"
   ],
   [
    "+ gait quantity",
    "0.63 (0.54 to 0.73)",
-   "36.3 (1), P < 0.001",
-   "0.745 to 0.764; +0.019 (+0.007 to +0.030); P = 0.003"
+   "36.6 (1), P < 0.001",
+   "0.744 to 0.765; +0.021 (+0.009 to +0.033); P < 0.001"
   ],
   [
-   "+ Facets 1, 3, 4 and 5",
+   "+ Facets 2, 3, 4 and 5",
    "",
-   "29.8 (4), P < 0.001",
-   "0.764 to 0.772; +0.009 (0.000 to +0.018); P = 0.07, q = 0.14"
+   "27.9 (4), P < 0.001",
+   "0.765 to 0.776; +0.011 (+0.003 to +0.020); P = 0.02, q = 0.03"
   ],
   [
-   "Distributional structure and stability entered last (1 df)",
-   "0.69 (0.53 to 0.91)",
-   "7.0 (1), P = 0.008",
-   "0.773 to 0.772; -0.001 (-0.006 to +0.004); P = 0.73"
+   "Distribution shape and day-to-day variability entered last (1 df)",
+   "0.75 (0.58 to 0.97)",
+   "4.8 (1), P = 0.03, q = 0.07",
+   "0.774 to 0.776; +0.002 (−0.002 to +0.006); P = 0.23"
   ],
   [
-   "Incident parkinsonism (n = 428, 196 events)",
+   "Incident parkinsonism (n = 430, 196 events)",
    "",
    "",
    ""
@@ -47,59 +47,59 @@
   [
    "+ physical activity",
    "0.78 (0.65 to 0.93)",
-   "7.7 (1), P = 0.006",
-   "0.764 to 0.774; +0.011 (0.000 to +0.022); P = 0.06"
+   "7.5 (1), P = 0.006",
+   "0.767 to 0.775; +0.008 (−0.003 to +0.020); P = 0.15"
   ],
   [
    "+ gait quantity",
-   "1.15 (0.96 to 1.37)",
-   "2.4 (1), P = 0.12",
-   "0.774 to 0.771; -0.003 (-0.009 to +0.003); P = 0.36"
+   "1.15 (0.97 to 1.38)",
+   "2.5 (1), P = 0.12",
+   "0.775 to 0.771; −0.004 (−0.011 to +0.003); P = 0.27"
   ],
   [
-   "+ Facets 1, 3, 4 and 5",
+   "+ Facets 2, 3, 4 and 5",
    "",
-   "21.1 (4), P < 0.001",
-   "0.771 to 0.780; +0.009 (-0.006 to +0.024); P = 0.26, q = 0.34"
+   "20.8 (4), P < 0.001",
+   "0.771 to 0.784; +0.013 (−0.003 to +0.030); P = 0.14, q = 0.19"
   ],
   [
-   "Distributional structure and stability entered last (1 df)",
-   "0.64 (0.43 to 0.96)",
-   "4.6 (1), P = 0.03",
-   "0.782 to 0.780; -0.001 (-0.009 to +0.006); P = 0.77"
+   "Distribution shape and day-to-day variability entered last (1 df)",
+   "0.65 (0.43 to 0.97)",
+   "4.5 (1), P = 0.03, q = 0.07",
+   "0.783 to 0.784; +0.001 (−0.007 to +0.008); P = 0.80"
   ],
   [
-   "Incident mobility disability (n = 500, 232 events)",
+   "Incident mobility disability (n = 503, 234 events)",
    "",
    "",
    ""
   ],
   [
    "+ physical activity",
-   "0.72 (0.62 to 0.84)",
-   "17.9 (1), P < 0.001",
-   "0.683 to 0.709; +0.026 (+0.009 to +0.043); P = 0.007"
+   "0.72 (0.61 to 0.84)",
+   "18.8 (1), P < 0.001",
+   "0.680 to 0.711; +0.032 (+0.015 to +0.050); P < 0.001"
   ],
   [
    "+ gait quantity",
-   "0.84 (0.72 to 0.99)",
-   "4.2 (1), P = 0.04",
-   "0.709 to 0.715; +0.006 (-0.003 to +0.014); P = 0.17"
+   "0.84 (0.71 to 0.99)",
+   "4.5 (1), P = 0.03",
+   "0.711 to 0.712; +0.001 (−0.008 to +0.009); P = 0.81"
   ],
   [
-   "+ Facets 1, 3, 4 and 5",
+   "+ Facets 2, 3, 4 and 5",
    "",
-   "34.1 (4), P < 0.001",
-   "0.715 to 0.750; +0.036 (+0.016 to +0.056); P = 0.001, q = 0.004"
+   "32.7 (4), P < 0.001",
+   "0.712 to 0.744; +0.031 (+0.013 to +0.049); P = 0.001, q = 0.004"
   ],
   [
-   "Distributional structure and stability entered last (1 df)",
-   "0.76 (0.56 to 1.03)",
-   "3.2 (1), P = 0.07",
-   "0.751 to 0.750; 0.000 (-0.006 to +0.005); P = 0.91"
+   "Distribution shape and day-to-day variability entered last (1 df)",
+   "0.81 (0.61 to 1.08)",
+   "2.0 (1), P = 0.16, q = 0.16",
+   "0.744 to 0.744; 0.000 (−0.005 to +0.004); P = 0.83"
   ],
   [
-   "Incident cognitive impairment (n = 627, 157 events)",
+   "Incident cognitive impairment (n = 628, 157 events)",
    "",
    "",
    ""
@@ -108,25 +108,25 @@
    "+ physical activity",
    "0.79 (0.65 to 0.97)",
    "5.5 (1), P = 0.02",
-   "0.693 to 0.695; +0.002 (-0.012 to +0.015); P = 0.79"
+   "0.690 to 0.692; +0.002 (−0.011 to +0.014); P = 0.77"
   ],
   [
    "+ gait quantity",
    "1.04 (0.85 to 1.27)",
    "0.1 (1), P = 0.72",
-   "0.695 to 0.694; -0.001 (-0.004 to +0.003); P = 0.71"
+   "0.692 to 0.692; −0.001 (−0.005 to +0.005); P = 0.82"
   ],
   [
-   "+ Facets 1, 3, 4 and 5",
+   "+ Facets 2, 3, 4 and 5",
    "",
    "13.5 (4), P = 0.009",
-   "0.694 to 0.703; +0.009 (-0.009 to +0.025); P = 0.35, q = 0.35"
+   "0.692 to 0.698; +0.007 (−0.013 to +0.025); P = 0.45, q = 0.45"
   ],
   [
-   "Distributional structure and stability entered last (1 df)",
+   "Distribution shape and day-to-day variability entered last (1 df)",
    "0.76 (0.52 to 1.10)",
-   "2.1 (1), P = 0.15",
-   "0.700 to 0.703; +0.003 (-0.003 to +0.010); P = 0.32"
+   "2.1 (1), P = 0.15, q = 0.16",
+   "0.697 to 0.698; +0.002 (−0.005 to +0.008); P = 0.66"
   ]
  ]
 }

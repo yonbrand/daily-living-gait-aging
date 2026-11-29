@@ -13,84 +13,84 @@
    "Calibration slope"
   ],
   [
-   "All-cause mortality (861/253)",
+   "All-cause mortality (867/258)",
    "DLGI",
-   "0.766",
+   "0.764",
    "reference",
    "",
-   "0.242",
+   "0.238",
    "reference",
    "0.96"
   ],
   [
-   "All-cause mortality (861/253)",
+   "All-cause mortality (867/258)",
    "Five facet scores",
-   "0.764",
-   "-0.002 (-0.017 to 0.005)",
-   "0.26",
-   "0.230",
-   "-0.012 (-0.047 to 0.008)",
-   "0.93"
-  ],
-  [
-   "All-cause mortality (861/253)",
-   "Elastic-net Cox, all gait features",
-   "0.767",
-   "0.002 (-0.030 to 0.010)",
-   ">0.99",
-   "0.233",
-   "-0.009 (-0.091 to 0.021)",
-   "0.93"
-  ],
-  [
-   "All-cause mortality (861/253)",
-   "XGBoost, all gait features",
-   "0.750",
-   "-0.016 (-0.048 to 0.002)",
+   "0.763",
+   "−0.001 (−0.013 to 0.004)",
    "0.32",
-   "0.195",
-   "-0.047 (-0.142 to 0.011)",
-   "0.80"
+   "0.229",
+   "−0.009 (−0.041 to 0.007)",
+   "0.92"
   ],
   [
-   "Incident mobility disability (490/227)",
+   "All-cause mortality (867/258)",
+   "Elastic-net Cox, all gait features",
+   "0.765",
+   "0.001 (−0.025 to 0.011)",
+   ">0.99",
+   "0.232",
+   "−0.006 (−0.082 to 0.028)",
+   "0.91"
+  ],
+  [
+   "All-cause mortality (867/258)",
+   "XGBoost, all gait features",
+   "0.751",
+   "−0.014 (−0.045 to −0.001)",
+   "0.12",
+   "0.192",
+   "−0.046 (−0.133 to −0.003)",
+   "0.81"
+  ],
+  [
+   "Incident mobility disability (493/229)",
    "DLGI",
-   "0.747",
+   "0.745",
    "reference",
    "",
-   "0.247",
+   "0.245",
    "reference",
    "0.88"
   ],
   [
-   "Incident mobility disability (490/227)",
+   "Incident mobility disability (493/229)",
    "Five facet scores",
-   "0.748",
-   "0.001 (-0.017 to 0.016)",
-   "0.90",
-   "0.238",
-   "-0.010 (-0.047 to 0.027)",
-   "0.82"
+   "0.747",
+   "0.002 (−0.016 to 0.021)",
+   "0.97",
+   "0.240",
+   "−0.005 (−0.043 to 0.028)",
+   "0.81"
   ],
   [
-   "Incident mobility disability (490/227)",
+   "Incident mobility disability (493/229)",
    "Elastic-net Cox, all gait features",
-   "0.754",
-   "0.007 (-0.025 to 0.022)",
+   "0.749",
+   "0.005 (−0.029 to 0.023)",
    ">0.99",
-   "0.248",
-   "0.000 (-0.056 to 0.041)",
-   "0.97"
+   "0.241",
+   "−0.004 (−0.063 to 0.046)",
+   "0.93"
   ],
   [
-   "Incident mobility disability (490/227)",
+   "Incident mobility disability (493/229)",
    "XGBoost, all gait features",
-   "0.737",
-   "-0.010 (-0.053 to 0.023)",
+   "0.727",
+   "−0.018 (−0.051 to 0.020)",
    ">0.99",
-   "0.225",
-   "-0.023 (-0.153 to 0.067)",
-   "0.60"
+   "0.206",
+   "−0.040 (−0.160 to 0.057)",
+   "0.48"
   ]
  ]
 }

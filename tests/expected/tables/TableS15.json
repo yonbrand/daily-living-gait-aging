@@ -1,6 +1,6 @@
 {
  "slot": "TableS15",
- "caption": "Supplementary Table 15. Incident-outcome hazard ratios under the two onset definitions. The primary analysis dates onset at the first evaluation meeting criteria that is confirmed at the next annual evaluation, so an isolated single-visit crossing leaves the participant at risk; the sensitivity analysis dates it at the first evaluation meeting criteria, whatever follows. The at-risk set is the same under both rules, so each outcome has one n and two event counts, given in the outcome heading as confirmed versus first crossing. The looser rule added 14% more parkinsonism cases, 19% more mobility disability and 21% more cognitive impairment. Hazard ratios are per 1 SD higher score from Cox models adjusted for age, sex, education, wear time, recording season and accelerometer device, as in Table 2, and no hazard ratio moves by more than 0.07. On every gait facet and on both summary indices the parkinsonism hazard ratios move slightly further from 1 under the looser rule rather than closer to it, so the weaker parkinsonism associations are not an artifact of requiring confirmation.",
+ "caption": "Supplementary Table 15. Incident-outcome hazard ratios under the two onset definitions. The primary analysis dates onset at the first evaluation meeting criteria that is confirmed at the next annual evaluation or is the participant's final evaluation, so an isolated single-visit crossing leaves the participant at risk; the sensitivity analysis dates it at the first evaluation meeting criteria, whatever follows. The at-risk set is the same under both rules, so each outcome has one n and two event counts, given in the outcome heading as confirmed versus first crossing. The looser rule added 15% more parkinsonism cases, 19% more mobility disability and 21% more cognitive impairment. Hazard ratios are per 1 SD higher score from Cox models adjusted for age, sex, education, valid wear days, recording season and accelerometer device, as in Table 2, and no hazard ratio moves by more than 0.06. On every gait facet and on the DLGI the parkinsonism hazard ratios move slightly further from 1 under the looser rule rather than closer to it, so the weaker parkinsonism associations are not an artifact of requiring confirmation.",
  "rows": [
   [
    "Outcome",
@@ -10,213 +10,150 @@
    "Difference"
   ],
   [
-   "Incident parkinsonism (n = 428; 196 vs 224 events)",
-   "F1 performance",
-   "0.78 (0.67 to 0.91)",
-   "0.75 (0.64 to 0.87)",
-   "-0.04"
-  ],
-  [
-   "Incident parkinsonism (n = 428; 196 vs 224 events)",
-   "F2 gait quantity",
-   "1.03 (0.88 to 1.22)",
-   "1.05 (0.90 to 1.22)",
-   "+0.01"
-  ],
-  [
-   "Incident parkinsonism (n = 428; 196 vs 224 events)",
-   "F3 within-bout variability",
-   "1.00 (0.86 to 1.16)",
-   "0.93 (0.81 to 1.08)",
-   "-0.06"
-  ],
-  [
-   "Incident parkinsonism (n = 428; 196 vs 224 events)",
-   "F4 bout-to-bout variability",
-   "0.83 (0.71 to 0.97)",
-   "0.79 (0.68 to 0.92)",
-   "-0.04"
-  ],
-  [
-   "Incident parkinsonism (n = 428; 196 vs 224 events)",
-   "F5 distributional structure and stability",
-   "0.73 (0.62 to 0.85)",
-   "0.71 (0.61 to 0.83)",
-   "-0.02"
-  ],
-  [
-   "Incident parkinsonism (n = 428; 196 vs 224 events)",
-   "Physical activity",
-   "0.78 (0.65 to 0.93)",
-   "0.78 (0.66 to 0.92)",
-   "+0.00"
-  ],
-  [
-   "Incident parkinsonism (n = 428; 196 vs 224 events)",
-   "Sleep",
-   "0.89 (0.76 to 1.04)",
-   "0.85 (0.74 to 0.98)",
-   "-0.04"
-  ],
-  [
-   "Incident parkinsonism (n = 428; 196 vs 224 events)",
-   "Circadian rest-activity rhythm",
-   "0.94 (0.79 to 1.12)",
-   "1.01 (0.86 to 1.18)",
-   "+0.07"
-  ],
-  [
-   "Incident parkinsonism (n = 428; 196 vs 224 events)",
-   "DLGI",
-   "0.84 (0.72 to 0.98)",
-   "0.80 (0.69 to 0.92)",
-   "-0.04"
-  ],
-  [
-   "Incident parkinsonism (n = 428; 196 vs 224 events)",
-   "Global Sensor Index",
-   "0.81 (0.69 to 0.95)",
-   "0.78 (0.67 to 0.90)",
-   "-0.03"
-  ],
-  [
-   "Incident mobility disability (n = 500; 232 vs 276 events)",
-   "F1 performance",
-   "0.65 (0.56 to 0.74)",
-   "0.67 (0.58 to 0.76)",
+   "Incident parkinsonism (n = 430; 196 vs 225 events)",
+   "F1 gait quantity",
+   "1.04 (0.88 to 1.22)",
+   "1.05 (0.90 to 1.23)",
    "+0.02"
   ],
   [
-   "Incident mobility disability (n = 500; 232 vs 276 events)",
-   "F2 gait quantity",
-   "0.77 (0.66 to 0.89)",
-   "0.75 (0.65 to 0.85)",
-   "-0.02"
+   "Incident parkinsonism (n = 430; 196 vs 225 events)",
+   "F2 gait bout characteristics",
+   "0.79 (0.67 to 0.92)",
+   "0.75 (0.65 to 0.87)",
+   "−0.03"
   ],
   [
-   "Incident mobility disability (n = 500; 232 vs 276 events)",
+   "Incident parkinsonism (n = 430; 196 vs 225 events)",
    "F3 within-bout variability",
-   "0.79 (0.69 to 0.91)",
-   "0.84 (0.74 to 0.96)",
+   "0.99 (0.85 to 1.15)",
+   "0.94 (0.81 to 1.08)",
+   "−0.06"
+  ],
+  [
+   "Incident parkinsonism (n = 430; 196 vs 225 events)",
+   "F4 bout-to-bout variability",
+   "0.83 (0.70 to 0.97)",
+   "0.80 (0.69 to 0.92)",
+   "−0.03"
+  ],
+  [
+   "Incident parkinsonism (n = 430; 196 vs 225 events)",
+   "F5 distribution shape and day-to-day variability",
+   "0.73 (0.62 to 0.85)",
+   "0.72 (0.62 to 0.83)",
+   "−0.01"
+  ],
+  [
+   "Incident parkinsonism (n = 430; 196 vs 225 events)",
+   "Physical activity",
+   "0.78 (0.65 to 0.93)",
+   "0.79 (0.67 to 0.93)",
+   "+0.01"
+  ],
+  [
+   "Incident parkinsonism (n = 430; 196 vs 225 events)",
+   "DLGI",
+   "0.84 (0.72 to 0.98)",
+   "0.81 (0.70 to 0.93)",
+   "−0.03"
+  ],
+  [
+   "Incident mobility disability (n = 503; 234 vs 278 events)",
+   "F1 gait quantity",
+   "0.76 (0.66 to 0.88)",
+   "0.74 (0.65 to 0.85)",
+   "−0.02"
+  ],
+  [
+   "Incident mobility disability (n = 503; 234 vs 278 events)",
+   "F2 gait bout characteristics",
+   "0.64 (0.56 to 0.74)",
+   "0.66 (0.58 to 0.76)",
+   "+0.02"
+  ],
+  [
+   "Incident mobility disability (n = 503; 234 vs 278 events)",
+   "F3 within-bout variability",
+   "0.80 (0.70 to 0.92)",
+   "0.85 (0.75 to 0.97)",
    "+0.05"
   ],
   [
-   "Incident mobility disability (n = 500; 232 vs 276 events)",
+   "Incident mobility disability (n = 503; 234 vs 278 events)",
    "F4 bout-to-bout variability",
    "0.70 (0.61 to 0.81)",
    "0.73 (0.65 to 0.83)",
    "+0.03"
   ],
   [
-   "Incident mobility disability (n = 500; 232 vs 276 events)",
-   "F5 distributional structure and stability",
-   "0.61 (0.53 to 0.70)",
-   "0.65 (0.57 to 0.74)",
+   "Incident mobility disability (n = 503; 234 vs 278 events)",
+   "F5 distribution shape and day-to-day variability",
+   "0.63 (0.54 to 0.72)",
+   "0.66 (0.59 to 0.75)",
    "+0.04"
   ],
   [
-   "Incident mobility disability (n = 500; 232 vs 276 events)",
+   "Incident mobility disability (n = 503; 234 vs 278 events)",
    "Physical activity",
-   "0.72 (0.62 to 0.84)",
+   "0.72 (0.61 to 0.84)",
    "0.71 (0.62 to 0.82)",
-   "-0.01"
+   "−0.01"
   ],
   [
-   "Incident mobility disability (n = 500; 232 vs 276 events)",
-   "Sleep",
-   "0.80 (0.70 to 0.93)",
-   "0.86 (0.76 to 0.99)",
-   "+0.06"
-  ],
-  [
-   "Incident mobility disability (n = 500; 232 vs 276 events)",
-   "Circadian rest-activity rhythm",
-   "0.75 (0.64 to 0.87)",
-   "0.79 (0.69 to 0.91)",
-   "+0.04"
-  ],
-  [
-   "Incident mobility disability (n = 500; 232 vs 276 events)",
+   "Incident mobility disability (n = 503; 234 vs 278 events)",
    "DLGI",
    "0.63 (0.55 to 0.72)",
    "0.66 (0.58 to 0.74)",
    "+0.03"
   ],
   [
-   "Incident mobility disability (n = 500; 232 vs 276 events)",
-   "Global Sensor Index",
-   "0.59 (0.52 to 0.68)",
-   "0.62 (0.55 to 0.71)",
-   "+0.03"
-  ],
-  [
-   "Incident cognitive impairment (n = 627; 157 vs 190 events)",
-   "F1 performance",
-   "0.74 (0.62 to 0.88)",
-   "0.76 (0.65 to 0.89)",
-   "+0.02"
-  ],
-  [
-   "Incident cognitive impairment (n = 627; 157 vs 190 events)",
-   "F2 gait quantity",
+   "Incident cognitive impairment (n = 628; 157 vs 190 events)",
+   "F1 gait quantity",
    "0.95 (0.79 to 1.15)",
    "1.01 (0.85 to 1.19)",
    "+0.05"
   ],
   [
-   "Incident cognitive impairment (n = 627; 157 vs 190 events)",
+   "Incident cognitive impairment (n = 628; 157 vs 190 events)",
+   "F2 gait bout characteristics",
+   "0.74 (0.62 to 0.88)",
+   "0.76 (0.65 to 0.89)",
+   "+0.02"
+  ],
+  [
+   "Incident cognitive impairment (n = 628; 157 vs 190 events)",
    "F3 within-bout variability",
    "0.88 (0.74 to 1.03)",
-   "0.91 (0.79 to 1.06)",
+   "0.92 (0.79 to 1.06)",
    "+0.04"
   ],
   [
-   "Incident cognitive impairment (n = 627; 157 vs 190 events)",
+   "Incident cognitive impairment (n = 628; 157 vs 190 events)",
    "F4 bout-to-bout variability",
    "0.90 (0.76 to 1.06)",
    "0.91 (0.78 to 1.05)",
    "+0.01"
   ],
   [
-   "Incident cognitive impairment (n = 627; 157 vs 190 events)",
-   "F5 distributional structure and stability",
+   "Incident cognitive impairment (n = 628; 157 vs 190 events)",
+   "F5 distribution shape and day-to-day variability",
    "0.74 (0.63 to 0.89)",
    "0.75 (0.64 to 0.88)",
    "+0.01"
   ],
   [
-   "Incident cognitive impairment (n = 627; 157 vs 190 events)",
+   "Incident cognitive impairment (n = 628; 157 vs 190 events)",
    "Physical activity",
    "0.79 (0.65 to 0.97)",
    "0.82 (0.69 to 0.97)",
    "+0.02"
   ],
   [
-   "Incident cognitive impairment (n = 627; 157 vs 190 events)",
-   "Sleep",
-   "0.97 (0.82 to 1.14)",
-   "0.98 (0.84 to 1.14)",
-   "+0.01"
-  ],
-  [
-   "Incident cognitive impairment (n = 627; 157 vs 190 events)",
-   "Circadian rest-activity rhythm",
-   "0.84 (0.71 to 1.00)",
-   "0.88 (0.76 to 1.03)",
-   "+0.04"
-  ],
-  [
-   "Incident cognitive impairment (n = 627; 157 vs 190 events)",
+   "Incident cognitive impairment (n = 628; 157 vs 190 events)",
    "DLGI",
    "0.79 (0.66 to 0.95)",
    "0.82 (0.70 to 0.96)",
-   "+0.03"
-  ],
-  [
-   "Incident cognitive impairment (n = 627; 157 vs 190 events)",
-   "Global Sensor Index",
-   "0.76 (0.64 to 0.92)",
-   "0.80 (0.68 to 0.94)",
    "+0.03"
   ]
  ]

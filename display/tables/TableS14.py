@@ -11,8 +11,9 @@ from display.tables._format import num, write
 
 
 def _cell(r):
-    return (f"{num(r['within_slope'], pre=4)} ({num(r['ci_lo'], pre=4)} to "
-            f"{num(r['ci_hi'], pre=4)})")
+    return (f"{num(r['within_slope'], pre=4, half_up=True)} "
+            f"({num(r['ci_lo'], pre=4, half_up=True)} to "
+            f"{num(r['ci_hi'], pre=4, half_up=True)})")
 
 
 def main(paths=None):

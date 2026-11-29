@@ -15,7 +15,7 @@ DASH = "–"
 
 
 def slope(v, lo, hi):
-    return f"{num(v, pre=4)} ({num(lo, pre=4)} to {num(hi, pre=4)})"
+    return f"{num(v, pre=4, half_up=True)} ({num(lo, pre=4, half_up=True)} to {num(hi, pre=4, half_up=True)})"
 
 
 def hr(v, lo, hi):

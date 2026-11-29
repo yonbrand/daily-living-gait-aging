@@ -25,11 +25,11 @@ def main(paths=None):
     for k in ORDER:
         r, q = s.loc[k], c.loc[k]
         rows.append([
-            flabel(k, " "), num(r["within_slope"], pre=4),
-            f"{num(r['ci_lo'], pre=4)} to {num(r['ci_hi'], pre=4)}", pval(r["p"]),
+            flabel(k, " "), num(r["within_slope"], pre=4, half_up=True),
+            f"{num(r['ci_lo'], pre=4, half_up=True)} to {num(r['ci_hi'], pre=4, half_up=True)}", pval(r["p"]),
             f"{int(r['n_subj']):,}", f"{int(r['n_obs']):,}", f"{int(r['n_long']):,}",
-            f"{num(q['curvature'], pre=4)} ({num(q['curv_lo'], pre=4)} to "
-            f"{num(q['curv_hi'], pre=4)})", pval(q["curv_p"])])
+            f"{num(q['curvature'], pre=4, half_up=True)} ({num(q['curv_lo'], pre=4, half_up=True)} to "
+            f"{num(q['curv_hi'], pre=4, half_up=True)})", pval(q["curv_p"])])
     write(rows, paths.tables / "ExtDataTable1.csv")
 
 

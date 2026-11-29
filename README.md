@@ -91,19 +91,19 @@ are listed in [KNOWN_DIFFERENCES.md](KNOWN_DIFFERENCES.md).
 
 | Item | Analysis (`analyses/`) | Display module | Data | Run time |
 |---|---|---|---|---|
-| Figure 1, Supp. Fig. 1 | `within_person` | `display/figures/Fig1.py` | MAP, NHANES | ~30 min (shared) |
-| Figure 2, Supp. Fig. 3 | `within_person` | `display/figures/Fig2.py` | MAP | shared |
-| Figure 3 | `clinic_comparison` | `display/figures/Fig3.py` | MAP | ~6 min |
-| Figure 4, Supp. Fig. 6 | `nhanes_decline_onset` | `display/figures/Fig4.py` | NHANES | 1-3 h |
+| Figure 1 | `within_person`, `nhanes_structure` + one raw recording (config key `map.fig1_recording`) | `display/figures/Fig1.py` | MAP, NHANES | ~2 min |
+| Figure 2 | `within_person` | `display/figures/Fig2.py` | MAP | ~30 min (shared) |
+| Figure 3, Supp. Table 7 | `fig3_nested` | `display/figures/Fig3.py` | MAP | several hours |
+| Figure 4 | `nhanes_decline_onset` | `display/figures/Fig4.py` | NHANES | 1-3 h |
 | Table 1 | `table1_characteristics` | `display/tables/Table1.py` | MAP, NHANES | <1 min |
 | Table 2, Supp. Table 5 | `map_mortality`, `map_incident` | `display/tables/Table2.py` | MAP | ~50 min |
 | Table 3 | `nhanes_mortality` | `display/tables/Table3.py` | NHANES | minutes |
 | Extended Data Fig. 1 | `participant_flow` | `display/figures/ExtDataFig1.py` | MAP | <1 min |
 | Extended Data Fig. 2 | `within_person` | `display/figures/ExtDataFig2.py` | MAP, NHANES | shared |
-| Extended Data Fig. 3 and Supp. Fig. 2 | `within_person` | `display/figures/ExtDataFig3.py` | MAP, NHANES | shared |
+| Extended Data Fig. 3 | `within_person` | `display/figures/ExtDataFig3.py` | MAP, NHANES | shared |
 | Extended Data Fig. 4 | `within_person` | `display/figures/ExtDataFig4.py` | MAP | shared |
-| Supp. Fig. 4 | `within_person` | `display/figures/FigS4.py` | MAP | shared |
-| Supp. Fig. 5 | `within_person` | `display/figures/FigS5.py` | MAP, NHANES | shared |
+| Supp. Fig. 1 | `within_person` | `display/figures/FigS1.py` | MAP | shared |
+| Supp. Fig. 2 | `within_person` | `display/figures/FigS2.py` | NHANES | shared |
 | Extended Data Fig. 5 | `within_person` | `display/figures/ExtDataFig5.py` | MAP, NHANES | shared |
 | Extended Data Fig. 6, Supp. Table 12 | `supermovers` | `ExtDataFig6.py`, `TableS12.py` | MAP | minutes |
 | Supp. Table 1 | (feature lists) | `display/tables/TableS1.py` | MAP | <1 min |

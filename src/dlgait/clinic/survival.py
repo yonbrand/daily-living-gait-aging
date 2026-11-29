@@ -15,7 +15,7 @@ import numpy as np
 import pandas as pd
 
 from dlgait.columns import AGE_COL, CLINIC_REF, COVARS, DEVICE_COL, ID_COL, SEASON_COLS, WEAR_COL
-from dlgait.facets import (DLGI_WEIGHTS, DOMAINS, FACETS, GSI_WEIGHTS, attach_domain_scores,
+from dlgait.facets import (DLGI_WEIGHTS, DOMAINS, FACETS, attach_domain_scores,
                            baseline_pc1, resolve_facets)
 # Cox fits and cross-validated discrimination are shared with the outcome analyses.
 from dlgait.outcomes.cox import (boot_delta_c, c_from_risk, cv_oof_risk,  # noqa: F401
@@ -24,8 +24,9 @@ from dlgait.outcomes.cox import fit_cox as cox  # noqa: F401
 
 DEATH_COL = "age_death"
 COV = ["base_age_c", "msex", "educ"]
-# predictor keys carried on the baseline frame, in the order the original fit them
-PREDICTOR_KEYS = ["MI", "GSI", *FACETS, *DOMAINS]
+# predictor keys carried on the baseline frame, in the order the original fit them; all
+# of them define the common sample (the five facets, the DLGI and physical activity)
+PREDICTOR_KEYS = ["MI", *FACETS, *DOMAINS]
 INCIDENT_OUTCOMES = ["mobility_disability_binary", "cognitive_impairment", "parkinsonism_yn"]
 
 
@@ -128,7 +129,7 @@ def _z(r):
 
 def build_base(df):
     """One row per participant at the first recording: covariates, the raw baseline
-    scores pc_<key>_raw (facets, domains, DLGI, GSI) and the first-recording device."""
+    scores pc_<key>_raw (facets, physical activity, DLGI) and the first-recording device."""
     order = df.sort_values([ID_COL, AGE_COL])
     first = order.groupby(ID_COL).head(1).set_index(ID_COL).copy()
     first["first_age"] = first[AGE_COL]
@@ -153,11 +154,6 @@ def build_base(df):
         ds = dom[f"pc_{k}"].loc[first_idx]
         ds.index = ids
         base[f"pc_{k}_raw"] = ds.reindex(base.index)
-    gsi = [k for k in GSI_WEIGHTS if f"pc_{k}_raw" in base.columns]
-    acc = 0.0
-    for k in gsi:
-        acc = acc + GSI_WEIGHTS[k] * _z(base[f"pc_{k}_raw"])
-    base["pc_GSI_raw"] = acc / sum(GSI_WEIGHTS[k] for k in gsi)
     base[DEVICE_COL] = order.groupby(ID_COL).head(1).set_index(ID_COL)[DEVICE_COL].reindex(
         base.index)
     return base

@@ -94,7 +94,7 @@ def run_structure(paths):
                          ("NHANES 65+", Cc, n_c)):
         f = C.loc[FACETS, FACETS].values
         pairs = f[np.triu_indices(len(FACETS), 1)]
-        cross = C.loc[["PA", "SLEEP", "CIRC"], FACETS].values.ravel()
+        cross = C.loc[["PA"], FACETS].values.ravel()
         summ.append({"cohort": cohort, "n": n, "facet_mean": pairs.mean(),
                      "facet_min": pairs.min(), "facet_max": pairs.max(),
                      "facet_nongait_mean": cross.mean()})

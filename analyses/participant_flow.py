@@ -29,7 +29,7 @@ from dlgait.clinic import comparison as C  # noqa: E402
 from dlgait.clinic import survival as sv  # noqa: E402
 from dlgait.columns import ID_COL, SEASON_COLS  # noqa: E402
 from dlgait.config import load_paths  # noqa: E402
-from dlgait.facets import BLOCKS  # noqa: E402
+from dlgait.facets import REPORTED  # noqa: E402
 
 # printed in the original figure (hard-coded there); compared, never used
 PRINTED = {"cohort_participants": 1023, "cohort_recordings": 2523,
@@ -47,7 +47,7 @@ def counts(paths):
     df, long8, _ = C.load_cohort(paths)
     c = {"cohort_participants": df[ID_COL].nunique(), "cohort_recordings": len(df)}
 
-    scored = df.dropna(subset=[f"pc_{k}" for k in BLOCKS])
+    scored = df.dropna(subset=[f"pc_{k}" for k in REPORTED])
     nrec = scored.groupby(ID_COL).size()
     c.update({"wp_participants": scored[ID_COL].nunique(), "wp_recordings": len(scored),
               "wp_modelled": len(scored.dropna(subset=SEASON_COLS)),

@@ -289,16 +289,11 @@ def cluster_bootstrap_index(strata, psu, rng):
 # --- the ten NHANES blocks ----------------------------------------------------------
 def block_scores(nh, ref_loadings, verbose=False):
     """Facet scores L1-L5 (signs aligned to `ref_loadings`), the DLGI as "MI" (frozen
-    NHANES weights, unit SD), the three non-gait measures and the GSI (frozen NHANES
-    weights on the baseline-SD ruler). `nh` gains the l3cv_* columns in place."""
+    NHANES weights, unit SD) and physical activity. `nh` gains the l3cv_* columns in place."""
     scores, _, _ = build_scores(nh, resolve_facets(nh, verbose=verbose),
                                 ref_loadings=ref_loadings)
     scores = reweight_mi(scores)
     dom, present = attach_domain_scores(nh, verbose=verbose)
     for k in present:
         scores[k] = dom[f"pc_{k}"].reindex(scores.index)
-    blocks = {k: k for k in GSI_WEIGHTS if k in scores.columns}
-    gsi = weighted_index(scores, blocks, {k: NHANES_GSI_WEIGHTS[k] for k in blocks})
-    if gsi is not None:
-        scores["GSI"] = gsi
     return scores

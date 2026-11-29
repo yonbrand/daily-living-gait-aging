@@ -24,8 +24,14 @@ from dlgait.columns import AGE_COL, CLINIC_REF, ID_COL
 from dlgait.stats.lmm import baseline_z
 
 FACETS = ["L1", "L2", "L3", "L4", "L5"]
-DOMAINS = ["PA", "SLEEP", "CIRC"]
+# The paper reports one non-gait comparator, total daily physical activity. Sleep and the
+# circadian rhythm are still extracted (DOMAIN_DEFS keeps their definitions) but are not
+# scored, reported, or used to define any sample.
+DOMAINS = ["PA"]
 BLOCKS = FACETS + DOMAINS
+# Every common sample ("scorable on every wrist-derived measure") is defined on the
+# measures the paper reports: the five facets, the DLGI and physical activity.
+REPORTED = [*FACETS, "MI", "PA"]
 
 CORE4 = ["speed", "cadence", "gait_length_indirect", "regularity_eldernet"]
 L1_METRICS = ["speed", "cadence", "gait_length_indirect", "arm_swing_amplitude",
@@ -200,7 +206,7 @@ def attach_domain_scores(df, id_col=ID_COL, age_col=AGE_COL, prefix="pc_",
     """Score the non-gait measures on a COPY of `df`: gross-outlier guard, baseline
     winsorization at 1%, baseline-fit PC1 oriented on the measure's anchor, unit SD on
     the baseline sample. Returns (df_copy, present_keys)."""
-    defs = DOMAIN_DEFS if defs is None else defs
+    defs = {k: DOMAIN_DEFS[k] for k in DOMAINS} if defs is None else defs
     df = df.copy()
     have = set(df.columns)
     blocks = {k: [c for c in v["cols"] if c in have] for k, v in defs.items()}

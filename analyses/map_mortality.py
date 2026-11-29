@@ -24,9 +24,9 @@ from dlgait.facets import resolve_facets
 from dlgait.outcomes.cox import fit_joint, fit_predictor
 from dlgait.outcomes.scores import MORT_Z, mortality_score_frame
 
-ROWS = ["MI", "L1", "L2", "L3", "L4", "L5", "PA", "SLEEP", "CIRC", "GSI"]
+ROWS = ["MI", "L1", "L2", "L3", "L4", "L5", "PA"]
 JOINTS = {"ALL": ["L1", "L2", "L3", "L4", "L5"],
-          "ALLDOM": ["L1", "L2", "L3", "L4", "L5", "PA", "SLEEP", "CIRC"]}
+          "ALLDOM": ["L1", "L2", "L3", "L4", "L5", "PA"]}
 DEMOG = ["base_age_c", *COVARS]
 
 

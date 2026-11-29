@@ -21,9 +21,11 @@ from dlgait.columns import AGE_COL, ID_COL
 
 MAX_AGE = 79
 # Every block with a reported onset, in table order; one rng is consumed in this order.
-ANALYSIS_KEYS = ["L1", "L2", "L3", "L4", "L5", "PA", "SLEEP", "CIRC", "MI", "GSI"]
-# The pairwise and sex-stratified tests use this order (45 pairs).
-FAMILY_KEYS = ["L1", "L2", "L3", "L4", "L5", "MI", "PA", "SLEEP", "CIRC", "GSI"]
+# The reported measures (five facets, physical activity, DLGI) alone define the common
+# frame.
+ANALYSIS_KEYS = ["L1", "L2", "L3", "L4", "L5", "PA", "MI"]
+# The pairwise and sex-stratified tests use this order (21 pairs).
+FAMILY_KEYS = ["L1", "L2", "L3", "L4", "L5", "MI", "PA"]
 # An onset is drawn only when its bootstrap CI spans <= half the observed age range and
 # the post-onset slope excludes zero.
 BP_CI_MAX_FRAC = 0.50

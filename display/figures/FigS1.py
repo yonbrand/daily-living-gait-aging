@@ -45,6 +45,8 @@ def main(paths=None):
     out = paths.figures / "FigS1.png"
     out.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out, dpi=DPI, bbox_inches="tight")
+    with plt.rc_context({"pdf.fonttype": 42}):          # editable text for the journal
+        fig.savefig(out.with_suffix(".pdf"), bbox_inches="tight")
     plt.close(fig)
     print(f"[fig] {out}")
 

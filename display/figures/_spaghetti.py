@@ -2,9 +2,13 @@
 
 Extended Data Fig. 4 (exemplar=True) is drawn at Nature print size (180 mm wide, Arial
 6-7 pt) as rush_pipeline make_levels_paper_figs.make_exemplar_prospective_fig (debbc20);
-Fig. 2 keeps the manuscript's original canvas. Panels are drawn in the order of `panels`.
+Fig. 2 (six panels) is drawn on the 180 mm measure as rush make_prospective_fig's
+Nature branch (3 x 2, titles wrapped at 34 characters). Panels are drawn in the order
+of `panels`.
 """
 from __future__ import annotations
+
+import textwrap
 
 import numpy as np
 import pandas as pd
@@ -55,13 +59,20 @@ def draw(df, panels, slopes, out_path, subtitles=None, exemplar=False):
 
 
 def _draw(df, panels, slopes, out_path, subtitles, exemplar):
+    nature = False
     if exemplar:
         print_style()
         z = dict(spag=0.4, zero=0.5, line=1.6, title=PRINT_FS["title"],
                  ylab=PRINT_FS["label"], xlab=PRINT_FS["label"])
     else:
         paper_style()
-        z = dict(spag=0.7, zero=0.8, line=3.6, title=11.5, ylab=11, xlab=11)
+        nature = len(panels) in (6, 10)
+        if nature:
+            plt.rcParams.update({"xtick.labelsize": 6, "ytick.labelsize": 6,
+                                 "axes.linewidth": 0.6})
+            z = dict(spag=0.35, zero=0.5, line=1.5, title=7.5, ylab=7, xlab=7)
+        else:
+            z = dict(spag=0.7, zero=0.8, line=3.6, title=11.5, ylab=11, xlab=11)
     xmax = float(np.ceil(df["_years_in_study"].quantile(0.99)))
     show = W.spaghetti_ids(df)
     cser = {k: W.centred_trajectories(df, c) for k, c in panels.items()}
@@ -76,9 +87,10 @@ def _draw(df, panels, slopes, out_path, subtitles, exemplar):
         nrow = int(np.ceil(len(keys) / ncol))
         figsize = (PRINT_W_IN, 1.75 * nrow)
     else:
-        ncol = 3
+        ncol = 5 if len(keys) == 10 else 3
         nrow = int(np.ceil(len(keys) / ncol))
-        figsize = (5.6 * ncol, 4.4 * nrow)
+        figsize = ((180 / 25.4, 4.3 if ncol == 5 else 4.6) if nature
+                   else (5.6 * ncol, 4.4 * nrow))
     fig, axes = plt.subplots(nrow, ncol, figsize=figsize,
                              squeeze=False, sharex=True, sharey=True)
     for i, k in enumerate(keys):
@@ -94,14 +106,21 @@ def _draw(df, panels, slopes, out_path, subtitles, exemplar):
         tt = np.linspace(0, xmax, 50)
         ax.plot(tt, r["within_slope"] * tt, color=COLORS[k], lw=z["line"],
                 solid_capstyle="round", zorder=4)
-        head = W.TITLE[k] + ("\n" + subtitles[k] if subtitles else "")
-        ax.set_title(f"{head}\n{r['within_slope']:+.3f} SD/yr "
-                     f"({r['ci_lo']:+.3f}, {r['ci_hi']:+.3f})",
-                     fontsize=z["title"], color="#222", pad=None if exemplar else 6)
+        stat = (f"{r['within_slope']:+.3f} SD/yr" + ("\n" if nature else " ")
+                + f"({r['ci_lo']:+.3f}, {r['ci_hi']:+.3f})")
+        if nature:     # a 57 mm panel holds about 34 characters at 7.5 pt
+            head = "\n".join(textwrap.wrap(" ".join(W.TITLE[k].split()),
+                                           22 if ncol == 5 else 34,
+                                           break_on_hyphens=False))
+        else:
+            head = W.TITLE[k] + ("\n" + subtitles[k] if subtitles else "")
+        ax.set_title(f"{head}\n{stat}", fontsize=z["title"], color="#222",
+                     pad=None if exemplar else (4 if nature else 6))
         ax.set_xlim(0, xmax)
         ax.set_ylim(ylo, yhi)
         if i % ncol == 0:
-            ax.set_ylabel("within-person change from entry\n"
+            ax.set_ylabel("change from entry (SD)" if nature else
+                          "within-person change from entry\n"
                           "(baseline-SD units, higher = better)",
                           fontsize=z["ylab"])
         if i + ncol >= len(keys):
@@ -110,8 +129,8 @@ def _draw(df, panels, slopes, out_path, subtitles, exemplar):
         ax.spines[["top", "right"]].set_visible(False)
     for j in range(len(keys), nrow * ncol):
         axes[j // ncol][j % ncol].axis("off")
-    fig.tight_layout()
-    if exemplar:
+    fig.tight_layout(pad=0.5 if nature else 1.08)
+    if exemplar or nature:
         save(fig, out_path)
     else:
         out_path.parent.mkdir(parents=True, exist_ok=True)

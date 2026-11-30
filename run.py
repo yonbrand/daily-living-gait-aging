@@ -124,14 +124,27 @@ def run_analyses(paths, have, only=None, scope=None):
         run_step(name, f"analyses.{name}", needs, have, paths)
 
 
-def run_display(paths, have, only=None, scope=None):
+def run_display(paths, have, only=None, scope=None) -> list:
+    """Build each display item; a failing item is reported and skipped so the rest still
+    build. Returns the slots that failed."""
+    import traceback
+
     import matplotlib
+    failed = []
     for slot, module, needs in DISPLAY:
         if (only and slot not in only) or (scope and needs != scope):
             continue
         # each display item starts from the same plotting defaults, whatever ran before
         with matplotlib.rc_context():
-            run_step(slot, module, needs, have, paths)
+            try:
+                run_step(slot, module, needs, have, paths)
+            except Exception:  # noqa: BLE001 - one item must not stop the others
+                traceback.print_exc()
+                print(f"[FAIL] {slot}", flush=True)
+                failed.append(slot)
+    if failed:
+        print(f"display items that failed: {', '.join(failed)}", flush=True)
+    return failed
 
 
 def run_verify(only=None):
@@ -156,15 +169,17 @@ def main() -> int:
     print(f"data available: {', '.join(sorted(have)).upper() or 'none'}")
     if args.command in ("analyses", "all"):
         run_analyses(paths, have, args.only)
+    failed = []
     if args.command in ("display", "all"):
-        run_display(paths, have, args.only)
+        failed = run_display(paths, have, args.only)
     if args.command == "nhanes":
         run_analyses(paths, have, scope={NHANES})
-        run_display(paths, have, scope={NHANES})
-        return run_verify([s for s, _, n in DISPLAY if n == {NHANES} and s.startswith("Table")])
+        failed = run_display(paths, have, scope={NHANES})
+        rc = run_verify([s for s, _, n in DISPLAY if n == {NHANES} and s.startswith("Table")])
+        return rc or int(bool(failed))
     if args.command in ("verify", "all"):
-        return run_verify(args.only)
-    return 0
+        return run_verify(args.only) or int(bool(failed))
+    return int(bool(failed))
 
 
 if __name__ == "__main__":

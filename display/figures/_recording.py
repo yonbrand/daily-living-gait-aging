@@ -14,8 +14,7 @@ import matplotlib.dates as mdates
 import numpy as np
 import pandas as pd
 
-from dlgait.extraction.io_utils import parse_subject_id
-from dlgait.extraction.preprocessing import compute_enmo
+from dlgait.extraction.pure import compute_enmo, parse_subject_id
 
 DEVICE_DIRS = ("axivity", "axivity_2024new", "geneactive")
 TARGET_FS = 30

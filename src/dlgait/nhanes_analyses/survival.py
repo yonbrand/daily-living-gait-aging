@@ -32,13 +32,14 @@ TOPCODE_AGE = 80               # RIDAGEYR 80 means "80 or older"
 BASE = [AGE_COL, "msex", "educ", WEAR_COL]
 DEMOG = [AGE_COL, "msex", "educ"]   # what exists without a recording
 JOINT_KEYS = ["L1", "L2", "L3", "L4", "L5"]
-DOMAINS = ["PA", "SLEEP", "CIRC"]
-MEASURES = ["L1", "L2", "L3", "L4", "L5", "MI", "GSI", *DOMAINS]
+DOMAINS = ["PA"]
+MEASURES = ["L1", "L2", "L3", "L4", "L5", "MI", *DOMAINS]
 
 
 def mortality_frame(paths=None, min_age=MIN_AGE):
     """Block scores (fit on the 20+ cohort) + linked mortality + season, restricted to
-    age >= min_age, follow-up > 0 and complete on all ten blocks."""
+    age >= min_age, follow-up > 0 and complete on every reported measure (five facets,
+    DLGI, physical activity)."""
     from dlgait.config import load_paths
     paths = paths or load_paths()
     nh = load_nhanes(paths, min_age=20)
@@ -48,7 +49,7 @@ def mortality_frame(paths=None, min_age=MIN_AGE):
     lab = pd.read_csv(paths.nhanes.labels).rename(columns={"seqn": ID_COL})
     d = d.merge(lab[[ID_COL, "season_summer"]], on=ID_COL, how="left")
     d = d[(d["time_years"] > 0) & (d[AGE_COL] >= min_age)].copy()
-    blocks = [c for c in [*JOINT_KEYS, "MI", "GSI", *DOMAINS] if c in d.columns]
+    blocks = [c for c in [*JOINT_KEYS, "MI", *DOMAINS] if c in d.columns]
     d = d[d[blocks].notna().all(axis=1)].reset_index(drop=True)
     d["age_topcode"] = (d[AGE_COL] >= TOPCODE_AGE).astype(int)
     return d
@@ -231,7 +232,7 @@ def mortality_table(paths=None, repeats=REPEATS):
     joints = [{**analyze_joint(d, repeats, JOINT_KEYS, covars), "metric": "ALL",
                "label": "All facets (joint)"},
               {**analyze_joint(d, repeats, [*JOINT_KEYS, *DOMAINS], covars),
-               "metric": "ALLDOM", "label": "All facets + non-gait measures (joint)"}]
+               "metric": "ALLDOM", "label": "All facets + physical activity (joint)"}]
     out = pd.concat([tbl, pd.DataFrame([{**j, "rank": len(tbl) + 1 + i}
                                         for i, j in enumerate(joints)])],
                     ignore_index=True)

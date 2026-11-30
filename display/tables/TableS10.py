@@ -1,5 +1,6 @@
-"""Supplementary Table S10: pairwise differences between NHANES breakpoint ages, sorted
-by P. Reads results/nhanes_decline_onset/breakpoint_diff.csv."""
+"""Supplementary Table 10: pairwise differences between NHANES breakpoint ages, sorted
+by P. Reads results/nhanes_decline_onset/breakpoint_diff.csv. P below 0.01 prints
+"<0.01" (the bootstrap resolution); Holm P at 2 dp."""
 from __future__ import annotations
 
 import pandas as pd
@@ -21,7 +22,8 @@ def main(paths=None):
         rows.append([LABEL[r["level_i"]], LABEL[r["level_j"]], f"{r['bp_i']:.0f}",
                      f"{r['bp_j']:.0f}", signed(r["diff_point"], zero_sign=False),
                      f"{signed(r['ci_lo'], False)} to {signed(r['ci_hi'], False)}",
-                     pfmt(r["p"]), pfmt(r["p_holm_all"])])
+                     "<0.01" if r["p"] < 0.01 else pfmt(r["p"]),
+                     f"{r['p_holm_all']:.2f}"])
     write(rows, paths.tables / "TableS10.csv")
 
 

@@ -344,14 +344,7 @@ def _drop_edge_days(df: pd.DataFrame, which: str = 'both') -> pd.DataFrame:
     return df
 
 
-def compute_enmo(acc: np.ndarray) -> np.ndarray:
-    """
-    Compute ENMO (Euclidean Norm Minus One) in milli-g.
-    Assumes calibrated data in 'g' units.
-    """
-    vm = np.linalg.norm(acc, axis=1)
-    enmo = np.clip(vm - 1.0, a_min=0, a_max=None)
-    return enmo * 1000  # Convert to mg
+from dlgait.extraction.pure import compute_enmo  # noqa: E402,F401  (re-exported)
 
 
 def compute_daily_pa(enmo_mg: np.ndarray, target_fs: int = 30):

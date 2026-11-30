@@ -2,9 +2,9 @@
 daily-living gait feature, mortality (5 y) and incident mobility disability (3 y), on
 the clinic-matched cohort.
 
-    python -m analyses.full_feature_benchmark [--boot 200] [--repeats 5] [--workers 12]
+    python -m analyses.full_feature_benchmark [--boot 200] [--repeats 5] [--workers 10]
 Writes results/full_feature_benchmark/{metrics,contrasts,params,boot}.csv. The bootstrap
-(about 3.5 h on 12 workers) is checkpointed in boot.csv and resumes where it stopped.
+(about 4 h on 10 workers) is checkpointed in boot.csv and resumes where it stopped.
 """
 from __future__ import annotations
 
@@ -28,7 +28,7 @@ from dlgait.config import load_paths  # noqa: E402
 PRIMARY = ["C", "D"]      # the Holm family: vs A, both outcomes
 
 
-def main(paths=None, boot=FB.BOOT, repeats=FB.REPEATS, workers=12):
+def main(paths=None, boot=FB.BOOT, repeats=FB.REPEATS, workers=10):
     warnings.simplefilter("ignore")
     paths = paths or load_paths()
     res = paths.results / "full_feature_benchmark"
@@ -88,6 +88,6 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--boot", type=int, default=FB.BOOT)
     ap.add_argument("--repeats", type=int, default=FB.REPEATS)
-    ap.add_argument("--workers", type=int, default=12)
+    ap.add_argument("--workers", type=int, default=10)
     a = ap.parse_args()
     main(boot=a.boot, repeats=a.repeats, workers=a.workers)

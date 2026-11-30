@@ -1,6 +1,6 @@
 {
  "slot": "TableS2",
- "caption": "Supplementary Table 2. Proportion of variance captured by the first principal component within each facet and non-gait measure, in both cohorts, and transfer of the MAP loadings to NHANES. Values are the share of variance the first principal component explains among the metrics assigned to that facet, computed independently within each cohort using the same feature definitions. For the DLGI the value is the share of variance among the five facet scores taken by their first principal component, whose loadings set the DLGI weights, and its congruence compares those five weights. The NHANES lifespan column includes all adults aged 20 and over, including those top-coded at 80. The NHANES column headed 65+ restricts that cohort to the age range MAP covers, so the two are compared at comparable ages; the difference and its 95% confidence interval are MAP minus NHANES 65+, from 1,000 bootstrap resamples of participants. The overlap is partial: NHANES top-codes age at 80 while MAP has a mean age of 83 and extends to 103. Differences are at most 0.03 for the five gait facets; the facet scores were somewhat more closely correlated with one another in MAP, so their first component took a larger share there (0.68 against 0.62). Physical activity is the exception, cohering more tightly in NHANES (0.96 against 0.86); it is the only measure derived from the whole accelerometer signal rather than from detected walking, and it carries just four features, so it is the most sensitive to how each study's device summarizes activity. The last two columns test whether the MAP representation transfers unchanged to NHANES participants aged 65 and over: Tucker's congruence coefficient between the MAP and NHANES loadings, and the correlation between scores computed with MAP loadings and with NHANES loadings.",
+ "caption": "Supplementary Table 2. Proportion of variance captured by the first principal component within each facet and physical activity, in both cohorts, and transfer of the MAP loadings to NHANES. Values are the share of variance the first principal component explains among the metrics assigned to that facet, computed independently within each cohort using the same feature definitions. For the DLGI the value is the share of variance among the five facet scores taken by their first principal component, whose loadings set the DLGI weights, and its congruence compares those five weights. The NHANES lifespan column includes all adults aged 20 and over, including those top-coded at 80. The NHANES column headed 65+ restricts that cohort to the age range MAP covers, so the two are compared at comparable ages; the difference and its 95% confidence interval are MAP minus NHANES 65+, from 1,000 bootstrap resamples of participants. The overlap is partial: NHANES top-codes age at 80 while MAP has a mean age of 83 and extends to 103. Differences are at most 0.03 for the five gait facets; the facet scores were somewhat more closely correlated with one another in MAP, so their first component took a larger share there (0.68 against 0.62). Physical activity is the exception, cohering more tightly in NHANES (0.96 against 0.86); it is the only measure derived from the whole accelerometer signal rather than from detected walking, and it carries just four features, so it is the most sensitive to how each study's device summarizes activity. The last two columns test whether the MAP representation transfers unchanged to NHANES participants aged 65 and over: Tucker's congruence coefficient between the MAP and NHANES loadings, and the correlation between scores computed with MAP loadings and with NHANES loadings.",
  "rows": [
   [
    "Facet or measure",
@@ -13,16 +13,6 @@
    "Score correlation, MAP vs NHANES loadings (65+)"
   ],
   [
-   "Typical performance",
-   "0.51",
-   "0.52",
-   "0.50",
-   "0.01",
-   "-0.01 to 0.03",
-   "0.99",
-   "1.00"
-  ],
-  [
    "Gait quantity",
    "0.80",
    "0.75",
@@ -33,12 +23,22 @@
    "1.00"
   ],
   [
+   "Gait bout characteristics",
+   "0.51",
+   "0.52",
+   "0.50",
+   "0.01",
+   "−0.01 to 0.03",
+   "0.99",
+   "1.00"
+  ],
+  [
    "Within-bout variability",
    "0.62",
    "0.63",
    "0.62",
    "0.01",
-   "-0.01 to 0.03",
+   "−0.01 to 0.03",
    "0.99",
    "1.00"
   ],
@@ -47,18 +47,18 @@
    "0.37",
    "0.43",
    "0.40",
-   "-0.03",
-   "-0.06 to 0.00",
+   "−0.03",
+   "−0.06 to 0.00",
    "0.99",
    "1.00"
   ],
   [
-   "Distributional structure and stability",
+   "Distribution shape and day-to-day variability",
    "0.25",
    "0.36",
    "0.26",
-   "-0.02",
-   "-0.03 to -0.01",
+   "−0.02",
+   "−0.03 to −0.01",
    "0.89",
    "0.95"
   ],
@@ -77,28 +77,8 @@
    "0.86",
    "0.93",
    "0.96",
-   "-0.10",
-   "-0.21 to -0.01",
-   "1.00",
-   "1.00"
-  ],
-  [
-   "Sleep",
-   "0.31",
-   "0.35",
-   "0.31",
-   "0.00",
-   "-0.01 to 0.02",
-   "0.98",
-   "0.99"
-  ],
-  [
-   "Circadian rest-activity rhythm",
-   "0.57",
-   "0.55",
-   "0.60",
-   "-0.02",
-   "-0.04 to 0.00",
+   "−0.10",
+   "−0.21 to −0.01",
    "1.00",
    "1.00"
   ]

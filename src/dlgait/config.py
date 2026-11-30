@@ -22,6 +22,9 @@ class MapPaths:
     radc_long: Path
     radc_cross: Path
     radc_long_followup: Path
+    # Not a path: the <projid>_<visit> of the example recording drawn in Figure 1.
+    # Kept in the gitignored config so no participant identifier is in the code.
+    fig1_recording: str | None = None
 
 
 @dataclass(frozen=True)
@@ -64,6 +67,7 @@ def load_paths(config_file: Path | None = None) -> Paths:
         results=_resolve(c["results_dir"]),
         output=_resolve(c["output_dir"]),
         weights=_resolve(c["weights_dir"]),
-        map=MapPaths(**{k: _resolve(v) for k, v in c["map"].items()}),
+        map=MapPaths(**{k: (v if k == "fig1_recording" else _resolve(v))
+                        for k, v in c["map"].items()}),
         nhanes=NhanesPaths(**{k: _resolve(v) for k, v in c["nhanes"].items()}),
     )

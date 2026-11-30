@@ -11,7 +11,7 @@ from display.tables._onset_format import ROWS, pfmt, signed
 
 HEADER = ["Facet or measure", "Slope before breakpoint (SD per year)",
           "Breakpoint age (years)", "95% CI", "Slope after breakpoint (SD per year)",
-          "Delta AIC vs linear", "Breakpoint shown in Fig. 4", "N",
+          "Delta AIC vs linear", "Breakpoint identifiable", "N",
           "Breakpoint in men (years)", "Breakpoint in women (years)",
           "Men - women (95% CI), P"]
 
@@ -25,8 +25,8 @@ def main(paths=None):
     for k, lab in ROWS:
         r, s = d.loc[k], sx.loc[k]
         rows.append([
-            lab, num(r["slope_before"], 3, pre=4), f"{r['breakpoint']:.0f}",
-            f"{r['bp_ci_lo']:.0f} to {r['bp_ci_hi']:.0f}", num(r["slope_after"], 3, pre=4),
+            lab, num(r["slope_before"], 3, pre=4, half_up=True), f"{r['breakpoint']:.0f}",
+            f"{r['bp_ci_lo']:.0f} to {r['bp_ci_hi']:.0f}", num(r["slope_after"], 3, pre=4, half_up=True),
             f"{r['delta_aic']:.1f}", "yes" if bool(r["onset_identified"]) else "no",
             f"{int(r['n']):,}", f"{s['bp_men']:.0f}", f"{s['bp_women']:.0f}",
             f"{signed(s['diff_point'])} ({signed(s['diff_ci_lo'])} to "

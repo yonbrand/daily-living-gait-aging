@@ -4,15 +4,15 @@
  "rows": [
   [
    "Measure",
-   "NHANES (n = 4,157, 722 deaths)"
+   "NHANES (n = 4,180, 727 deaths)"
   ],
   [
-   "F1  typical performance",
-   "0.45 (0.41–0.49)*"
-  ],
-  [
-   "F2  gait quantity",
+   "F1  gait quantity",
    "0.54 (0.45–0.65)*"
+  ],
+  [
+   "F2  gait bout characteristics",
+   "0.45 (0.41–0.49)*"
   ],
   [
    "F3  within-bout variability",
@@ -23,12 +23,16 @@
    "0.66 (0.56–0.76)*"
   ],
   [
-   "F5  distributional structure and stability",
-   "0.62 (0.55–0.71)*"
+   "F5  distribution shape and day-to-day variability",
+   "0.63 (0.55–0.71)*"
   ],
   [
    "DLGI",
    "0.47 (0.41–0.53)*"
+  ],
+  [
+   "Physical activity",
+   "0.44 (0.37–0.53)*"
   ]
  ]
 }

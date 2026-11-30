@@ -1,6 +1,6 @@
 {
  "slot": "TableS7",
- "caption": "Supplementary Table 7. Reciprocal incremental Cox models for the DLGI and clinic gait speed. Cox models adjusted for age, sex, education, recording season, wear time and accelerometer device; HR per SD of better function; LR P from the nested likelihood-ratio test; cross-validated Harrell's c before and after adding the measure, with bootstrap 95% CI for the change.",
+ "caption": "Supplementary Table 7. Reciprocal incremental Cox models for the DLGI and clinic gait speed. Cox models adjusted for age, sex, education, recording season, valid wear days and accelerometer device; HR per SD of better function; LR P from the nested likelihood-ratio test; cross-validated Harrell's c before and after adding the measure, with bootstrap 95% CI for the change.",
  "rows": [
   [
    "Outcome (n/events)",
@@ -11,68 +11,68 @@
    "Δc (95% CI)"
   ],
   [
-   "All-cause mortality (861/253)",
+   "All-cause mortality (867/258)",
    "DLGI added to clinic gait speed",
    "0.57 (0.48 to 0.67)",
    "<0.001",
-   "0.743 to 0.763",
-   "0.020 (0.004 to 0.036)"
+   "0.741 to 0.762",
+   "0.021 (0.006 to 0.039)"
   ],
   [
-   "All-cause mortality (861/253)",
+   "All-cause mortality (867/258)",
    "Clinic gait speed added to DLGI",
-   "1.00 (0.85 to 1.18)",
-   ">0.99",
-   "0.765 to 0.763",
-   "-0.001 (-0.003 to 0.000)"
+   "1.02 (0.87 to 1.20)",
+   "0.81",
+   "0.764 to 0.762",
+   "−0.002 (−0.008 to 0.005)"
   ],
   [
-   "Incident mobility disability (490/227)",
+   "Incident mobility disability (493/229)",
    "DLGI added to clinic gait speed",
    "0.69 (0.59 to 0.80)",
    "<0.001",
-   "0.718 to 0.744",
-   "0.026 (0.010 to 0.042)"
+   "0.715 to 0.742",
+   "0.027 (0.008 to 0.051)"
   ],
   [
-   "Incident mobility disability (490/227)",
+   "Incident mobility disability (493/229)",
    "Clinic gait speed added to DLGI",
-   "0.83 (0.71 to 0.96)",
-   "0.01",
-   "0.738 to 0.744",
-   "0.006 (-0.002 to 0.015)"
+   "0.83 (0.72 to 0.97)",
+   "0.02",
+   "0.733 to 0.742",
+   "0.009 (−0.004 to 0.026)"
   ],
   [
-   "Incident parkinsonism (407/191)",
+   "Incident parkinsonism (409/191)",
    "DLGI added to clinic gait speed",
    "0.96 (0.81 to 1.13)",
-   "0.61",
-   "0.774 to 0.775",
-   "0.001 (-0.004 to 0.007)"
+   "0.62",
+   "0.772 to 0.772",
+   "0.000 (−0.012 to 0.016)"
   ],
   [
-   "Incident parkinsonism (407/191)",
+   "Incident parkinsonism (409/191)",
    "Clinic gait speed added to DLGI",
    "0.77 (0.64 to 0.94)",
    "0.009",
-   "0.774 to 0.775",
-   "0.001 (-0.009 to 0.011)"
+   "0.771 to 0.772",
+   "0.001 (−0.011 to 0.013)"
   ],
   [
-   "Incident cognitive impairment (603/149)",
+   "Incident cognitive impairment (604/149)",
    "DLGI added to clinic gait speed",
    "0.93 (0.75 to 1.15)",
    "0.49",
-   "0.708 to 0.703",
-   "-0.005 (-0.009 to 0.000)"
+   "0.696 to 0.694",
+   "−0.002 (−0.015 to 0.006)"
   ],
   [
-   "Incident cognitive impairment (603/149)",
+   "Incident cognitive impairment (604/149)",
    "Clinic gait speed added to DLGI",
    "0.76 (0.61 to 0.96)",
    "0.02",
-   "0.700 to 0.703",
-   "0.003 (-0.010 to 0.017)"
+   "0.690 to 0.694",
+   "0.004 (−0.011 to 0.024)"
   ]
  ]
 }

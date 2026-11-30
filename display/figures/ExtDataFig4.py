@@ -6,13 +6,16 @@ from dlgait import within_person as W
 from dlgait.config import load_paths
 from display.figures import _spaghetti as S
 
+# drawn order (rush LEVEL_ORDER_S4, gait_pa): gait quantity first, PA, then the DLGI
+PANELS = ["L2", "L1", "L3", "L4", "L5", "PA", "MI"]
+
 
 def main(paths=None):
     paths = paths or load_paths()
     slopes = S.slope_dict(paths.results / "within_person" / "exemplar_slopes.csv")
     df = S.common_frame(paths)
     panels = {}
-    for k in W.EXEMPLAR_PANELS:
+    for k in PANELS:
         feat, sign = slopes[k]["feature"], int(slopes[k]["sign"])
         if k in ("MI", "GSI"):
             panels[k] = feat

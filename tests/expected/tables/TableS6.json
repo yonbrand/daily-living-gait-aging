@@ -9,31 +9,31 @@
    "Partial r (age, sex, education)"
   ],
   [
-   "Typical performance",
-   "948",
-   "0.59",
-   "0.47"
-  ],
-  [
    "Gait quantity",
-   "948",
+   "945",
    "0.44",
    "0.34"
   ],
   [
+   "Gait bout characteristics",
+   "945",
+   "0.59",
+   "0.48"
+  ],
+  [
    "Within-bout variability",
-   "948",
+   "945",
    "0.43",
    "0.36"
   ],
   [
    "Bout-to-bout variability",
-   "948",
+   "945",
    "0.39",
    "0.33"
   ],
   [
-   "Distributional structure and stability",
+   "Distribution shape and day-to-day variability",
    "945",
    "0.57",
    "0.48"

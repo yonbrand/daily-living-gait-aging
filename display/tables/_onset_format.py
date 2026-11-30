@@ -1,12 +1,9 @@
-"""Labels and number formats shared by Extended Data Table 3 and Supplementary Table S10."""
+"""Labels and number formats shared by Extended Data Table 3 and Supplementary Table 10."""
 from __future__ import annotations
 
-ROWS = [("L1", "F1 performance"), ("L2", "F2 gait quantity"),
-        ("L3", "F3 within-bout variability"), ("L4", "F4 bout-to-bout variability"),
-        ("L5", "F5 distributional structure and stability"),
-        ("PA", "Physical activity"), ("SLEEP", "Sleep"),
-        ("CIRC", "Circadian rest-activity rhythm"), ("MI", "DLGI"),
-        ("GSI", "Global Sensor Index")]
+from display.labels import FACET_ORDER, flabel
+
+ROWS = [(k, flabel(k, " ")) for k in [*FACET_ORDER, "PA", "MI"]]
 LABEL = dict(ROWS)
 
 

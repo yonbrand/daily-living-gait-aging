@@ -1,6 +1,6 @@
-"""Derive the NHANES DLGI and GSI weights: PC1 loadings over the block scores on the
+"""Derive the NHANES DLGI weights: PC1 loadings over the facet scores on the
 NHANES 20+ analytic cohort (N = 8,075; top-coded 80 bin included, the fit has no age
-term), normalized to sum to 1. These are the NHANES_MI_WEIGHTS / NHANES_GSI_WEIGHTS
+term), normalized to sum to 1. These are the NHANES_MI_WEIGHTS
 constants in dlgait.cohorts.nhanes. Writes results/nhanes_index_weights/weights.csv.
 
     python -m analyses.nhanes_index_weights
@@ -27,17 +27,14 @@ def compute(paths=None):
         scores[k] = dom[f"pc_{k}"].values
     lv = {k: k for k in FACETS if k in scores.columns}
     w_dlgi, i_dlgi = pc1_loading_weights(scores, lv)
-    gs = {**lv, **{k: k for k in DOMAINS if k in scores.columns}}
-    w_gsi, i_gsi = pc1_loading_weights(scores, gs)
-    return w_dlgi, i_dlgi, w_gsi, i_gsi
+    return w_dlgi, i_dlgi
 
 
 def main(paths=None):
     warnings.simplefilter("ignore")
     paths = paths or load_paths()
-    w_dlgi, i_dlgi, w_gsi, i_gsi = compute(paths)
-    rows = ([{"index": "DLGI", "block": k, "weight": v, **i_dlgi} for k, v in w_dlgi.items()]
-            + [{"index": "GSI", "block": k, "weight": v, **i_gsi} for k, v in w_gsi.items()])
+    w_dlgi, i_dlgi = compute(paths)
+    rows = [{"index": "DLGI", "block": k, "weight": v, **i_dlgi} for k, v in w_dlgi.items()]
     out = paths.results / "nhanes_index_weights"
     out.mkdir(parents=True, exist_ok=True)
     pd.DataFrame(rows).to_csv(out / "weights.csv", index=False)

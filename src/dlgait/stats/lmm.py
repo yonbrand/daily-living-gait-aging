@@ -20,6 +20,7 @@ from __future__ import annotations
 import warnings
 
 import numpy as np
+import pandas as pd
 import statsmodels.formula.api as smf
 from statsmodels.tools.sm_exceptions import ConvergenceWarning
 
@@ -166,6 +167,31 @@ def fit_aging(df, outcome, adjusters=(), covars=COVARS, use_device=None,
             "ci_lo": ci.loc["age_dev", 0], "ci_hi": ci.loc["age_dev", 1],
             "p": res.pvalues["age_dev"], "model": mtype, "converged": bool(conv),
             "n_obs": len(sub), "n_subj": sub[ID_COL].nunique(), "n_long": n_long}
+
+
+def blup_slopes(df, outcome, covars=COVARS):
+    """Person-specific within-person slopes (fixed age_dev + random age_dev BLUP) from
+    the random-slope model of fit_aging, specified identically. Returns (fixed, Series
+    indexed by participant), or (fixed, None) when the model falls back to a random
+    intercept, and (nan, None) when no model fits."""
+    covars = [c for c in covars if c in df.columns]
+    scov = sensor_covars(df, outcome)
+    need = [outcome, AGE_COL, DEVICE_COL, ID_COL] + list(covars) + list(scov)
+    sub = df[[c for c in need if c in df.columns]].dropna().copy()
+    sub["age_bar"] = sub.groupby(ID_COL)[AGE_COL].transform("mean")
+    sub["age_dev"] = sub[AGE_COL] - sub["age_bar"]
+    sub["_z"] = baseline_z(sub, outcome)
+    scov_term = (" + " + " + ".join(scov)) if scov else ""
+    formula = (f"_z ~ age_dev + age_bar + {' + '.join(covars)} "
+               f"{device_term(sub, outcome)}{scov_term}").strip()
+    res, mtype, _ = fit_within_between(formula, sub)
+    if res is None:
+        return float("nan"), None
+    fixed = res.params["age_dev"]
+    if mtype != "mixedlm_rs":
+        return fixed, None
+    re = pd.DataFrame(res.random_effects).T
+    return fixed, fixed + re["age_dev"]
 
 
 def add_within_between(df, src, prefix):

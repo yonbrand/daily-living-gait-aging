@@ -3,7 +3,7 @@
 #
 # Called by analyses/clinic_bivariate.py, which writes the long input file and reads the
 # result. Usage: Rscript bivariate_slopes.R <input_long.csv> <output.csv>
-# Env:   BOOT_WORKERS (default 20, capped at the core count) parallel workers; the
+# Env:   BOOT_WORKERS (default 10, capped at the core count) parallel workers; the
 #        results do not depend on it.
 #
 # Model, the wrist measure paired with the clinic walk (measure factor m in {clin, wrist}):
@@ -25,7 +25,7 @@ suppressPackageStartupMessages({library(nlme); library(parallel)})
 args <- commandArgs(trailingOnly = TRUE)
 if (length(args) < 2) stop("usage: Rscript bivariate_slopes.R <input.csv> <output.csv>")
 B <- 2000L  # parametric-bootstrap replicates
-WORKERS <- min(as.integer(Sys.getenv("BOOT_WORKERS", "20")), detectCores())
+WORKERS <- min(as.integer(Sys.getenv("BOOT_WORKERS", "10")), detectCores())
 d_all <- read.csv(args[1], stringsAsFactors = FALSE)
 keys <- setdiff(unique(d_all$key), "")
 

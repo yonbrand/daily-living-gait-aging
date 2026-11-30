@@ -24,21 +24,21 @@ from dlgait.cohorts import nhanes as NH
 from dlgait.cohorts.map import load_visits
 from dlgait.columns import (AGE_COL, CLINIC_REF, COVARS, DEVICE_COL, ID_COL,
                             SEASON_COLS, WEAR_COL)
-from dlgait.facets import (DLGI_WEIGHTS, DOMAIN_DEFS, DOMAINS, FACETS, GSI_WEIGHTS,
+from dlgait.facets import (DLGI_WEIGHTS, DOMAIN_DEFS, DOMAINS, FACETS, REPORTED,
                            WINSOR_PREFIX, attach_domain_scores, baseline_pc1,
                            resolve_facets, weighted_index, winsorize_baseline)
 from dlgait.stats.lmm import (add_within_between, baseline_z, fit_aging,
                               fit_within_between, sensor_covars)
 
 # --- measures and labels -----------------------------------------------------------
-MEASURES = [*FACETS, *DOMAINS, "MI", "GSI"]
+MEASURES = [*FACETS, *DOMAINS, "MI"]
 GAIT_PANELS = [*FACETS, "MI"]                 # Fig. 2
-NONGAIT_PANELS = [*DOMAINS, "GSI"]            # Supplementary Fig. S3
 EXEMPLAR_PANELS = [*FACETS, *DOMAINS, "MI"]   # Extended Data Fig. 4 and Supplementary Fig. S5
 
-TITLE = {"L1": "F1  performance", "L2": "F2  gait quantity",
+# Printed names (manuscript numbering: gait quantity is F1); keys stay L1-L5.
+TITLE = {"L1": "F2  gait bout characteristics", "L2": "F1  gait quantity",
          "L3": "F3  within-bout variability", "L4": "F4  bout-to-bout variability",
-         "L5": "F5  distributional structure and stability", "MI": "DLGI",
+         "L5": "F5  distribution shape and day-to-day variability", "MI": "DLGI",
          "GSI": "Global Sensor Index", "PA": "Physical activity", "SLEEP": "Sleep",
          "CIRC": "Circadian rest-activity rhythm"}
 TABLE_LABEL = {k: " ".join(v.split()) for k, v in TITLE.items()}
@@ -55,10 +55,7 @@ EXEMPLARS = {
     "L5": ("dist_gait_length_indirect_shannon_entropy",
            "Shannon entropy of the daily\nstride-length distribution"),
     "MI": ("pc_MI", "PC1-weighted mean of the five gait facets"),
-    "GSI": ("pc_GSI", "PC1-weighted mean of all eight measures"),
     "PA": (WINSOR_PREFIX + "tdpa_median", "total daily physical activity"),
-    "SLEEP": (WINSOR_PREFIX + "rar_sri", "sleep regularity index"),
-    "CIRC": (WINSOR_PREFIX + "rar_m10", "mean activity over the\nmost active 10 hours"),
 }
 
 NHANES_MIN_AGE = 20
@@ -90,24 +87,23 @@ def add_facet_scores(df, verbose=False):
 
 def score_map(df, mi_weights=DLGI_WEIGHTS, verbose=False):
     """Facet, non-gait and index scores on every recording. Returns a copy carrying
-    pc_<block>, pc_MI, pc_GSI and the winsorized non-gait features.
+    pc_<block>, pc_MI and the winsorized physical-activity features.
 
     mi_weights: weights of pc_MI (the DLGI)."""
-    add_facet_scores(df, verbose=verbose)
+    facets = add_facet_scores(df, verbose=verbose)
     pcs = {k: f"pc_{k}" for k in FACETS if f"pc_{k}" in df.columns}
     df["pc_MI"] = weighted_index(df, pcs, mi_weights)
     out, present = attach_domain_scores(df, verbose=verbose)
-    cols = {k: f"pc_{k}" for k in GSI_WEIGHTS if f"pc_{k}" in out.columns}
-    out["pc_GSI"] = weighted_index(out, cols, GSI_WEIGHTS)
+    out.attrs["facets"] = facets            # the facet feature lists behind pc_L1..L5
     out["_years_in_study"] = out[AGE_COL] - out.groupby(ID_COL)[AGE_COL].transform("min")
     return out
 
 
 def common_sample(df):
-    """Recordings scorable on all eight blocks (pc_GSI is NaN wherever any is missing),
-    so every within-person row is fit on one sample. The baseline-SD ruler then comes
-    from this sample too."""
-    return df[df["pc_GSI"].notna()].copy()
+    """Recordings scorable on every reported measure (the five facets, the DLGI and
+    physical activity), so every within-person row is fit on one sample. The baseline-SD
+    ruler then comes from this sample too."""
+    return df[df[[f"pc_{k}" for k in REPORTED]].notna().all(axis=1)].copy()
 
 
 # --- within-person slopes ----------------------------------------------------------
@@ -220,7 +216,7 @@ def exemplar_slopes(df):
     rows = []
     for k in EXEMPLAR_PANELS:
         feat, label = EXEMPLARS[k]
-        if k in ("MI", "GSI"):
+        if k == "MI":
             col, sign = feat, 1
         else:
             col, sign = orient_feature(df, feat, f"pc_{k}")
@@ -300,7 +296,7 @@ def slope_correlates(df):
 
 
 # --- age and sex correlations (Extended Data Fig. 3 and Supplementary Fig. S2) --------------------------
-AGE_SEX_KEYS = [*FACETS, "MI", *DOMAINS, "GSI"]
+AGE_SEX_KEYS = [*FACETS, "MI", *DOMAINS]
 MIN_N = 30
 
 
@@ -360,8 +356,7 @@ def age_sex_map(df_scored):
 
 def age_sex_nhanes(paths=None, min_age=NHANES_MIN_AGE, max_age=NHANES_MAX_AGE):
     """NHANES panel: native facet PC1s (signs from baseline_pc1, no MAP alignment),
-    DLGI on the frozen NHANES weights, native non-gait scores, GSI on the NHANES
-    weights."""
+    DLGI on the frozen NHANES weights, native physical-activity score."""
     nh = NH.load_nhanes(paths, min_age=min_age, verbose=False)
     nh = nh[nh[AGE_COL] <= max_age].copy()
     facets = resolve_facets(nh, verbose=False)
@@ -373,8 +368,6 @@ def age_sex_nhanes(paths=None, min_age=NHANES_MIN_AGE, max_age=NHANES_MAX_AGE):
     dom, present = attach_domain_scores(nh, verbose=False)
     for k in present:
         frame[k] = dom[f"pc_{k}"].reindex(frame.index)
-    g = {k: k for k in [*FACETS, *present] if k in frame.columns}
-    frame["GSI"] = weighted_index(frame, g, {k: NH.NHANES_GSI_WEIGHTS[k] for k in g})
     return age_sex_block(frame, {k: k for k in AGE_SEX_KEYS if k in frame.columns},
                          "NHANES")
 
@@ -399,6 +392,9 @@ def _pc1_unmasked(df, base, cols, orient, ref_load=None):
     pca = PCA(n_components=min(3, len(cols))).fit(zb.values)
     zall = ((df[cols] - mu) / sd).fillna(0.0)
     s = pd.Series(pca.transform(zall.values)[:, 0], index=df.index)
+    # a row with no observed feature is unscored (as baseline_pc1), not set to the mean,
+    # so the matrix is on the same participants as Extended Data Fig. 3
+    s[df[cols].isna().all(axis=1)] = np.nan
     load = dict(zip(cols, pca.components_[0]))
     if orient == "clinic" and CLINIC_REF in df.columns:
         bp = pd.Series(pca.transform(zb.values)[:, 0], index=base.index)
@@ -415,8 +411,8 @@ def _pc1_unmasked(df, base, cols, orient, ref_load=None):
 
 
 def correlation_matrix(df, ref_load=None, nhanes=False):
-    """Complete-case correlation matrix of the five facets, the DLGI, the non-gait
-    measures and the GSI on one row per participant. Returns (C, loadings, n)."""
+    """Complete-case correlation matrix of the five facets, the DLGI and physical
+    activity on one row per participant. Returns (C, loadings, n)."""
     facets = resolve_facets(df, verbose=False)
     base = df if nhanes else df.sort_values(AGE_COL).groupby(ID_COL).head(1)
     orient = "ref" if ref_load else "clinic"
@@ -434,10 +430,7 @@ def correlation_matrix(df, ref_load=None, nhanes=False):
     dom, present = attach_domain_scores(df, verbose=False)
     for k in present:
         df[f"c_{k}"] = dom[f"pc_{k}"].values
-    g = {**cols, **{k: f"c_{k}" for k in present}}
-    gw = ({k: NH.NHANES_GSI_WEIGHTS[k] for k in g} if nhanes else GSI_WEIGHTS)
-    df["c_GSI"] = weighted_index(df, g, gw)
-    names = [k for k in [*FACETS, "MI", *present, "GSI"]]
+    names = [k for k in [*FACETS, "MI", *present]]
     m = df.loc[base.index, [f"c_{k}" for k in names]]
     m = m[m.notna().all(axis=1)]
     C = m.corr()
@@ -533,7 +526,7 @@ def _restandardized_dlgi(scores):
 def xsec_scores(paths, df_map, nhanes_min_age=NHANES_MIN_AGE):
     """Cross-sectional score frames: MAP first recordings (scored on that sample alone)
     and NHANES ages nhanes_min_age-79 refit natively with signs aligned to MAP, restricted
-    to the participants scorable on every block. Returns (map_scores, nhanes_scores, nhanes)."""
+    to the participants scorable on every reported measure. Returns (map_scores, nhanes_scores, nhanes)."""
     warnings.simplefilter("ignore")
     ru = df_map.sort_values(AGE_COL).groupby(ID_COL, sort=False).head(1).reset_index(drop=True)
     ru_f = resolve_facets(ru, verbose=False)
@@ -544,8 +537,10 @@ def xsec_scores(paths, df_map, nhanes_min_age=NHANES_MIN_AGE):
     ru_dom, ru_present = attach_domain_scores(ru, verbose=False)
     for k in ru_present:
         ru_scores[k] = ru_dom[f"pc_{k}"].values
-    g = {k: k for k in [*FACETS, *ru_present] if k in ru_scores.columns}
-    ru_scores["GSI"] = weighted_index(ru_scores, g, GSI_WEIGHTS)
+    # the MAP panel uses the participants whose first recording carries every reported
+    # measure, so its curves share one sample
+    ru_scores = ru_scores[ru_scores[[k for k in REPORTED if k in ru_scores.columns]]
+                          .notna().all(axis=1)].copy()
 
     nh = NH.load_nhanes(paths, min_age=nhanes_min_age, verbose=False)
     nh_f = resolve_facets(nh, verbose=False)
@@ -554,12 +549,8 @@ def xsec_scores(paths, df_map, nhanes_min_age=NHANES_MIN_AGE):
     nh, nh_present = attach_domain_scores(nh, verbose=False)
     for k in nh_present:
         nh_scores[k] = nh[f"pc_{k}"].values
-    g = {k: k for k in [*FACETS, *nh_present] if k in nh_scores.columns}
-    nh_scores["GSI"] = weighted_index(nh_scores, g,
-                                      {k: NH.NHANES_GSI_WEIGHTS[k] for k in g})
-    nh["GSI"] = nh_scores["GSI"].reindex(nh.index)
     nh_scores = nh_scores[nh_scores[AGE_COL] <= NHANES_MAX_AGE]
-    blocks = [k for k in [*FACETS, *nh_present, "GSI"] if k in nh_scores.columns]
+    blocks = [k for k in REPORTED if k in nh_scores.columns]
     keep = nh_scores[blocks].notna().all(axis=1)
     ids = set(nh_scores.loc[keep, ID_COL])
     nh_scores = nh_scores[keep].copy()
@@ -673,17 +664,17 @@ def nhanes_exemplars(nh, nh_scores):
     (selection table, curves)."""
     frame = nh[nh[AGE_COL] <= NHANES_MAX_AGE].copy()
     facets = resolve_facets(frame, verbose=False)
-    lvl = {k: nh_scores[k] for k in [*FACETS, *DOMAINS, "MI", "GSI"]
+    lvl = {k: nh_scores[k] for k in [*FACETS, *DOMAINS, "MI"]
            if k in nh_scores.columns and nh_scores[k].notna().any()}
     members = {k: list(v) for k, v in facets.items()}
-    for k, v in DOMAIN_DEFS.items():
+    for k, v in ((k, DOMAIN_DEFS[k]) for k in DOMAINS):
         members[k] = [WINSOR_PREFIX + c for c in v["cols"]
                       if WINSOR_PREFIX + c in frame.columns]
     sel, curves = [], []
-    for key in [*FACETS, *DOMAINS, "MI", "GSI"]:
+    for key in [*FACETS, *DOMAINS, "MI"]:
         if key not in lvl:
             continue
-        if key in ("MI", "GSI"):
+        if key == "MI":
             col = f"__ex_{key}"
             frame[col] = lvl[key].reindex(frame.index).values
             feat, slope = key, np.nan

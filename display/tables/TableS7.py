@@ -1,5 +1,7 @@
 """Supplementary Table 7: reciprocal incremental Cox models for the DLGI and clinic gait
-speed (full covariate set: c columns are cv_adj_* / delta_c_meas)."""
+speed. HR and LR P from results/clinic_comparison/clinic_incremental.csv (full covariate
+set); the c columns are the fully nested Figure 3 ladder (results/fig3_nested), facet
+scores and DLGI weights refit in every training fold."""
 from __future__ import annotations
 
 import sys
@@ -16,22 +18,27 @@ OUTCOMES = [("mortality", "All-cause mortality"),
             ("mobility_disability_binary", "Incident mobility disability"),
             ("parkinsonism_yn", "Incident parkinsonism"),
             ("cognitive_impairment", "Incident cognitive impairment")]
-CONTRASTS = [("MI_beyond_G8", "DLGI added to clinic gait speed"),
-             ("G8_beyond_MI", "Clinic gait speed added to DLGI")]
+# (contrast, label, nested model without -> with, nested contrast)
+CONTRASTS = [("MI_beyond_G8", "DLGI added to clinic gait speed", "M1", "gi_beyond_clinic"),
+             ("G8_beyond_MI", "Clinic gait speed added to DLGI", "M2", "clinic_beyond_gi")]
 
 
 def main(paths=None):
     paths = paths or load_paths()
     d = pd.read_csv(paths.results / "clinic_comparison" / "clinic_incremental.csv")
+    nest = pd.read_csv(paths.results / "fig3_nested" / "metrics.csv").set_index("outcome")
     rows = [["Outcome (n/events)", "Comparison", "HR per SD (95% CI)", "LR P",
              "Cross-validated c", "Δc (95% CI)"]]
     for key, lab in OUTCOMES:
-        for con, what in CONTRASTS:
+        nr = nest.loc[key]
+        for con, what, without, nk in CONTRASTS:
             r = d[(d.outcome == key) & (d.contrast == con)].iloc[0]
+            if (int(nr["n"]), int(nr["events"])) != (int(r.n), int(r.events)):
+                raise RuntimeError(f"{key}: nested and incremental samples differ")
             rows.append([f"{lab} ({int(r.n)}/{int(r.events)})", what,
                          est_ci(r.HR, r.ci_lo, r.ci_hi, 2), fmt_p(r.lr_p),
-                         f"{r.cv_adj_cov_c_index:.3f} to {r.cv_adj_c_index:.3f}",
-                         est_ci(r.delta_c_meas, r.dcm_lo, r.dcm_hi, 3)])
+                         f"{nr[without + '_c']:.3f} to {nr['M3_c']:.3f}",
+                         est_ci(nr[f"d_{nk}"], nr[f"{nk}_lo"], nr[f"{nk}_hi"], 3)])
     write_table(rows, paths.tables / "TableS7.csv")
 
 

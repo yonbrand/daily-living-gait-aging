@@ -40,7 +40,7 @@ def main(paths=None):
         ["Other", cnt("MAP", "race_other", 1), cnt("NHANES", "race_other", 1)],
         ["Years of education", msd("MAP", "educ"), msd("NHANES", "educ")],
         ["Clinical characteristics", "", ""],
-        ["Body-mass index, kg/m2", msd("MAP", "bmi"), msd("NHANES", "bmi")],
+        ["Body-mass index, kg/m²", msd("MAP", "bmi"), msd("NHANES", "bmi")],
         ["In-clinic gait speed over 8 feet, m/s", msd("MAP", "gait_speed", 2), "not measured"],
         ["MMSE, 0-30", msd("MAP", "mmse"), "not measured"],
         ["Global cognition, z score", msd("MAP", "cogn_global", 2), "not measured"],

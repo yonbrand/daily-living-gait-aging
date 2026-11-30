@@ -5,11 +5,10 @@ from __future__ import annotations
 import pandas as pd
 
 from dlgait.config import load_paths
+from display.labels import FACET_ORDER, name
 from display.tables._outcomes import OUTCOMES, pval, write
 
-ROWS = [("MI", "DLGI"), ("L1", "Typical performance"), ("L2", "Gait quantity"),
-        ("L3", "Within-bout variability"), ("L4", "Bout-to-bout variability"),
-        ("L5", "Distributional structure and stability")]
+ROWS = [(k, name(k)) for k in ["MI", *FACET_ORDER]]
 
 
 def main(paths=None):

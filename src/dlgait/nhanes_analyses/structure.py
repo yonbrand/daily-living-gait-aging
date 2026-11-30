@@ -27,7 +27,7 @@ from dlgait.facets import (DOMAIN_DEFS, WINSOR_PREFIX, baseline_pc1, resolve_fac
 from dlgait.stats.lmm import baseline_z
 
 FACETS5 = ["L1", "L2", "L3", "L4", "L5"]
-DOMAINS = ["PA", "SLEEP", "CIRC"]
+DOMAINS = ["PA"]   # the one non-gait comparator the paper reports
 N_BOOT = 1000
 SEED_BLOCKS = 0          # facet and non-gait share differences
 SEED_DLGI = 20261013     # DLGI share difference

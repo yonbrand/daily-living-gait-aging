@@ -1,181 +1,76 @@
 {
  "slot": "TableS13",
- "caption": "Supplementary Table 13. Facet discrimination when each facet keeps enough components to capture 80% of its variance. The manuscript represents each facet by its first principal component, which captures 80% of gait quantity but only 25% of distributional structure and stability. Here each facet instead keeps the smallest number of components reaching 80% of its baseline variance, pre-specified per facet and held fixed across folds. Loadings are fitted within each training fold and applied to the held-out fold, so no held-out participant contributes to the rotation that scores them. Both columns use the same folds, the same samples and the same covariates, and the change is paired on the same out-of-fold predictions. Cross-validated Harrell’s c charges each additional component its own optimism, so the two columns remain comparable despite differing degrees of freedom.",
+ "caption": "Supplementary Table 13. Facet scores built with equal weights or from the second principal component. Each facet is scored three ways: by its first principal component (primary), by an equal-weighted mean of its standardized metrics, each signed by its first-component loading, and by its second principal component, oriented positively with clinic gait speed. The DLGI is shown for the first-component and equal-weight scores. r is the baseline correlation between the equal-weight and primary scores. Slopes are within-person annual changes in baseline SD units, with 95% confidence intervals, from the random-slope models of Fig. 2. Mortality hazard ratios are per 1 SD higher score, with 95% confidence intervals, from Cox models with the participants and covariates of Table 2.",
  "rows": [
   [
-   "Outcome and facet",
-   "Components",
-   "Cross-validated c, one component",
-   "Cross-validated c, components to 80% variance",
-   "Change (95% CI), P"
+   "Measure",
+   "r, equal weights vs PC1",
+   "Slope, PC1",
+   "Slope, equal weights",
+   "Slope, PC2",
+   "Mortality HR, PC1",
+   "Mortality HR, equal weights",
+   "Mortality HR, PC2"
   ],
   [
-   "All-cause mortality (n = 922, 299 events)",
-   "",
-   "",
-   "",
-   ""
+   "F1 gait quantity",
+   "1.00",
+   "−0.128 (−0.146 to −0.110)",
+   "−0.127 (−0.145 to −0.109)",
+   "−0.048 (−0.071 to −0.024)",
+   "0.57 (0.50–0.66)",
+   "0.58 (0.50–0.67)",
+   "0.94 (0.84–1.06)"
   ],
   [
-   "F1 typical performance",
-   "5 of 24",
-   "0.767",
-   "0.771",
-   "+0.004 (-0.006 to +0.013), P = 0.42"
-  ],
-  [
-   "F2 gait quantity",
-   "2 of 7",
-   "0.763",
-   "0.763",
-   "0.000 (-0.004 to +0.004), P > 0.99"
-  ],
-  [
-   "F3 within-bout variability",
-   "2 of 5",
-   "0.758",
-   "0.756",
-   "-0.001 (-0.003 to +0.000), P = 0.12"
-  ],
-  [
-   "F4 bout-to-bout variability",
-   "5 of 10",
-   "0.757",
-   "0.764",
-   "+0.007 (0.000 to +0.015), P = 0.07"
-  ],
-  [
-   "F5 distributional structure and stability",
-   "7 of 24",
-   "0.773",
-   "0.771",
-   "-0.002 (-0.007 to +0.003), P = 0.52"
-  ],
-  [
-   "Incident parkinsonism (n = 428, 196 events)",
-   "",
-   "",
-   "",
-   ""
-  ],
-  [
-   "F1 typical performance",
-   "5 of 24",
-   "0.776",
-   "0.786",
-   "+0.010 (-0.002 to +0.023), P = 0.11"
-  ],
-  [
-   "F2 gait quantity",
-   "2 of 7",
-   "0.762",
-   "0.759",
-   "-0.003 (-0.008 to +0.001), P = 0.25"
+   "F2 gait bout characteristics",
+   "0.99",
+   "−0.137 (−0.155 to −0.120)",
+   "−0.129 (−0.146 to −0.112)",
+   "−0.060 (−0.086 to −0.033)",
+   "0.59 (0.52–0.68)",
+   "0.61 (0.54–0.70)",
+   "0.83 (0.74–0.93)"
   ],
   [
    "F3 within-bout variability",
-   "2 of 5",
-   "0.762",
-   "0.761",
-   "-0.002 (-0.006 to +0.004), P = 0.54"
+   "0.99",
+   "−0.117 (−0.142 to −0.093)",
+   "−0.113 (−0.137 to −0.088)",
+   "−0.029 (−0.053 to −0.006)",
+   "0.69 (0.61–0.78)",
+   "0.69 (0.61–0.78)",
+   "1.02 (0.92–1.12)"
   ],
   [
    "F4 bout-to-bout variability",
-   "5 of 10",
-   "0.770",
-   "0.776",
-   "+0.006 (-0.005 to +0.019), P = 0.31"
+   "0.98",
+   "−0.118 (−0.140 to −0.095)",
+   "−0.116 (−0.138 to −0.094)",
+   "−0.096 (−0.118 to −0.075)",
+   "0.66 (0.58–0.75)",
+   "0.68 (0.60–0.77)",
+   "0.85 (0.77–0.94)"
   ],
   [
-   "F5 distributional structure and stability",
-   "7 of 24",
-   "0.780",
-   "0.793",
-   "+0.014 (-0.002 to +0.030), P = 0.11"
+   "F5 distribution shape and day-to-day variability",
+   "0.98",
+   "−0.139 (−0.158 to −0.119)",
+   "−0.141 (−0.161 to −0.121)",
+   "−0.039 (−0.063 to −0.014)",
+   "0.59 (0.52–0.66)",
+   "0.59 (0.52–0.67)",
+   "0.90 (0.81–0.99)"
   ],
   [
-   "Incident mobility disability (n = 500, 232 events)",
-   "",
-   "",
-   "",
-   ""
-  ],
-  [
-   "F1 typical performance",
-   "5 of 24",
-   "0.735",
-   "0.731",
-   "-0.003 (-0.016 to +0.008), P = 0.61"
-  ],
-  [
-   "F2 gait quantity",
-   "2 of 7",
-   "0.700",
-   "0.701",
-   "+0.000 (-0.009 to +0.010), P = 0.94"
-  ],
-  [
-   "F3 within-bout variability",
-   "2 of 5",
-   "0.696",
-   "0.708",
-   "+0.013 (+0.000 to +0.024), P = 0.04"
-  ],
-  [
-   "F4 bout-to-bout variability",
-   "5 of 10",
-   "0.711",
-   "0.733",
-   "+0.022 (+0.003 to +0.042), P = 0.03"
-  ],
-  [
-   "F5 distributional structure and stability",
-   "7 of 24",
-   "0.718",
-   "0.736",
-   "+0.019 (-0.001 to +0.037), P = 0.046"
-  ],
-  [
-   "Incident cognitive impairment (n = 627, 157 events)",
-   "",
-   "",
-   "",
-   ""
-  ],
-  [
-   "F1 typical performance",
-   "5 of 24",
-   "0.706",
-   "0.702",
-   "-0.004 (-0.017 to +0.009), P = 0.57"
-  ],
-  [
-   "F2 gait quantity",
-   "2 of 7",
-   "0.691",
-   "0.692",
-   "+0.001 (-0.010 to +0.011), P = 0.87"
-  ],
-  [
-   "F3 within-bout variability",
-   "2 of 5",
-   "0.691",
-   "0.690",
-   "-0.001 (-0.004 to +0.002), P = 0.54"
-  ],
-  [
-   "F4 bout-to-bout variability",
-   "5 of 10",
-   "0.692",
-   "0.694",
-   "+0.002 (-0.014 to +0.018), P = 0.78"
-  ],
-  [
-   "F5 distributional structure and stability",
-   "7 of 24",
-   "0.703",
-   "0.697",
-   "-0.006 (-0.017 to +0.005), P = 0.26"
+   "DLGI",
+   "1.00",
+   "−0.157 (−0.176 to −0.138)",
+   "−0.156 (−0.174 to −0.137)",
+   "–",
+   "0.55 (0.48–0.62)",
+   "0.54 (0.47–0.62)",
+   "–"
   ]
  ]
 }

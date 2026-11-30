@@ -1,0 +1,2 @@
+# Demo expected output is compared byte for byte: keep its line endings exactly as committed
+demo/expected/*.csv -text

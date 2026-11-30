@@ -11,10 +11,9 @@ import pandas as pd  # noqa: E402
 
 from dlgait.clinic.fmt import write_table  # noqa: E402
 from dlgait.config import load_paths  # noqa: E402
+from display.labels import FACET_ORDER, name  # noqa: E402
 
-NAMES = {"L1": "Typical performance", "L2": "Gait quantity",
-         "L3": "Within-bout variability", "L4": "Bout-to-bout variability",
-         "L5": "Distributional structure and stability", "MI": "DLGI"}
+NAMES = {k: name(k) for k in [*FACET_ORDER, "MI"]}
 
 
 def main(paths=None):

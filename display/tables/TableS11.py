@@ -1,15 +1,58 @@
-"""Supplementary Table S11: non-gait measures, the GSI and all-cause mortality in NHANES.
-Reads results/nhanes_mortality/aging_survival_levels.csv."""
+"""Supplementary Table 11: super movers versus age peers at the qualifying visit and in
+annual change (results/supermovers). Parkinsonian signs and mobility disability are
+printed on their original scales (higher = worse), i.e. with the sign of the analysis
+orientation reversed."""
 from __future__ import annotations
 
-from dlgait.config import load_paths
-from display.tables._format import write
-from display.tables._nhanes_mortality import table_rows
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
+
+import pandas as pd  # noqa: E402
+
+from dlgait.clinic.fmt import fmt_p, write_table  # noqa: E402
+from dlgait.config import load_paths  # noqa: E402
+from display.labels import FACET_ORDER, flabel  # noqa: E402
+
+WRIST = {**{k: (flabel(k, " "), "Gait facet") for k in FACET_ORDER},
+         "PA": ("Physical activity", "Non-gait measure"),
+         "MI": ("DLGI (weighted F1-F5)", "Summary index")}
+ORDER = [*FACET_ORDER, "PA", "MI"]
+CLINICAL = {"cogn_global": "Global cognition",
+            "parksc": "Parkinsonian signs (higher = worse)",
+            "rosbsum": "Mobility disability (higher = worse)"}
+
+
+def _ci(lo, hi, dp):
+    return f"{lo:+.{dp}f} to {hi:+.{dp}f}"
 
 
 def main(paths=None):
     paths = paths or load_paths()
-    write(table_rows(paths, ["PA", "SLEEP", "CIRC", "GSI"]), paths.tables / "TableS11.csv")
+    res = paths.results / "supermovers"
+    sl = pd.read_csv(res / "slopes.csv").set_index("key")
+    cl = pd.read_csv(res / "clinical_slopes.csv").set_index("outcome")
+    n_super = int(pd.read_csv(res / "cohort.csv")["n_super"].iloc[0])
+    rows = [["Measure", "Category", "N", "Super movers", "Difference at qualifying visit",
+             "95% CI", "P value", "Difference in annual change", "95% CI", "P value"]]
+    for key in ORDER:
+        r = sl.loc[key]
+        name, cat = WRIST[key]
+        rows.append([name, cat, str(int(r["n_subj"])), str(n_super),
+                     f"{r['entry_diff']:+.2f}", _ci(r["entry_ci_lo"], r["entry_ci_hi"], 2),
+                     fmt_p(r["entry_p"]), f"{r['entry_slope_diff']:+.3f}",
+                     _ci(r["entry_slope_ci_lo"], r["entry_slope_ci_hi"], 3),
+                     fmt_p(r["entry_slope_p"])])
+    for col, name in CLINICAL.items():
+        r = cl.loc[col]
+        s = float(r["sign"])          # back to the original scale
+        lo, hi = sorted([s * r["ci_lo"], s * r["ci_hi"]])
+        slo, shi = sorted([s * r["slope_lo"], s * r["slope_hi"]])
+        rows.append([name, "Clinical", str(int(r["n_subj"])), str(int(r["n_super"])),
+                     f"{s * r['diff']:+.2f}", _ci(lo, hi, 2), fmt_p(r["p"]),
+                     f"{s * r['slope_diff']:+.3f}", _ci(slo, shi, 3), fmt_p(r["slope_p"])])
+    write_table(rows, paths.tables / "TableS11.csv")
 
 
 if __name__ == "__main__":

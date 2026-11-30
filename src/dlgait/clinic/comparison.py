@@ -16,12 +16,12 @@ from dlgait.clinic import survival as sv
 from dlgait.cohorts.map import load_visits
 from dlgait.columns import AGE_COL, CLINIC_REF, COVARS, DEVICE_COL, ID_COL
 from dlgait.config import Paths
-from dlgait.facets import (DLGI_WEIGHTS, FACETS, GSI_WEIGHTS, attach_domain_scores,
+from dlgait.facets import (DLGI_WEIGHTS, FACETS, REPORTED, attach_domain_scores,
                            baseline_pc1, resolve_facets, weighted_index)
 from dlgait.stats.lmm import fit_aging
 
 ANCHOR = "G8"
-WRIST = FACETS + ["MI", "GSI"]
+WRIST = FACETS + ["MI"]
 OUTCOME_ORDER = ["mortality", "mobility_disability_binary", "parkinsonism_yn",
                  "cognitive_impairment"]
 # (contrast, anchor keys, added keys): each measure alone, and each beyond the other
@@ -43,8 +43,6 @@ def load_cohort(paths: Paths):
     for k in present:
         df[f"pc_{k}"] = dom[f"pc_{k}"].reindex(df.index)
     df["pc_MI"] = weighted_index(df, {k: f"pc_{k}" for k in FACETS}, DLGI_WEIGHTS)
-    df["pc_GSI"] = weighted_index(
-        df, {k: f"pc_{k}" for k in GSI_WEIGHTS if f"pc_{k}" in df.columns}, GSI_WEIGHTS)
     df["pc_G8"] = df[CLINIC_REF]
     base8 = (df.sort_values(AGE_COL).groupby(ID_COL).head(1)
              .loc[lambda f: f[CLINIC_REF].notna()].copy())
@@ -54,8 +52,9 @@ def load_cohort(paths: Paths):
 
 def correlations(base8):
     """Pearson, Spearman and partial (age, sex, education) correlation of each wrist
-    score with clinic gait speed at baseline."""
-    d = base8.copy()
+    score with clinic gait speed at baseline, on one sample: the participants scorable on
+    every reported measure (five facets, DLGI, physical activity)."""
+    d = base8[base8[[f"pc_{k}" for k in REPORTED]].notna().all(axis=1)].copy()
     d["_age"] = d[AGE_COL]
     cov = ["_age"] + COVARS
     rows = []

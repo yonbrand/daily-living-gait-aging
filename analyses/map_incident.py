@@ -29,7 +29,7 @@ from dlgait.outcomes.scores import COV, PREDICTORS, prepare_base, raw_col
 from dlgait.outcomes.survival import INCIDENT_OUTCOMES, ONSET_RULES, incident_sample
 
 JOINTS = {"ALL": ["L1", "L2", "L3", "L4", "L5"],
-          "ALLDOM": ["L1", "L2", "L3", "L4", "L5", "PA", "SLEEP", "CIRC"]}
+          "ALLDOM": ["L1", "L2", "L3", "L4", "L5", "PA"]}
 
 
 def load_cohort(paths):

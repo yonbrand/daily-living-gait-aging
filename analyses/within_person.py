@@ -59,7 +59,9 @@ def run_change_in_rate(paths):
             raise RuntimeError(f"{k}: change-in-rate model did not fit")
         rows.append({"measure": k, **r})
     pd.DataFrame(rows).to_csv(_out(paths) / "change_in_rate.csv", index=False)
-    corr, n = W.slope_correlates(full)
+    # scores fitted on the full frame, slopes on the common sample (the 649 with two or
+    # more scorable recordings)
+    corr, n = W.slope_correlates(common)
     corr.to_csv(_out(paths) / "slope_correlates.csv", index=False)
     print(f"[correlates] participants with a slope: {n}")
 
@@ -94,7 +96,7 @@ def run_structure(paths):
                          ("NHANES 65+", Cc, n_c)):
         f = C.loc[FACETS, FACETS].values
         pairs = f[np.triu_indices(len(FACETS), 1)]
-        cross = C.loc[["PA", "SLEEP", "CIRC"], FACETS].values.ravel()
+        cross = C.loc[["PA"], FACETS].values.ravel()
         summ.append({"cohort": cohort, "n": n, "facet_mean": pairs.mean(),
                      "facet_min": pairs.min(), "facet_max": pairs.max(),
                      "facet_nongait_mean": cross.mean()})

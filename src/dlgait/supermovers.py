@@ -22,7 +22,7 @@ import pandas as pd
 import statsmodels.formula.api as smf
 
 from dlgait.columns import AGE_COL, CLINIC_REF, DEVICE_COL, ID_COL
-from dlgait.facets import (DLGI_WEIGHTS, GSI_WEIGHTS, attach_domain_scores, baseline_pc1,
+from dlgait.facets import (DLGI_WEIGHTS, attach_domain_scores, baseline_pc1,
                            resolve_facets, weighted_index)
 from dlgait.stats.lmm import baseline_z, sensor_covars
 
@@ -31,15 +31,15 @@ SD_THRESHOLD = 1.5
 DEMENTIA_COL = "dementia"
 MIN_BOUTS = 10
 BOUT_COUNT_COL = "n_bouts"
-SCORE_ORDER = ["L1", "L2", "L3", "L4", "L5", "MI", "PA", "SLEEP", "CIRC", "GSI"]
-FIG_ORDER = ["L1", "L2", "L3", "L4", "L5", "PA", "SLEEP", "CIRC", "MI", "GSI"]
+SCORE_ORDER = ["L1", "L2", "L3", "L4", "L5", "MI", "PA"]
+FIG_ORDER = ["L2", "L1", "L3", "L4", "L5", "PA", "MI"]   # panels; gait quantity is F1
 # (column, sign): clinical measures oriented higher = better before standardizing
 CLINICAL_SLOPE = [("cogn_global", +1), ("motor10", +1), ("parksc", -1), ("rosbsum", -1)]
 COVARS_CLINICAL = ["index_age", "C(msex)", "educ"]
 
 
 def build_scores(df):
-    """Attach the ten scores on the full-cohort baseline-SD ruler; returns (df, cols)."""
+    """Attach the seven scores on the full-cohort baseline-SD ruler; returns (df, cols)."""
     facets = resolve_facets(df, verbose=False)
     pc = {}
     for k, cols in facets.items():
@@ -50,8 +50,6 @@ def build_scores(df):
     df, domains = attach_domain_scores(df, verbose=False)
     for k in domains:
         pc[k] = f"pc_{k}"
-    df["pc_GSI"] = weighted_index(df, pc, GSI_WEIGHTS)
-    pc["GSI"] = "pc_GSI"
     for col in pc.values():
         df[col] = baseline_z(df, col)
     return df, {k: pc[k] for k in SCORE_ORDER}

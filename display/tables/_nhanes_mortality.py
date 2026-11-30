@@ -1,16 +1,11 @@
-"""Shared writer for Table 3 and Supplementary Table S11 (NHANES mortality hazard
-ratios, BH-FDR across the tests of each table)."""
+"""Writer for Table 3 (NHANES mortality hazard ratios, BH-FDR across the tests of the
+table)."""
 from __future__ import annotations
 
 import pandas as pd
 
 from dlgait.nhanes_analyses.survival import bh
-
-NAME = {"L1": "F1  typical performance", "L2": "F2  gait quantity",
-        "L3": "F3  within-bout variability", "L4": "F4  bout-to-bout variability",
-        "L5": "F5  distributional structure and stability", "MI": "DLGI",
-        "PA": "Physical activity", "SLEEP": "Sleep",
-        "CIRC": "Circadian rest-activity rhythm", "GSI": "Global Sensor Index"}
+from display.labels import flabel
 
 
 def cell(hr, lo, hi, q):
@@ -25,5 +20,5 @@ def table_rows(paths, keys):
     first = m.iloc[0]
     rows = [["Measure", f"NHANES (n = {int(first['n']):,}, {int(first['deaths'])} deaths)"]]
     for k, r in hr.iterrows():
-        rows.append([NAME[k], cell(r["hr_per_sd"], r["hr_lo"], r["hr_hi"], r["q_bh"])])
+        rows.append([flabel(k), cell(r["hr_per_sd"], r["hr_lo"], r["hr_hi"], r["q_bh"])])
     return rows

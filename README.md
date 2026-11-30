@@ -53,7 +53,10 @@ environment with the analysis packages and the repository (51 s for the environm
 80 s for the pinned packages, with a warm package cache), after which `python run.py
 demo` passed in a fresh clone. The extraction packages (PyTorch with CUDA and its
 dependencies, about 2.5 GB) were not timed; on a typical connection they add an
-estimated 5-15 minutes.
+estimated 5-15 minutes. They are needed only for feature extraction: the analyses and
+every display item run without them, except that Figure 1 reads its raw example
+recording with `actipy` (from the extraction block; it needs Java). Without `actipy`,
+Figure 1 is reported as failed and every other item is still built.
 
 ```bash
 conda env create -f environment.yml      # Python 3.10, pinned versions used for the paper
@@ -110,8 +113,10 @@ python run.py display  --only Table2 Fig2
 python run.py verify       # compare every table cell with the manuscript
 ```
 
-Steps whose inputs are absent are skipped with a message. The full run takes several
-hours, dominated by the bootstrap analyses (see the table below).
+Steps whose inputs are absent are skipped with a message. A display item that fails is
+reported and skipped, the remaining items are still built, and the command exits non-zero
+listing the failed items. The full run takes about 5 hours, dominated by the bootstrap
+analyses (see the table below).
 
 ### 3. Verification
 
@@ -126,12 +131,12 @@ are listed in [KNOWN_DIFFERENCES.md](KNOWN_DIFFERENCES.md).
 | Item | Analysis (`analyses/`) | Display module | Data | Run time |
 |---|---|---|---|---|
 | Figure 1 | `within_person`, `nhanes_structure` + one raw recording (config key `map.fig1_recording`) | `display/figures/Fig1.py` | MAP, NHANES | ~2 min |
-| Figure 2 | `within_person` | `display/figures/Fig2.py` | MAP | ~22 min (shared) |
-| Figure 3, Supp. Table 7 | `fig3_nested` (and `clinic_comparison` for Supp. Table 7) | `Fig3.py`, `TableS7.py` | MAP | ~10 min |
-| Figure 4 | `nhanes_decline_onset` | `display/figures/Fig4.py` | NHANES | ~30 min |
+| Figure 2 | `within_person` | `display/figures/Fig2.py` | MAP | ~19 min (shared) |
+| Figure 3, Supp. Table 7 | `fig3_nested` (and `clinic_comparison` for Supp. Table 7) | `Fig3.py`, `TableS7.py` | MAP | ~7 min (+6 min `clinic_comparison`) |
+| Figure 4 | `nhanes_decline_onset` | `display/figures/Fig4.py` | NHANES | ~27 min |
 | Table 1 | `table1_characteristics` | `display/tables/Table1.py` | MAP, NHANES | <1 min |
-| Table 2 | `map_mortality`, `map_incident` | `display/tables/Table2.py` | MAP | ~25 min |
-| Table 3 | `nhanes_mortality` | `display/tables/Table3.py` | NHANES | ~45 min |
+| Table 2 | `map_mortality`, `map_incident` | `display/tables/Table2.py` | MAP | ~20 min |
+| Table 3 | `nhanes_mortality` | `display/tables/Table3.py` | NHANES | ~43 min |
 | Extended Data Fig. 1 | `participant_flow` | `display/figures/ExtDataFig1.py` | MAP | <1 min |
 | Extended Data Fig. 2 | `within_person` | `display/figures/ExtDataFig2.py` | MAP, NHANES | shared |
 | Extended Data Fig. 3 | `within_person` | `display/figures/ExtDataFig3.py` | MAP, NHANES | shared |
@@ -141,25 +146,26 @@ are listed in [KNOWN_DIFFERENCES.md](KNOWN_DIFFERENCES.md).
 | Supp. Fig. 1 | `within_person` | `display/figures/FigS1.py` | MAP | shared |
 | Supp. Fig. 2 | `within_person` | `display/figures/FigS2.py` | NHANES | shared |
 | Extended Data Table 1, Supp. Tables 4 and 14 | `within_person` | `ExtDataTable1.py`, `TableS4.py`, `TableS14.py` | MAP | shared |
-| Extended Data Table 2 | `clinical_utility` | `ExtDataTable2.py` | MAP | ~20 min |
-| Extended Data Table 3, Supp. Table 10 | `nhanes_decline_onset`, `nhanes_breakpoint_sex`, `nhanes_breakpoint_diff` | `ExtDataTable3.py`, `TableS10.py` | NHANES | ~30-40 min each |
+| Extended Data Table 2 | `clinical_utility` | `ExtDataTable2.py` | MAP | ~18 min |
+| Extended Data Table 3, Supp. Table 10 | `nhanes_decline_onset`, `nhanes_breakpoint_sex`, `nhanes_breakpoint_diff` | `ExtDataTable3.py`, `TableS10.py` | NHANES | ~27-44 min each |
 | Supp. Table 1 | (feature lists) | `display/tables/TableS1.py` | MAP | <1 min |
-| Supp. Table 2 | `nhanes_structure` | `display/tables/TableS2.py` | MAP, NHANES | ~15 min |
-| Supp. Table 3 | `pct_declining` | `TableS3.py` | MAP | ~5 min |
+| Supp. Table 2 | `nhanes_structure` | `display/tables/TableS2.py` | MAP, NHANES | ~13 min |
+| Supp. Table 3 | `pct_declining` | `TableS3.py` | MAP | ~3 min |
 | Supp. Table 5 | `map_mortality`, `map_incident`, `nhanes_mortality` | `TableS5.py` | MAP, NHANES | shared |
 | Supp. Table 6 | `clinic_comparison` | `TableS6.py` | MAP | ~6 min |
-| Supp. Table 8 | `full_feature_benchmark` | `TableS8.py` | MAP | ~4 h |
-| Supp. Table 9 | `incremental_ladder` | `TableS9.py` | MAP | ~5 min |
+| Supp. Table 8 | `full_feature_benchmark` | `TableS8.py` | MAP | ~3.9 h |
+| Supp. Table 9 | `incremental_ladder` | `TableS9.py` | MAP | ~6 min |
 | Supp. Table 12 | `multipc_sensitivity` | `TableS12.py` | MAP | ~4 min |
-| Supp. Table 13 | `pc1_sensitivity` | `TableS13.py` | MAP | ~20 min |
+| Supp. Table 13 | `pc1_sensitivity` | `TableS13.py` | MAP | ~18 min |
 | Supp. Table 15 | `map_incident` (both onset rules) | `TableS15.py` | MAP | shared |
 | Supp. Table 16 | `ph_timesplit` | `TableS16.py` | MAP | <1 min |
-| Results: DLGI vs clinic decline, r | `clinic_bivariate` (R) | (text only) | MAP | ~2.5 h (10 workers) |
-| Methods: breakpoints without adults under 40 | `nhanes_onset_age40` | (text only) | NHANES | ~12 min |
+| Results: DLGI vs clinic decline, r | `clinic_bivariate` (R) | (text only) | MAP | ~47 min (10 workers) |
+| Methods: breakpoints without adults under 40 | `nhanes_onset_age40` | (text only) | NHANES | ~13 min |
 
-Run times were measured on the hardware above during the re-run for the submitted
-manuscript, with two analyses running at a time; a full `python run.py all` takes about
-9-10 hours.
+Run times were measured on the hardware above in a fresh clone and a fresh environment
+(30 Nov 2026), with two analyses running at a time: the analyses took 5 h 03 min, of which
+`full_feature_benchmark` alone took 3.9 h, and all display items about 2.5 min. A full
+`python run.py all` therefore takes about 5 hours.
 
 ## Repository layout
 

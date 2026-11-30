@@ -27,9 +27,9 @@ from dlgait.config import load_paths  # noqa: E402
 
 MAP, NHANES = "map", "nhanes"
 
-# (module, data needed), in dependency order. Long runs: within_person ~30 min,
-# map_incident ~45 min, clinical_utility, fig3_nested and full_feature_benchmark several hours,
-# the three NHANES onset bootstraps 1-3 h each.
+# (module, data needed), in dependency order. Long runs (measured 30 Nov 2026, README table):
+# full_feature_benchmark ~3.9 h, clinic_bivariate ~47 min, nhanes_mortality and the NHANES
+# breakpoint bootstraps ~27-44 min each, within_person ~19 min, fig3_nested ~7 min.
 ANALYSES = [
     ("within_person", {MAP, NHANES}),
     ("map_mortality", {MAP}),

@@ -1,6 +1,6 @@
 {
  "slot": "ExtDataTable1",
- "caption": "Extended Data Table 1. Within-person aging of wrist-derived mobility measures in MAP. Annual slopes were estimated using linear mixed-effects models adjusted for sex, education, device, valid wear days and recording season and are expressed in baseline SD units per year. Models included 1,011 participants and 2,491 of the 2,523 recordings, restricted to the visits carrying every wrist-derived score so that every row is estimated on one sample. The change in rate is the quadratic term: a negative value means the decline itself steepens over follow-up. For gait bout characteristics it corresponds to the annual decline steepening from about 0.09 to 0.16 SD per year between the 10th and 90th percentile of follow-up. Curvature is informed only by the 384 participants with three or more recordings, since a curve cannot be fitted to two points.",
+ "caption": "Extended Data Table 1. Within-person aging of wrist-derived mobility measures in MAP. Annual slopes were estimated using linear mixed-effects models adjusted for sex, education, device, valid wear days and recording season and are expressed in baseline SD units per year. Models included 1,011 participants and 2,491 of the 2,523 recordings, restricted to the visits carrying every wrist-derived score so that every row is estimated on one sample. The change in rate is the quadratic term: a negative value means the decline itself steepens over follow-up. For gait bout characteristics it corresponds to the annual decline steepening from about 0.09 to 0.16 SD per year between the 10th and 90th percentile of follow-up. Curvature is informed only by the 384 participants with three or more recordings, since a curve cannot be fitted to two points. P values are two-sided Wald tests from the mixed-effects models, unadjusted for multiplicity.",
  "rows": [
   [
    "Facet or measure",
@@ -21,7 +21,7 @@
    "1,011",
    "2,491",
    "649",
-   "−0.011 (−0.016 to −0.005)",
+   "−0.010 (−0.015 to −0.004)",
    "<0.001"
   ],
   [
@@ -33,7 +33,7 @@
    "2,491",
    "649",
    "−0.007 (−0.012 to −0.002)",
-   "0.004"
+   "0.006"
   ],
   [
    "F3 within-bout variability",
@@ -43,7 +43,7 @@
    "1,011",
    "2,491",
    "649",
-   "−0.014 (−0.021 to −0.007)",
+   "−0.013 (−0.021 to −0.006)",
    "<0.001"
   ],
   [
@@ -55,7 +55,7 @@
    "2,491",
    "649",
    "−0.003 (−0.010 to 0.004)",
-   "0.34"
+   "0.47"
   ],
   [
    "F5 distribution shape and day-to-day variability",
@@ -65,8 +65,8 @@
    "1,011",
    "2,491",
    "649",
-   "0.000 (−0.006 to 0.006)",
-   "0.91"
+   "−0.001 (−0.007 to 0.005)",
+   "0.86"
   ],
   [
    "Physical activity",
@@ -77,7 +77,7 @@
    "2,491",
    "649",
    "−0.006 (−0.012 to 0.000)",
-   "0.05"
+   "0.06"
   ],
   [
    "DLGI",
@@ -87,8 +87,8 @@
    "1,011",
    "2,491",
    "649",
-   "−0.009 (−0.015 to −0.004)",
-   "<0.001"
+   "−0.009 (−0.014 to −0.003)",
+   "0.002"
   ]
  ]
 }

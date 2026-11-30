@@ -36,7 +36,7 @@ from dlgait.columns import AGE_COL, ID_COL, SEASON_COLS  # noqa: E402
 from dlgait.config import load_paths  # noqa: E402
 from dlgait.facets import REPORTED  # noqa: E402
 
-# printed in the manuscript's figure (gait_facets_29_11; hard-coded there); compared,
+# printed in the manuscript's figure (gait_facets_29_11b; hard-coded there); compared,
 # never used
 PRINTED = {"cohort_participants": 1023, "cohort_recordings": 2523,
            "wp_excluded": 12, "wp_participants": 1011, "wp_recordings": 2492,

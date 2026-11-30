@@ -22,10 +22,10 @@
  },
  {
   "section": "Abstract",
-  "sentence": "On average, all facets declined longitudinally, and the DLGI declined in 80% of participants with repeated recordings.",
-  "number": "80",
+  "sentence": "On average, all facets declined longitudinally, and the DLGI declined in 78% of participants with repeated recordings.",
+  "number": "78",
   "occurrence": 0,
-  "source": "results/pct_declining/pct_declining.csv: 2+ recordings pct_neg_MI 78.12 -> 78; MISMATCH manuscript 80 (rush _pct_declining.py builds the DLGI with gsi_weighted; discrepancy 1)"
+  "source": "results/pct_declining/pct_declining.csv: 2+ recordings pct_neg_MI 78.12 -> 78"
  },
  {
   "section": "Abstract",
@@ -358,70 +358,70 @@
  },
  {
   "section": "Results",
-  "sentence": "Among the 649 participants with repeated recordings, 80% had a negative individual slope for the DLGI and 67–79% for each facet; 36% declined on all five facets, 58% on at least four and 2% on none (Supplementary Table 3).",
+  "sentence": "Among the 649 participants with repeated recordings, 78% had a negative individual slope for the DLGI and 67–79% for each facet; 36% declined on all five facets, 58% on at least four and 2% on none (Supplementary Table 3).",
   "number": "649",
   "occurrence": 0,
   "source": "results/pct_declining/pct_declining.csv: 2+ recordings n 649"
  },
  {
   "section": "Results",
-  "sentence": "Among the 649 participants with repeated recordings, 80% had a negative individual slope for the DLGI and 67–79% for each facet; 36% declined on all five facets, 58% on at least four and 2% on none (Supplementary Table 3).",
-  "number": "80",
+  "sentence": "Among the 649 participants with repeated recordings, 78% had a negative individual slope for the DLGI and 67–79% for each facet; 36% declined on all five facets, 58% on at least four and 2% on none (Supplementary Table 3).",
+  "number": "78",
   "occurrence": 0,
-  "source": "results/pct_declining/pct_declining.csv: 2+ recordings pct_neg_MI 78.12 -> 78; MISMATCH manuscript 80 (discrepancy 1)"
+  "source": "results/pct_declining/pct_declining.csv: 2+ recordings pct_neg_MI 78.12 -> 78"
  },
  {
   "section": "Results",
-  "sentence": "Among the 649 participants with repeated recordings, 80% had a negative individual slope for the DLGI and 67–79% for each facet; 36% declined on all five facets, 58% on at least four and 2% on none (Supplementary Table 3).",
+  "sentence": "Among the 649 participants with repeated recordings, 78% had a negative individual slope for the DLGI and 67–79% for each facet; 36% declined on all five facets, 58% on at least four and 2% on none (Supplementary Table 3).",
   "number": "67",
   "occurrence": 0,
   "source": "results/pct_declining/pct_declining.csv: 2+ recordings min pct_neg over L1-L5 (L4 67.49)"
  },
  {
   "section": "Results",
-  "sentence": "Among the 649 participants with repeated recordings, 80% had a negative individual slope for the DLGI and 67–79% for each facet; 36% declined on all five facets, 58% on at least four and 2% on none (Supplementary Table 3).",
+  "sentence": "Among the 649 participants with repeated recordings, 78% had a negative individual slope for the DLGI and 67–79% for each facet; 36% declined on all five facets, 58% on at least four and 2% on none (Supplementary Table 3).",
   "number": "79",
   "occurrence": 0,
   "source": "results/pct_declining/pct_declining.csv: 2+ recordings max pct_neg over L1-L5 (L1 78.58)"
  },
  {
   "section": "Results",
-  "sentence": "Among the 649 participants with repeated recordings, 80% had a negative individual slope for the DLGI and 67–79% for each facet; 36% declined on all five facets, 58% on at least four and 2% on none (Supplementary Table 3).",
+  "sentence": "Among the 649 participants with repeated recordings, 78% had a negative individual slope for the DLGI and 67–79% for each facet; 36% declined on all five facets, 58% on at least four and 2% on none (Supplementary Table 3).",
   "number": "36",
   "occurrence": 0,
   "source": "results/pct_declining/pct_declining.csv: 2+ recordings pct_ge5_facets_neg 35.59"
  },
  {
   "section": "Results",
-  "sentence": "Among the 649 participants with repeated recordings, 80% had a negative individual slope for the DLGI and 67–79% for each facet; 36% declined on all five facets, 58% on at least four and 2% on none (Supplementary Table 3).",
+  "sentence": "Among the 649 participants with repeated recordings, 78% had a negative individual slope for the DLGI and 67–79% for each facet; 36% declined on all five facets, 58% on at least four and 2% on none (Supplementary Table 3).",
   "number": "58",
   "occurrence": 0,
   "source": "results/pct_declining/pct_declining.csv: 2+ recordings pct_ge4_facets_neg 58.24"
  },
  {
   "section": "Results",
-  "sentence": "Among the 649 participants with repeated recordings, 80% had a negative individual slope for the DLGI and 67–79% for each facet; 36% declined on all five facets, 58% on at least four and 2% on none (Supplementary Table 3).",
+  "sentence": "Among the 649 participants with repeated recordings, 78% had a negative individual slope for the DLGI and 67–79% for each facet; 36% declined on all five facets, 58% on at least four and 2% on none (Supplementary Table 3).",
   "number": "2",
   "occurrence": 0,
   "source": "results/pct_declining/pct_declining.csv: 2+ recordings pct_0_facets_neg 1.85"
  },
  {
   "section": "Results",
-  "sentence": "Proportions were higher among the 384 participants with three or more recordings (DLGI 86%; all five facets 46%).",
+  "sentence": "Proportions were higher among the 384 participants with three or more recordings (DLGI 85%; all five facets 46%).",
   "number": "384",
   "occurrence": 0,
   "source": "results/pct_declining/pct_declining.csv: 3+ recordings n 384 (= results/participant_flow/counts.csv wp_3plus)"
  },
  {
   "section": "Results",
-  "sentence": "Proportions were higher among the 384 participants with three or more recordings (DLGI 86%; all five facets 46%).",
-  "number": "86",
+  "sentence": "Proportions were higher among the 384 participants with three or more recordings (DLGI 85%; all five facets 46%).",
+  "number": "85",
   "occurrence": 0,
-  "source": "results/pct_declining/pct_declining.csv: 3+ recordings pct_neg_MI 84.64 -> 85; MISMATCH manuscript 86 (discrepancy 1)"
+  "source": "results/pct_declining/pct_declining.csv: 3+ recordings pct_neg_MI 84.64 -> 85"
  },
  {
   "section": "Results",
-  "sentence": "Proportions were higher among the 384 participants with three or more recordings (DLGI 86%; all five facets 46%).",
+  "sentence": "Proportions were higher among the 384 participants with three or more recordings (DLGI 85%; all five facets 46%).",
   "number": "46",
   "occurrence": 0,
   "source": "results/pct_declining/pct_declining.csv: 3+ recordings pct_ge5_facets_neg 46.35"
@@ -848,63 +848,63 @@
  },
  {
   "section": "Results",
-  "sentence": "Facet scores built with equal weights in place of principal component loadings correlated at r = 0.98–1.00 with the primary scores and changed within-person slopes by at most 0.01 SD per year and mortality hazard ratios by at most 0.03; second principal components also declined within person, more slowly than the first (−0.03 to −0.06 SD per year; −0.10 for bout-to-bout variability), and were weakly or not associated with mortality (hazard ratios 0.83–1.02;",
+  "sentence": "Facet scores built with equal weights in place of principal component loadings correlated at r = 0.98–1.00 with the primary scores and changed within-person slopes by at most 0.01 SD per year and mortality hazard ratios by at most 0.02; second principal components also declined within person, more slowly than the first (−0.03 to −0.06 SD per year; −0.10 for bout-to-bout variability), and were weakly or not associated with mortality (hazard ratios 0.83–1.02;",
   "number": "0.98",
   "occurrence": 0,
   "source": "results/pc1_sensitivity/pc1_sensitivity.csv: min r_with_PC1_baseline over EQ rows (L4 0.9803)"
  },
  {
   "section": "Results",
-  "sentence": "Facet scores built with equal weights in place of principal component loadings correlated at r = 0.98–1.00 with the primary scores and changed within-person slopes by at most 0.01 SD per year and mortality hazard ratios by at most 0.03; second principal components also declined within person, more slowly than the first (−0.03 to −0.06 SD per year; −0.10 for bout-to-bout variability), and were weakly or not associated with mortality (hazard ratios 0.83–1.02;",
+  "sentence": "Facet scores built with equal weights in place of principal component loadings correlated at r = 0.98–1.00 with the primary scores and changed within-person slopes by at most 0.01 SD per year and mortality hazard ratios by at most 0.02; second principal components also declined within person, more slowly than the first (−0.03 to −0.06 SD per year; −0.10 for bout-to-bout variability), and were weakly or not associated with mortality (hazard ratios 0.83–1.02;",
   "number": "1.00",
   "occurrence": 0,
   "source": "results/pc1_sensitivity/pc1_sensitivity.csv: max r_with_PC1_baseline over EQ rows (L2 0.9997)"
  },
  {
   "section": "Results",
-  "sentence": "Facet scores built with equal weights in place of principal component loadings correlated at r = 0.98–1.00 with the primary scores and changed within-person slopes by at most 0.01 SD per year and mortality hazard ratios by at most 0.03; second principal components also declined within person, more slowly than the first (−0.03 to −0.06 SD per year; −0.10 for bout-to-bout variability), and were weakly or not associated with mortality (hazard ratios 0.83–1.02;",
+  "sentence": "Facet scores built with equal weights in place of principal component loadings correlated at r = 0.98–1.00 with the primary scores and changed within-person slopes by at most 0.01 SD per year and mortality hazard ratios by at most 0.02; second principal components also declined within person, more slowly than the first (−0.03 to −0.06 SD per year; −0.10 for bout-to-bout variability), and were weakly or not associated with mortality (hazard ratios 0.83–1.02;",
   "number": "0.01",
   "occurrence": 0,
   "source": "results/pc1_sensitivity/pc1_sensitivity.csv: max |slope EQ - slope PC1| 0.0082 (L1)"
  },
  {
   "section": "Results",
-  "sentence": "Facet scores built with equal weights in place of principal component loadings correlated at r = 0.98–1.00 with the primary scores and changed within-person slopes by at most 0.01 SD per year and mortality hazard ratios by at most 0.03; second principal components also declined within person, more slowly than the first (−0.03 to −0.06 SD per year; −0.10 for bout-to-bout variability), and were weakly or not associated with mortality (hazard ratios 0.83–1.02;",
-  "number": "0.03",
+  "sentence": "Facet scores built with equal weights in place of principal component loadings correlated at r = 0.98–1.00 with the primary scores and changed within-person slopes by at most 0.01 SD per year and mortality hazard ratios by at most 0.02; second principal components also declined within person, more slowly than the first (−0.03 to −0.06 SD per year; −0.10 for bout-to-bout variability), and were weakly or not associated with mortality (hazard ratios 0.83–1.02;",
+  "number": "0.02",
   "occurrence": 0,
-  "source": "results/pc1_sensitivity/pc1_sensitivity.csv: max |HR EQ - HR PC1| 0.0201 (L1 0.614 vs 0.594) -> 0.02; MISMATCH manuscript 0.03 (rush pc1_sensitivity.csv gives the same 0.020; discrepancy 7)"
+  "source": "results/pc1_sensitivity/pc1_sensitivity.csv: max |HR EQ - HR PC1| 0.0201 (L1 0.614 vs 0.594) -> 0.02"
  },
  {
   "section": "Results",
-  "sentence": "Facet scores built with equal weights in place of principal component loadings correlated at r = 0.98–1.00 with the primary scores and changed within-person slopes by at most 0.01 SD per year and mortality hazard ratios by at most 0.03; second principal components also declined within person, more slowly than the first (−0.03 to −0.06 SD per year; −0.10 for bout-to-bout variability), and were weakly or not associated with mortality (hazard ratios 0.83–1.02;",
+  "sentence": "Facet scores built with equal weights in place of principal component loadings correlated at r = 0.98–1.00 with the primary scores and changed within-person slopes by at most 0.01 SD per year and mortality hazard ratios by at most 0.02; second principal components also declined within person, more slowly than the first (−0.03 to −0.06 SD per year; −0.10 for bout-to-bout variability), and were weakly or not associated with mortality (hazard ratios 0.83–1.02;",
   "number": "−0.03",
   "occurrence": 0,
   "source": "results/pc1_sensitivity/pc1_sensitivity.csv: PC2 slopes excluding L4, shallowest L3 -0.0294"
  },
  {
   "section": "Results",
-  "sentence": "Facet scores built with equal weights in place of principal component loadings correlated at r = 0.98–1.00 with the primary scores and changed within-person slopes by at most 0.01 SD per year and mortality hazard ratios by at most 0.03; second principal components also declined within person, more slowly than the first (−0.03 to −0.06 SD per year; −0.10 for bout-to-bout variability), and were weakly or not associated with mortality (hazard ratios 0.83–1.02;",
+  "sentence": "Facet scores built with equal weights in place of principal component loadings correlated at r = 0.98–1.00 with the primary scores and changed within-person slopes by at most 0.01 SD per year and mortality hazard ratios by at most 0.02; second principal components also declined within person, more slowly than the first (−0.03 to −0.06 SD per year; −0.10 for bout-to-bout variability), and were weakly or not associated with mortality (hazard ratios 0.83–1.02;",
   "number": "−0.06",
   "occurrence": 0,
   "source": "results/pc1_sensitivity/pc1_sensitivity.csv: PC2 slopes excluding L4, steepest L1 -0.0595"
  },
  {
   "section": "Results",
-  "sentence": "Facet scores built with equal weights in place of principal component loadings correlated at r = 0.98–1.00 with the primary scores and changed within-person slopes by at most 0.01 SD per year and mortality hazard ratios by at most 0.03; second principal components also declined within person, more slowly than the first (−0.03 to −0.06 SD per year; −0.10 for bout-to-bout variability), and were weakly or not associated with mortality (hazard ratios 0.83–1.02;",
+  "sentence": "Facet scores built with equal weights in place of principal component loadings correlated at r = 0.98–1.00 with the primary scores and changed within-person slopes by at most 0.01 SD per year and mortality hazard ratios by at most 0.02; second principal components also declined within person, more slowly than the first (−0.03 to −0.06 SD per year; −0.10 for bout-to-bout variability), and were weakly or not associated with mortality (hazard ratios 0.83–1.02;",
   "number": "−0.10",
   "occurrence": 0,
   "source": "results/pc1_sensitivity/pc1_sensitivity.csv: L4 PC2 slope -0.0962"
  },
  {
   "section": "Results",
-  "sentence": "Facet scores built with equal weights in place of principal component loadings correlated at r = 0.98–1.00 with the primary scores and changed within-person slopes by at most 0.01 SD per year and mortality hazard ratios by at most 0.03; second principal components also declined within person, more slowly than the first (−0.03 to −0.06 SD per year; −0.10 for bout-to-bout variability), and were weakly or not associated with mortality (hazard ratios 0.83–1.02;",
+  "sentence": "Facet scores built with equal weights in place of principal component loadings correlated at r = 0.98–1.00 with the primary scores and changed within-person slopes by at most 0.01 SD per year and mortality hazard ratios by at most 0.02; second principal components also declined within person, more slowly than the first (−0.03 to −0.06 SD per year; −0.10 for bout-to-bout variability), and were weakly or not associated with mortality (hazard ratios 0.83–1.02;",
   "number": "0.83",
   "occurrence": 0,
   "source": "results/pc1_sensitivity/pc1_sensitivity.csv: min PC2 HR (L1 0.8326)"
  },
  {
   "section": "Results",
-  "sentence": "Facet scores built with equal weights in place of principal component loadings correlated at r = 0.98–1.00 with the primary scores and changed within-person slopes by at most 0.01 SD per year and mortality hazard ratios by at most 0.03; second principal components also declined within person, more slowly than the first (−0.03 to −0.06 SD per year; −0.10 for bout-to-bout variability), and were weakly or not associated with mortality (hazard ratios 0.83–1.02;",
+  "sentence": "Facet scores built with equal weights in place of principal component loadings correlated at r = 0.98–1.00 with the primary scores and changed within-person slopes by at most 0.01 SD per year and mortality hazard ratios by at most 0.02; second principal components also declined within person, more slowly than the first (−0.03 to −0.06 SD per year; −0.10 for bout-to-bout variability), and were weakly or not associated with mortality (hazard ratios 0.83–1.02;",
   "number": "1.02",
   "occurrence": 0,
   "source": "results/pc1_sensitivity/pc1_sensitivity.csv: max PC2 HR (L3 1.0165)"
@@ -1485,14 +1485,7 @@
  },
  {
   "section": "Methods",
-  "sentence": "A breakpoint was considered identifiable when the segmented model improved the AIC by at least 2 over a linear fit, its bootstrap 95% confidence interval spanned no more than half the age range, and the confidence interval of the slope after it excluded zero.",
-  "number": "2",
-  "occurrence": 0,
-  "source": "fixed text (AIC with +2 for the selected breakpoint, src/dlgait/nhanes_analyses/onset.py brokenstick; the code does not test delta AIC >= 2 separately, every identifiable breakpoint has delta AIC >= 41.8, output/tables/ExtDataTable3.csv)"
- },
- {
-  "section": "Methods",
-  "sentence": "A breakpoint was considered identifiable when the segmented model improved the AIC by at least 2 over a linear fit, its bootstrap 95% confidence interval spanned no more than half the age range, and the confidence interval of the slope after it excluded zero.",
+  "sentence": "A breakpoint was considered identifiable when its bootstrap 95% confidence interval spanned no more than half the age range and the confidence interval of the slope after it excluded zero.",
   "number": "95",
   "occurrence": 0,
   "source": "fixed text (bootstrap 95% CI, BP_CI_MAX_FRAC = 0.50 in src/dlgait/nhanes_analyses/onset.py)"

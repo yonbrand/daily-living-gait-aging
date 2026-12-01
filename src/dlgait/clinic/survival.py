@@ -14,6 +14,8 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
+from dlgait.cohorts.map import evaluated_visits
+
 from dlgait.columns import AGE_COL, CLINIC_REF, COVARS, DEVICE_COL, ID_COL, SEASON_COLS, WEAR_COL
 from dlgait.facets import (DLGI_WEIGHTS, DOMAINS, FACETS, attach_domain_scores,
                            baseline_pc1, resolve_facets)
@@ -59,8 +61,9 @@ def clinical_panel(df, path):
 
 
 def last_clinical_age(df, path):
-    """Age at each participant's last annual clinical evaluation."""
-    last_fu = _read_panel(path).groupby(ID_COL)["fu_year"].max()
+    """Age at each participant's last annual clinical evaluation (rows holding a
+    clinical measurement only, see evaluated_visits)."""
+    last_fu = evaluated_visits(_read_panel(path)).groupby(ID_COL)["fu_year"].max()
     age_bl = (df[AGE_COL] - df["fu_year"]).groupby(df[ID_COL]).median()
     return (age_bl + last_fu.reindex(age_bl.index)).dropna()
 

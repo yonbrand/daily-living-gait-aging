@@ -11,6 +11,7 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
+from dlgait.cohorts.map import evaluated_visits
 from dlgait.columns import AGE_COL, COVARS, ID_COL
 
 DEATH_COL = "age_death"
@@ -35,8 +36,9 @@ def _age_at_bl(df):
 
 
 def last_clinical_age(df, radc_long):
-    """Age at each participant's last annual clinical evaluation, indexed by ID_COL."""
-    long = _read_long(radc_long)
+    """Age at each participant's last annual clinical evaluation, indexed by ID_COL.
+    Only rows holding a clinical measurement count (evaluated_visits)."""
+    long = evaluated_visits(_read_long(radc_long))
     last_fu = long.groupby(ID_COL)["fu_year"].max()
     age_bl = _age_at_bl(df)
     return (age_bl + last_fu.reindex(age_bl.index)).dropna()

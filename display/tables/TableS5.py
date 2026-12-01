@@ -2,8 +2,7 @@
 and the three incident outcomes (MAP). Per row: c of the covariate model and with the
 measure, both carrying the full adjustment set, the increment with its bootstrap 95%
 CI, BH q < 0.05 within each outcome and cohort, and the Schoenfeld p of the measure.
-Rows within a block run from the hazard ratio furthest below 1, joint models last;
-F3 rows are not printed.
+Rows within a block run from the hazard ratio furthest below 1, joint models last.
 
 Reads results/map_mortality, results/map_incident (confirmed onset) and
 results/nhanes_mortality/aging_survival_levels.csv."""
@@ -18,7 +17,7 @@ from display.tables._outcomes import OUTCOMES, bh, dec, write
 
 LABEL = {**{k: flabel(k, " ") for k in ["L1", "L2", "L3", "L4", "L5", "MI", "PA"]},
          "ALL": "All gait facets (joint)"}
-NOT_PRINTED = {"L3", "ALLDOM"}
+NOT_PRINTED = {"ALLDOM"}
 
 
 def _ordered(d):

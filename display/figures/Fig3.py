@@ -108,7 +108,7 @@ def _figure(d, path):
             ax.scatter([val], [yi], s=36 if col != C_BOTH else 22, color=col, zorder=z,
                        edgecolor="white", linewidth=0.5)
     ax.set_yticks(y)
-    ax.set_yticklabels(["%s\n(n = %d, %d events)" % (r.label, r.n, r.events)
+    ax.set_yticklabels(["%s\n(n = %d, %d events)" % (r.label[:1].upper() + r.label[1:], r.n, r.events)
                         for r in dd.itertuples()], fontsize=6)
     ax.set_ylim(-0.6, len(dd) - 0.4)
     ax.set_xlabel("Cross-validated Harrell's $c$")
@@ -128,7 +128,7 @@ def _figure(d, path):
                         fontsize=7, color="#333333")
     bx.legend(handles=[
         plt.Rectangle((0, 0), 1, 1, color=C_GI, label="DLGI added to\nclinic gait speed"),
-        plt.Rectangle((0, 0), 1, 1, color=C_CLINIC, label="clinic gait speed\nadded to DLGI"),
+        plt.Rectangle((0, 0), 1, 1, color=C_CLINIC, label="Clinic gait speed\nadded to DLGI"),
     ], loc="upper left", bbox_to_anchor=(1.01, 1.0), frameon=False, fontsize=6,
         handlelength=1.0)
     bx.set_yticks(y)
@@ -139,7 +139,7 @@ def _figure(d, path):
             fontweight="bold", va="bottom", ha="right")
     fig.legend(handles=[
         Line2D([0], [0], marker="o", color="w", markersize=5, markerfacecolor=C_BASE,
-               markeredgecolor=E_BASE, markeredgewidth=0.9, label="baseline"),
+               markeredgecolor=E_BASE, markeredgewidth=0.9, label="Baseline"),
         Line2D([0], [0], marker="o", color="w", markersize=5.5, markerfacecolor=C_CLINIC,
                label="+ clinic gait speed"),
         Line2D([0], [0], marker="o", color="w", markersize=5.5, markerfacecolor=C_GI,

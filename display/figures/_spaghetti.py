@@ -119,12 +119,13 @@ def _draw(df, panels, slopes, out_path, subtitles, exemplar):
         ax.set_xlim(0, xmax)
         ax.set_ylim(ylo, yhi)
         if i % ncol == 0:
-            ax.set_ylabel("change from entry (SD)" if nature else
+            ax.set_ylabel("Change from entry (SD)" if nature else
                           "within-person change from entry\n"
                           "(baseline-SD units, higher = better)",
                           fontsize=z["ylab"])
         if i + ncol >= len(keys):
-            ax.set_xlabel("years in the study", fontsize=z["xlab"])
+            ax.set_xlabel("Years in the study" if nature else "years in the study",
+                          fontsize=z["xlab"])
             ax.tick_params(labelbottom=True)
         ax.spines[["top", "right"]].set_visible(False)
     for j in range(len(keys), nrow * ncol):

@@ -111,3 +111,12 @@ concerned.
   weights by up to 0.012.
 - Fig. 1e compares MAP with NHANES participants aged 65 and over; Extended Data Figs. 2
   and 3 use NHANES participants aged 20-79.
+
+## Added for draft gait_facets_1_12b (1 Dec 2026)
+
+- Supp. Table 5 now prints the F3 rows (previously computed but hidden); all other rows unchanged.
+- `analyses/competing_risk_disability.py`: competing-risk sensitivity for the 3-year mobility
+  disability predictions (death within 1.5 years of the last evaluation counted as competing).
+  11 competing deaths before 3 years; observed risk 32.0% (Kaplan-Meier) vs 31.6%
+  (Aalen-Johansen); the IPA gain from adding the DLGI to each comparator falls by 0.003-0.005.
+  Reported in the Methods.

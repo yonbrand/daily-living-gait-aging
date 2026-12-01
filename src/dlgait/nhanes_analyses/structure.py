@@ -17,7 +17,7 @@ import numpy as np
 import pandas as pd
 from sklearn.decomposition import PCA
 
-from dlgait.cohorts.map import attach_season
+from dlgait.cohorts.map import attach_season, load_visits
 from dlgait.cohorts.nhanes import (KEYS, build_scores, load_map_baseline, load_nhanes,
                                    transport_scores, tucker_phi)
 from dlgait.columns import AGE_COL, CLINIC_REF, COVARS as MAP_COVARS, DEVICE_COL, ID_COL
@@ -131,7 +131,7 @@ def map_frame(paths=None):
     """MAP recordings complete on id, age, sex, education and device, with season (the
     frame the DLGI weights are fit on; n = 1,023 participants)."""
     paths = paths or load_paths()
-    df = pd.read_csv(paths.map.visits, low_memory=False)
+    df = load_visits(paths, season=False)
     df = df.dropna(subset=[ID_COL, AGE_COL, *MAP_COVARS, DEVICE_COL]).copy()
     return attach_season(df, paths)
 

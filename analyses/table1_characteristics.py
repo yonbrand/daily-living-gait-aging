@@ -14,6 +14,7 @@ import warnings
 import numpy as np
 import pandas as pd
 
+from dlgait.cohorts.map import load_visits
 from dlgait.cohorts.nhanes import COVARS, load_map_baseline
 from dlgait.columns import AGE_COL, ID_COL
 from dlgait.config import load_paths
@@ -53,7 +54,7 @@ def characteristics(paths=None):
     paths = paths or load_paths()
     rows = []
     b = load_map_baseline(paths, verbose=False)
-    visits = pd.read_csv(paths.map.visits, low_memory=False)
+    visits = load_visits(paths, season=False)
     n = len(b)
     rows.append(_cont("MAP", "age", b[AGE_COL]))
     rows += [_count("MAP", "female", b["msex"] == 0, n), _count("MAP", "male", b["msex"] == 1, n)]

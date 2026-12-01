@@ -13,6 +13,7 @@ import numpy as np
 import pandas as pd
 
 from dlgait.columns import AGE_COL, ID_COL, WEAR_COL
+from dlgait.cohorts.map import load_visits
 from dlgait.config import REPO, Paths, load_paths
 from dlgait.facets import (GSI_WEIGHTS, attach_domain_scores, baseline_pc1,
                            resolve_facets, weighted_index)
@@ -160,7 +161,7 @@ def load_map_baseline(paths: Paths | None = None, verbose=True):
     """MAP comparator: each participant's first recording, complete on age, sex,
     education and wear days (n = 1,023)."""
     paths = paths or load_paths()
-    df = pd.read_csv(paths.map.visits, low_memory=False)
+    df = load_visits(paths, season=False)
     df = df.dropna(subset=[ID_COL, AGE_COL, *COVARS])
     base = df.sort_values(AGE_COL).groupby(ID_COL, sort=False).head(1)
     base = base.reset_index(drop=True)

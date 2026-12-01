@@ -35,7 +35,7 @@ JOINTS = {"ALL": ["L1", "L2", "L3", "L4", "L5"],
 def load_cohort(paths):
     """Visit table with season, rows missing id, age, sex, education or device dropped."""
     from dlgait.cohorts.map import attach_season
-    df = pd.read_csv(paths.map.visits, low_memory=False)
+    df = load_visits(paths, season=False)
     df = df.dropna(subset=[ID_COL, AGE_COL] + COVARS + [DEVICE_COL]).copy()
     return attach_season(df, paths)
 

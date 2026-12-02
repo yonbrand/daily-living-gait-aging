@@ -1,6 +1,6 @@
 {
  "slot": "TableS10",
- "caption": "Supplementary Table 10. Pairwise comparisons of estimated trajectory breakpoint ages among the five gait facets, the DLGI and physical activity. Pairwise differences in breakpoint age were estimated among these seven measures in the common NHANES complete-case sample (N = 7,502), accounting for the survey design. Positive values indicate a later breakpoint for the first versus the second measure. P values were Holm-corrected across all 21 comparisons.",
+ "caption": "Supplementary Table 10. Pairwise comparisons of estimated trajectory breakpoint ages among the five gait facets, the DLGI and physical activity. Pairwise differences in breakpoint age were estimated among these seven measures in the common NHANES complete-case sample (n = 7,502), accounting for the survey design. Positive values indicate a later breakpoint for the first versus the second measure. P values were Holm-corrected across all 21 comparisons.",
  "rows": [
   [
    "Measure A",

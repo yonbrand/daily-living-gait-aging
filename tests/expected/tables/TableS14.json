@@ -1,54 +1,54 @@
 {
  "slot": "TableS14",
- "caption": "Supplementary Table 14. Within-person slopes estimated with and without the participants recorded once. The primary models use all 1,011 participants who can be scored on every wrist-derived measure (Extended Data Fig. 1); the within-person slope itself is informed by the 649 of them with two or more recordings, while a participant recorded once contributes to the intercept, the covariate coefficients and the variance components. This table refits every model on those 649 participants alone. The estimator, the covariates and the facet and physical activity scores are unchanged; the baseline standard deviation that defines the unit is recomputed within the restricted sample. Slopes are in baseline SD per year. No slope moves by more than 0.006 SD per year, and no gait facet or the DLGI is shallower on the restricted sample (four facets and the DLGI are slightly steeper, bout-to-bout variability is unchanged), so including the participants recorded once does not overstate the rate of decline. Differences are computed from unrounded slopes.",
+ "caption": "Supplementary Table 14. Within-person slopes estimated with and without the participants recorded once. The primary models use all 1,011 participants who can be scored on every wrist-derived measure (Extended Data Fig. 1); the within-person slope itself is informed by the 648 of them with two or more recordings, while a participant recorded once contributes to the intercept, the covariate coefficients and the variance components. This table refits every model on those 648 participants alone. The estimator, the covariates and the facet and physical activity scores are unchanged; the baseline standard deviation that defines the unit is recomputed within the restricted sample. Slopes are in baseline SD per year. No slope moves by more than 0.007 SD per year, and no gait facet or the DLGI is shallower on the restricted sample (four facets and the DLGI are slightly steeper, bout-to-bout variability is unchanged), so including the participants recorded once does not overstate the rate of decline. Differences are computed from unrounded slopes.",
  "rows": [
   [
    "Measure",
    "Slope, all 1,011 participants (95% CI)",
-   "Slope, 649 with two or more recordings (95% CI)",
+   "Slope, 648 with two or more recordings (95% CI)",
    "Difference"
   ],
   [
    "F1 gait quantity",
-   "−0.128 (−0.146 to −0.110)",
-   "−0.132 (−0.151 to −0.113)",
-   "−0.004"
+   "−0.133 (−0.152 to −0.115)",
+   "−0.138 (−0.158 to −0.119)",
+   "−0.005"
   ],
   [
    "F2 gait bout characteristics",
-   "−0.137 (−0.155 to −0.120)",
-   "−0.138 (−0.157 to −0.119)",
+   "−0.142 (−0.160 to −0.125)",
+   "−0.143 (−0.162 to −0.125)",
    "−0.001"
   ],
   [
    "F3 within-bout variability",
-   "−0.117 (−0.142 to −0.093)",
-   "−0.119 (−0.146 to −0.093)",
-   "−0.002"
+   "−0.123 (−0.147 to −0.098)",
+   "−0.126 (−0.153 to −0.099)",
+   "−0.003"
   ],
   [
    "F4 bout-to-bout variability",
-   "−0.118 (−0.140 to −0.095)",
-   "−0.117 (−0.142 to −0.093)",
+   "−0.122 (−0.144 to −0.099)",
+   "−0.122 (−0.146 to −0.097)",
    "+0.000"
   ],
   [
    "F5 distribution shape and day-to-day variability",
-   "−0.139 (−0.158 to −0.119)",
-   "−0.142 (−0.164 to −0.120)",
-   "−0.003"
+   "−0.142 (−0.161 to −0.122)",
+   "−0.145 (−0.167 to −0.123)",
+   "−0.004"
   ],
   [
    "Physical activity",
-   "−0.098 (−0.117 to −0.080)",
-   "−0.094 (−0.113 to −0.075)",
+   "−0.101 (−0.120 to −0.083)",
+   "−0.097 (−0.117 to −0.078)",
    "+0.004"
   ],
   [
    "DLGI",
-   "−0.157 (−0.176 to −0.138)",
-   "−0.163 (−0.184 to −0.142)",
-   "−0.006"
+   "−0.163 (−0.182 to −0.144)",
+   "−0.169 (−0.190 to −0.148)",
+   "−0.007"
   ]
  ]
 }

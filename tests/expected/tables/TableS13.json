@@ -1,6 +1,6 @@
 {
  "slot": "TableS13",
- "caption": "Supplementary Table 13. Facet scores built with equal weights or from the second principal component. Each facet is scored three ways: by its first principal component (primary), by an equal-weighted mean of its standardized metrics, each signed by its first-component loading, and by its second principal component, oriented positively with clinic gait speed. The DLGI is shown for the first-component and equal-weight scores. r is the baseline correlation between the equal-weight and primary scores. Slopes are within-person annual changes in baseline SD units, with 95% confidence intervals, from the random-slope models of Fig. 2. Mortality hazard ratios are per 1 SD higher score, with 95% confidence intervals, from Cox models with the participants and covariates of Table 2.",
+ "caption": "Supplementary Table 13. Facet scores built with equal weights or from the second principal component. Each facet is scored three ways: by its first principal component (PC1; primary), by an equal-weighted mean of its standardized metrics, each signed by its first-component loading, and by its second principal component (PC2), oriented positively with clinic gait speed. The DLGI is shown for the first-component and equal-weight scores. r is the baseline correlation between the equal-weight and primary scores. Slopes are within-person annual changes in baseline SD units, with 95% confidence intervals, from the random-slope models of Fig. 2. Mortality hazard ratios are per 1 SD higher score, with 95% confidence intervals, from Cox models with the participants and covariates of Table 2.",
  "rows": [
   [
    "Measure",
@@ -15,61 +15,61 @@
   [
    "F1 gait quantity",
    "1.00",
-   "−0.128 (−0.146 to −0.110)",
-   "−0.127 (−0.145 to −0.109)",
-   "−0.048 (−0.071 to −0.024)",
+   "−0.133 (−0.152 to −0.115)",
+   "−0.132 (−0.151 to −0.114)",
+   "−0.049 (−0.073 to −0.025)",
    "0.57 (0.50–0.66)",
    "0.58 (0.50–0.67)",
-   "0.94 (0.84–1.06)"
+   "0.95 (0.85–1.06)"
   ],
   [
    "F2 gait bout characteristics",
    "0.99",
-   "−0.137 (−0.155 to −0.120)",
-   "−0.129 (−0.146 to −0.112)",
-   "−0.060 (−0.086 to −0.033)",
-   "0.59 (0.52–0.68)",
+   "−0.142 (−0.160 to −0.125)",
+   "−0.134 (−0.151 to −0.116)",
+   "−0.059 (−0.085 to −0.032)",
+   "0.59 (0.52–0.67)",
    "0.61 (0.54–0.70)",
    "0.83 (0.74–0.93)"
   ],
   [
    "F3 within-bout variability",
    "0.99",
-   "−0.117 (−0.142 to −0.093)",
-   "−0.113 (−0.137 to −0.088)",
-   "−0.029 (−0.053 to −0.006)",
+   "−0.123 (−0.147 to −0.098)",
+   "−0.118 (−0.143 to −0.093)",
+   "−0.028 (−0.052 to −0.005)",
    "0.69 (0.61–0.78)",
-   "0.69 (0.61–0.78)",
-   "1.02 (0.92–1.12)"
+   "0.68 (0.60–0.78)",
+   "1.01 (0.92–1.12)"
   ],
   [
    "F4 bout-to-bout variability",
    "0.98",
-   "−0.118 (−0.140 to −0.095)",
-   "−0.116 (−0.138 to −0.094)",
-   "−0.096 (−0.118 to −0.075)",
-   "0.66 (0.58–0.75)",
+   "−0.122 (−0.144 to −0.099)",
+   "−0.120 (−0.143 to −0.098)",
+   "−0.099 (−0.121 to −0.078)",
+   "0.66 (0.58–0.74)",
    "0.68 (0.60–0.77)",
-   "0.85 (0.77–0.94)"
+   "0.85 (0.76–0.94)"
   ],
   [
    "F5 distribution shape and day-to-day variability",
    "0.98",
-   "−0.139 (−0.158 to −0.119)",
-   "−0.141 (−0.161 to −0.121)",
-   "−0.039 (−0.063 to −0.014)",
-   "0.59 (0.52–0.66)",
-   "0.59 (0.52–0.67)",
-   "0.90 (0.81–0.99)"
+   "−0.142 (−0.161 to −0.122)",
+   "−0.142 (−0.162 to −0.122)",
+   "−0.040 (−0.065 to −0.015)",
+   "0.58 (0.52–0.66)",
+   "0.57 (0.50–0.64)",
+   "0.90 (0.82–0.99)"
   ],
   [
    "DLGI",
    "1.00",
-   "−0.157 (−0.176 to −0.138)",
-   "−0.156 (−0.174 to −0.137)",
+   "−0.163 (−0.182 to −0.144)",
+   "−0.161 (−0.179 to −0.142)",
    "–",
-   "0.55 (0.48–0.62)",
-   "0.54 (0.47–0.62)",
+   "0.54 (0.48–0.62)",
+   "0.53 (0.46–0.61)",
    "–"
   ]
  ]

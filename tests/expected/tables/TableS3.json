@@ -4,9 +4,9 @@
  "rows": [
   [
    "Measure",
-   "Individual slope, 2+ recordings (n = 649)",
+   "Individual slope, 2+ recordings (n = 648)",
    "Individual slope, 3+ recordings (n = 384)",
-   "Mixed-model slope, 2+ recordings (n = 649)"
+   "Mixed-model slope, 2+ recordings (n = 648)"
   ],
   [
    "F1 gait quantity",
@@ -16,7 +16,7 @@
   ],
   [
    "F2 gait bout characteristics",
-   "78.6",
+   "78.9",
    "86.2",
    "99.4"
   ],
@@ -24,31 +24,31 @@
    "F3 within-bout variability",
    "67.6",
    "72.1",
-   "90.0"
+   "90.4"
   ],
   [
    "F4 bout-to-bout variability",
-   "67.5",
+   "67.7",
    "74.5",
-   "94.3"
+   "94.4"
   ],
   [
    "F5 distribution shape and day-to-day variability",
-   "73.7",
+   "73.8",
    "81.8",
    "98.8"
   ],
   [
    "DLGI",
-   "78.1",
-   "84.6",
+   "78.4",
+   "84.9",
    "98.5"
   ],
   [
    "Physical activity",
-   "68.9",
+   "68.8",
    "75.8",
-   "99.5"
+   "99.7"
   ],
   [
    "Negative on all five facets",
@@ -58,19 +58,19 @@
   ],
   [
    "Negative on at least four facets",
-   "58.2",
+   "58.6",
    "69.5",
    "–"
   ],
   [
    "Negative on at least three facets",
-   "77.3",
+   "77.5",
    "86.2",
    "–"
   ],
   [
    "Negative on no facet",
-   "1.8",
+   "2.0",
    "1.0",
    "–"
   ]

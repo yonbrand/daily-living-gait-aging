@@ -36,19 +36,19 @@ from dlgait.columns import AGE_COL, ID_COL, SEASON_COLS  # noqa: E402
 from dlgait.config import load_paths  # noqa: E402
 from dlgait.facets import REPORTED  # noqa: E402
 
-# printed in the manuscript's figure (gait_facets_29_11b; hard-coded there); compared,
+# printed in the manuscript's figure (gait_facets_1_12c; hard-coded there); compared,
 # never used
-PRINTED = {"cohort_participants": 1023, "cohort_recordings": 2523,
-           "wp_excluded": 12, "wp_participants": 1011, "wp_recordings": 2492,
-           "wp_modelled": 2491, "wp_2plus": 649, "wp_3plus": 384,
-           "xs_excluded": 14, "xs_participants": 1009,
-           "clinic_no_walk": 75, "clinic_not_scorable": 3, "clinic_participants": 945,
-           "mort_no_followup": 82, "mort_not_scorable": 13, "mort_participants": 928,
-           "mort_deaths": 304, "mort_mean_followup": 4.5,
+PRINTED = {"cohort_participants": 1023, "cohort_recordings": 2519,
+           "wp_excluded": 12, "wp_participants": 1011, "wp_recordings": 2489,
+           "wp_modelled": 2489, "wp_2plus": 648, "wp_3plus": 384,
+           "xs_excluded": 13, "xs_participants": 1010,
+           "clinic_no_walk": 76, "clinic_not_scorable": 2, "clinic_participants": 945,
+           "mort_no_followup": 84, "mort_not_scorable": 12, "mort_participants": 927,
+           "mort_deaths": 305, "mort_mean_followup": 4.4,
            "parkinsonism_yn_n": 430, "parkinsonism_yn_events": 196,
-           "mobility_disability_binary_n": 503, "mobility_disability_binary_events": 234,
+           "mobility_disability_binary_n": 504, "mobility_disability_binary_events": 235,
            "cognitive_impairment_n": 628, "cognitive_impairment_events": 157,
-           "sm_participants": 711, "sm_super": 41, "sm_scorable": 710}
+           "sm_participants": 710, "sm_super": 41, "sm_scorable": 709}
 
 
 def counts(paths):

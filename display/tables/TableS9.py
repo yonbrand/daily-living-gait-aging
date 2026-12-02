@@ -12,7 +12,7 @@ from dlgait.config import load_paths
 from display.tables._outcomes import OUTCOMES, bh, dec, pval, write
 
 RUNGS = [("PA_alone", "+ physical activity"), ("L2_beyond_PA", "+ gait quantity"),
-         ("PUBSET_beyond_PA_L2", "+ Facets 2, 3, 4 and 5"),
+         ("PUBSET_beyond_PA_L2", "+ F2, F3, F4 and F5"),
          ("L5_beyond_all",
           "Distribution shape and day-to-day variability entered last (1 df)")]
 LAST = "L5_beyond_all"

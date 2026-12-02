@@ -12,96 +12,96 @@
   [
    "Incident parkinsonism (n = 430; 196 vs 225 events)",
    "F1 gait quantity",
-   "1.04 (0.88 to 1.22)",
-   "1.05 (0.90 to 1.23)",
-   "+0.02"
+   "0.92 (0.78 to 1.10)",
+   "1.00 (0.85 to 1.17)",
+   "+0.08"
   ],
   [
    "Incident parkinsonism (n = 430; 196 vs 225 events)",
    "F2 gait bout characteristics",
-   "0.79 (0.67 to 0.92)",
-   "0.75 (0.65 to 0.87)",
-   "−0.03"
+   "0.61 (0.52 to 0.72)",
+   "0.66 (0.56 to 0.77)",
+   "+0.04"
   ],
   [
    "Incident parkinsonism (n = 430; 196 vs 225 events)",
    "F3 within-bout variability",
-   "0.99 (0.85 to 1.15)",
-   "0.94 (0.81 to 1.08)",
-   "−0.06"
+   "0.88 (0.75 to 1.03)",
+   "0.88 (0.76 to 1.02)",
+   "+0.01"
   ],
   [
    "Incident parkinsonism (n = 430; 196 vs 225 events)",
    "F4 bout-to-bout variability",
-   "0.83 (0.70 to 0.97)",
-   "0.80 (0.69 to 0.92)",
-   "−0.03"
+   "0.77 (0.66 to 0.91)",
+   "0.78 (0.67 to 0.90)",
+   "+0.00"
   ],
   [
    "Incident parkinsonism (n = 430; 196 vs 225 events)",
    "F5 distribution shape and day-to-day variability",
-   "0.73 (0.62 to 0.85)",
-   "0.72 (0.62 to 0.83)",
-   "−0.01"
+   "0.66 (0.56 to 0.77)",
+   "0.68 (0.59 to 0.79)",
+   "+0.03"
   ],
   [
    "Incident parkinsonism (n = 430; 196 vs 225 events)",
    "Physical activity",
-   "0.78 (0.65 to 0.93)",
-   "0.79 (0.67 to 0.93)",
+   "0.77 (0.65 to 0.92)",
+   "0.78 (0.66 to 0.92)",
    "+0.01"
   ],
   [
    "Incident parkinsonism (n = 430; 196 vs 225 events)",
    "DLGI",
-   "0.84 (0.72 to 0.98)",
-   "0.81 (0.70 to 0.93)",
-   "−0.03"
+   "0.71 (0.61 to 0.83)",
+   "0.74 (0.64 to 0.86)",
+   "+0.03"
   ],
   [
-   "Incident mobility disability (n = 503; 234 vs 278 events)",
+   "Incident mobility disability (n = 504; 235 vs 279 events)",
    "F1 gait quantity",
    "0.76 (0.66 to 0.88)",
    "0.74 (0.65 to 0.85)",
    "−0.02"
   ],
   [
-   "Incident mobility disability (n = 503; 234 vs 278 events)",
+   "Incident mobility disability (n = 504; 235 vs 279 events)",
    "F2 gait bout characteristics",
    "0.64 (0.56 to 0.74)",
    "0.66 (0.58 to 0.76)",
    "+0.02"
   ],
   [
-   "Incident mobility disability (n = 503; 234 vs 278 events)",
+   "Incident mobility disability (n = 504; 235 vs 279 events)",
    "F3 within-bout variability",
    "0.80 (0.70 to 0.92)",
    "0.85 (0.75 to 0.97)",
    "+0.05"
   ],
   [
-   "Incident mobility disability (n = 503; 234 vs 278 events)",
+   "Incident mobility disability (n = 504; 235 vs 279 events)",
    "F4 bout-to-bout variability",
-   "0.70 (0.61 to 0.81)",
-   "0.73 (0.65 to 0.83)",
+   "0.71 (0.62 to 0.81)",
+   "0.74 (0.65 to 0.83)",
    "+0.03"
   ],
   [
-   "Incident mobility disability (n = 503; 234 vs 278 events)",
+   "Incident mobility disability (n = 504; 235 vs 279 events)",
    "F5 distribution shape and day-to-day variability",
    "0.63 (0.54 to 0.72)",
-   "0.66 (0.59 to 0.75)",
+   "0.66 (0.58 to 0.75)",
    "+0.04"
   ],
   [
-   "Incident mobility disability (n = 503; 234 vs 278 events)",
+   "Incident mobility disability (n = 504; 235 vs 279 events)",
    "Physical activity",
-   "0.72 (0.61 to 0.84)",
+   "0.72 (0.62 to 0.84)",
    "0.71 (0.62 to 0.82)",
    "−0.01"
   ],
   [
-   "Incident mobility disability (n = 503; 234 vs 278 events)",
+   "Incident mobility disability (n = 504; 235 vs 279 events)",
    "DLGI",
    "0.63 (0.55 to 0.72)",
    "0.66 (0.58 to 0.74)",
@@ -111,48 +111,48 @@
    "Incident cognitive impairment (n = 628; 157 vs 190 events)",
    "F1 gait quantity",
    "0.95 (0.79 to 1.15)",
-   "1.01 (0.85 to 1.19)",
+   "1.00 (0.85 to 1.19)",
    "+0.05"
   ],
   [
    "Incident cognitive impairment (n = 628; 157 vs 190 events)",
    "F2 gait bout characteristics",
-   "0.74 (0.62 to 0.88)",
-   "0.76 (0.65 to 0.89)",
-   "+0.02"
+   "0.73 (0.61 to 0.87)",
+   "0.75 (0.64 to 0.88)",
+   "+0.03"
   ],
   [
    "Incident cognitive impairment (n = 628; 157 vs 190 events)",
    "F3 within-bout variability",
-   "0.88 (0.74 to 1.03)",
-   "0.92 (0.79 to 1.06)",
+   "0.87 (0.74 to 1.02)",
+   "0.91 (0.78 to 1.06)",
    "+0.04"
   ],
   [
    "Incident cognitive impairment (n = 628; 157 vs 190 events)",
    "F4 bout-to-bout variability",
-   "0.90 (0.76 to 1.06)",
-   "0.91 (0.78 to 1.05)",
-   "+0.01"
-  ],
-  [
-   "Incident cognitive impairment (n = 628; 157 vs 190 events)",
-   "F5 distribution shape and day-to-day variability",
-   "0.74 (0.63 to 0.89)",
-   "0.75 (0.64 to 0.88)",
-   "+0.01"
-  ],
-  [
-   "Incident cognitive impairment (n = 628; 157 vs 190 events)",
-   "Physical activity",
-   "0.79 (0.65 to 0.97)",
-   "0.82 (0.69 to 0.97)",
+   "0.89 (0.75 to 1.05)",
+   "0.90 (0.78 to 1.05)",
    "+0.02"
   ],
   [
    "Incident cognitive impairment (n = 628; 157 vs 190 events)",
+   "F5 distribution shape and day-to-day variability",
+   "0.74 (0.62 to 0.87)",
+   "0.75 (0.64 to 0.88)",
+   "+0.02"
+  ],
+  [
+   "Incident cognitive impairment (n = 628; 157 vs 190 events)",
+   "Physical activity",
+   "0.81 (0.66 to 0.98)",
+   "0.82 (0.69 to 0.97)",
+   "+0.01"
+  ],
+  [
+   "Incident cognitive impairment (n = 628; 157 vs 190 events)",
    "DLGI",
-   "0.79 (0.66 to 0.95)",
+   "0.78 (0.66 to 0.93)",
    "0.82 (0.70 to 0.96)",
    "+0.03"
   ]

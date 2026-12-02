@@ -1,6 +1,6 @@
 {
  "slot": "ExtDataTable2",
- "caption": "Extended Data Table 2. Clinical utility of the DLGI relative to clinic gait speed, total daily physical activity, gait quantity and, as a sensitivity comparator, daily step count, at 5 years for mortality and 3 years for mobility disability. Twenty repeats of five-fold cross-validation with the facet scores, DLGI weights and standardization re-estimated within each training fold; 95% CIs from 500 participant bootstrap replicates rerunning the whole pipeline. IPA, index of prediction accuracy. Net benefit is at a 30% risk threshold. Across all models, the observed-to-expected ratio ranged from 1.00 to 1.07 and the calibration slope from 0.88 to 0.97.",
+ "caption": "Extended Data Table 2. Incremental predictive performance of the DLGI relative to clinic gait speed, total daily physical activity, gait quantity and, as a sensitivity comparator, daily step count, at 5 years for mortality and 3 years for mobility disability. Twenty repeats of five-fold cross-validation with the facet scores, DLGI weights and standardization re-estimated within each training fold; 95% CIs from 500 participant bootstrap replicates rerunning the whole pipeline. IPA, index of prediction accuracy. Net benefit is at a 30% risk threshold. Across all models, the observed-to-expected ratio ranged from 1.00 to 1.07 and the calibration slope from 0.87 to 0.97. Δc here is Harrell’s c of the predicted 5-year (mortality) or 3-year (mobility disability) risk, whereas Supplementary Table 7 and Fig. 3 use the Cox linear predictor over separate cross-validation draws, so the two estimates can differ slightly (for example, 0.023 and 0.021 for mortality).",
  "rows": [
   [
    "Outcome",
@@ -12,114 +12,114 @@
   [
    "All-cause mortality",
    "DLGI added to clinic gait speed",
-   "0.021 (0.007 to 0.041)",
-   "0.047 (0.010 to 0.097)",
-   "0.013 (−0.008 to 0.035)"
+   "0.023 (0.008 to 0.042)",
+   "0.049 (0.011 to 0.100)",
+   "0.010 (−0.007 to 0.037)"
   ],
   [
    "All-cause mortality",
    "Clinic gait speed added to DLGI",
-   "−0.002 (−0.007 to 0.004)",
-   "−0.004 (−0.020 to 0.009)",
-   "−0.001 (−0.011 to 0.009)"
+   "−0.002 (−0.007 to 0.003)",
+   "−0.004 (−0.019 to 0.012)",
+   "−0.001 (−0.011 to 0.008)"
   ],
   [
    "All-cause mortality",
    "DLGI added to physical activity",
-   "0.030 (0.012 to 0.046)",
-   "0.079 (0.036 to 0.124)",
-   "0.021 (−0.003 to 0.041)"
+   "0.030 (0.015 to 0.046)",
+   "0.081 (0.035 to 0.127)",
+   "0.023 (0.002 to 0.042)"
   ],
   [
    "All-cause mortality",
    "Physical activity added to DLGI",
-   "0.000 (−0.006 to 0.005)",
-   "−0.004 (−0.019 to 0.009)",
-   "−0.006 (−0.016 to 0.005)"
+   "0.000 (−0.006 to 0.004)",
+   "−0.004 (−0.020 to 0.008)",
+   "−0.004 (−0.016 to 0.005)"
   ],
   [
    "All-cause mortality",
    "DLGI added to gait quantity",
-   "0.013 (0.002 to 0.023)",
-   "0.020 (−0.005 to 0.045)",
-   "0.006 (−0.011 to 0.018)"
+   "0.013 (0.003 to 0.024)",
+   "0.022 (−0.002 to 0.048)",
+   "0.004 (−0.011 to 0.021)"
   ],
   [
    "All-cause mortality",
    "Gait quantity added to DLGI",
-   "−0.001 (−0.005 to 0.003)",
-   "0.002 (−0.009 to 0.017)",
-   "0.005 (−0.006 to 0.015)"
+   "0.000 (−0.005 to 0.003)",
+   "0.002 (−0.008 to 0.019)",
+   "0.003 (−0.005 to 0.014)"
   ],
   [
    "All-cause mortality",
    "DLGI added to daily step count",
-   "0.010 (0.001 to 0.019)",
-   "0.022 (0.000 to 0.044)",
-   "0.010 (−0.007 to 0.022)"
+   "0.011 (0.002 to 0.021)",
+   "0.024 (0.002 to 0.047)",
+   "0.010 (−0.006 to 0.022)"
   ],
   [
    "All-cause mortality",
    "Daily step count added to DLGI",
    "0.000 (−0.005 to 0.005)",
-   "0.002 (−0.008 to 0.015)",
-   "0.004 (−0.007 to 0.014)"
+   "0.002 (−0.007 to 0.015)",
+   "0.003 (−0.006 to 0.014)"
   ],
   [
    "Incident mobility disability",
    "DLGI added to clinic gait speed",
-   "0.027 (0.007 to 0.051)",
-   "0.037 (0.003 to 0.087)",
-   "0.004 (−0.017 to 0.037)"
+   "0.027 (0.007 to 0.049)",
+   "0.037 (0.000 to 0.082)",
+   "0.003 (−0.021 to 0.042)"
   ],
   [
    "Incident mobility disability",
    "Clinic gait speed added to DLGI",
-   "0.010 (−0.004 to 0.026)",
-   "0.021 (−0.009 to 0.061)",
-   "−0.001 (−0.028 to 0.031)"
+   "0.010 (−0.002 to 0.028)",
+   "0.022 (−0.010 to 0.065)",
+   "0.001 (−0.026 to 0.032)"
   ],
   [
    "Incident mobility disability",
    "DLGI added to physical activity",
-   "0.034 (0.012 to 0.057)",
-   "0.041 (0.002 to 0.083)",
-   "0.017 (−0.021 to 0.043)"
+   "0.034 (0.012 to 0.058)",
+   "0.041 (0.005 to 0.087)",
+   "0.015 (−0.013 to 0.045)"
   ],
   [
    "Incident mobility disability",
    "Physical activity added to DLGI",
-   "0.009 (−0.004 to 0.023)",
-   "0.021 (−0.006 to 0.051)",
-   "0.014 (−0.016 to 0.040)"
+   "0.008 (−0.005 to 0.023)",
+   "0.020 (−0.006 to 0.050)",
+   "0.011 (−0.014 to 0.037)"
   ],
   [
    "Incident mobility disability",
    "DLGI added to gait quantity",
-   "0.035 (0.011 to 0.063)",
-   "0.047 (0.009 to 0.098)",
-   "0.009 (−0.013 to 0.050)"
+   "0.034 (0.012 to 0.064)",
+   "0.047 (0.007 to 0.095)",
+   "0.011 (−0.019 to 0.051)"
   ],
   [
    "Incident mobility disability",
    "Gait quantity added to DLGI",
-   "−0.001 (−0.009 to 0.003)",
-   "−0.002 (−0.015 to 0.006)",
-   "−0.002 (−0.018 to 0.014)"
+   "−0.002 (−0.009 to 0.003)",
+   "−0.003 (−0.014 to 0.005)",
+   "−0.002 (−0.018 to 0.013)"
   ],
   [
    "Incident mobility disability",
    "DLGI added to daily step count",
-   "0.027 (0.006 to 0.053)",
-   "0.038 (0.002 to 0.084)",
-   "0.012 (−0.021 to 0.041)"
+   "0.026 (0.006 to 0.051)",
+   "0.037 (0.003 to 0.082)",
+   "0.009 (−0.020 to 0.041)"
   ],
   [
    "Incident mobility disability",
    "Daily step count added to DLGI",
-   "0.000 (−0.008 to 0.007)",
-   "0.000 (−0.012 to 0.013)",
-   "0.001 (−0.020 to 0.014)"
+   "−0.001 (−0.008 to 0.007)",
+   "−0.001 (−0.012 to 0.012)",
+   "−0.003 (−0.018 to 0.016)"
   ]
  ]
 }

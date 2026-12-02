@@ -34,7 +34,7 @@ def main(paths=None):
     sl = pd.read_csv(res / "slopes.csv").set_index("key")
     cl = pd.read_csv(res / "clinical_slopes.csv").set_index("outcome")
     n_super = int(pd.read_csv(res / "cohort.csv")["n_super"].iloc[0])
-    rows = [["Measure", "Category", "N", "Super movers", "Difference at qualifying visit",
+    rows = [["Measure", "Category", "N", "Super-movers", "Difference at qualifying visit",
              "95% CI", "P value", "Difference in annual change", "95% CI", "P value"]]
     for key in ORDER:
         r = sl.loc[key]

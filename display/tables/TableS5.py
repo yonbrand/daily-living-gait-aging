@@ -2,7 +2,7 @@
 and the three incident outcomes (MAP). Per row: c of the covariate model and with the
 measure, both carrying the full adjustment set, the increment with its bootstrap 95%
 CI, BH q < 0.05 within each outcome and cohort, and the Schoenfeld p of the measure.
-Rows within a block run from the hazard ratio furthest below 1, joint models last.
+Rows within a block run F1 to F5, DLGI, physical activity, joint models last.
 
 Reads results/map_mortality, results/map_incident (confirmed onset) and
 results/nhanes_mortality/aging_survival_levels.csv."""
@@ -20,11 +20,13 @@ LABEL = {**{k: flabel(k, " ") for k in ["L1", "L2", "L3", "L4", "L5", "MI", "PA"
 NOT_PRINTED = {"ALLDOM"}
 
 
+ORDER = ["L2", "L1", "L3", "L4", "L5", "MI", "PA", "ALL"]  # L2 prints as F1, L1 as F2
+
+
 def _ordered(d):
-    """Hazard ratio furthest below 1 first, joint models (no HR) last."""
-    d = d.assign(_s=-np.log(d["HR"].astype(float)))
-    d = d.sort_values("_s", ascending=True, na_position="first").reset_index(drop=True)
-    return d.iloc[::-1]
+    """Fixed order (F1 to F5, DLGI, physical activity, joint last), as in every other table."""
+    d = d[d["key"].isin(ORDER)]
+    return d.assign(_s=d["key"].map(ORDER.index)).sort_values("_s")
 
 
 def _rows(d, outcome, cohort):

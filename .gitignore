@@ -36,6 +36,7 @@ weights/
 *.pt
 *.mdl
 *.png
+!docs/*.png
 *.pdf
 *.docx
 

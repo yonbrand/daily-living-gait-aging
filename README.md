@@ -15,6 +15,10 @@ No participant data are included in this repository.
 
 ## What the analysis does
 
+![Analysis pipeline: from a day of wrist accelerometry to gait bouts, the five gait facets and the Daily-Living Gait Index](docs/pipeline.png)
+
+*Figure 1 of the manuscript: the analysis pipeline.*
+
 Walking bouts are detected in each multi-day wrist recording with ElderNet, a
 self-supervised deep-learning model for wrist-based gait analysis in older adults, which
 also estimates per-window speed, cadence, stride length and regularity. Seventy gait

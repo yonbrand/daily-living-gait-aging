@@ -1,10 +1,12 @@
 # Multifaceted daily-living gait: replication code
 
-Code for *Multifaceted Daily-Living Gait Reveals Age-Related Differences by Midlife and
-Predicts Adverse Health Outcomes*. It reproduces every figure, table and quoted number of
-the manuscript, from raw wrist accelerometry to the display items, for two cohorts:
+Code for *Multifaceted Daily-Living Gait Reveals Age-Related Differences during Midlife and
+Predicts Adverse Health Outcomes*. It reproduces every figure and table of the manuscript,
+and every quoted number except those of one NHANES sensitivity analysis (see
+[KNOWN_DIFFERENCES.md](KNOWN_DIFFERENCES.md)), from raw wrist accelerometry to the display
+items, for two cohorts:
 
-- **Rush Memory and Aging Project (MAP):** 1,023 older adults, 2,523 multi-day wrist
+- **Rush Memory and Aging Project (MAP):** 1,023 older adults, 2,519 multi-day wrist
   recordings. Data are available to qualified investigators from the
   [RADC Research Resource Sharing Hub](https://www.radc.rush.edu) under a data use agreement.
 - **NHANES 2011-2014:** open data from the

@@ -76,7 +76,7 @@ One analysis (`clinic_bivariate`) also needs R >= 4 with the `nlme` package
 
 Feature extraction needs a CUDA GPU (about 6.5 min per recording on an RTX A4000) and the
 ElderNet model weights. The six weight files are attached to the
-[GitHub release](../../releases) of this repository; put them in the folder named by
+[GitHub release v1.0](https://github.com/yonbrand/daily-living-gait-aging/releases/tag/v1.0) of this repository; put them in the folder named by
 `weights_dir` in `config/paths.yaml`. Extraction checks them against
 `frozen/weights.sha256` and stops on a mismatch. Everything after extraction runs on a CPU.
 

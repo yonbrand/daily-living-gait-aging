@@ -1,7 +1,7 @@
 # Multifaceted daily-living gait: replication code
 
 Code for *Multifaceted Daily-Living Gait Reveals Age-Related Differences during Midlife and
-Predicts Adverse Health Outcomes*. It reproduces every figure and table of the manuscript,
+Predicts Adverse Health Outcomes* ([medRxiv preprint](https://doi.org/10.64898/2026.12.07.26369816)). It reproduces every figure and table of the manuscript,
 and every quoted number except those of one NHANES sensitivity analysis (see
 [KNOWN_DIFFERENCES.md](KNOWN_DIFFERENCES.md)), from raw wrist accelerometry to the display
 items, for two cohorts:
@@ -193,4 +193,8 @@ procedures are seeded, so a rerun reproduces the same numbers.
 
 ## Citation
 
-See [CITATION.cff](CITATION.cff). Released under the [MIT license](LICENSE).
+Brand YE, Oveisgharan S, Buchman AS, Perlman O, Hausdorff JM. Multifaceted daily-living
+gait reveals age-related differences during midlife and predicts adverse health outcomes.
+*medRxiv* 2026. doi:[10.64898/2026.12.07.26369816](https://doi.org/10.64898/2026.12.07.26369816)
+
+See also [CITATION.cff](CITATION.cff). Released under the [MIT license](LICENSE).
